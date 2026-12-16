@@ -1,2 +1,2 @@
 # Proposals
-A Repo For New Design/Feature Proposals For Backlang
+A Repo For New Design/Feature Proposals For Socordia
