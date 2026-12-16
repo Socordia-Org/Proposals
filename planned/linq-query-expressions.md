@@ -1,0 +1,67 @@
+# LINQ Query Expressions
+
+Status: Draft
+Area: Language
+Author: Socordia Maintainers
+Date: 2026-12-16
+
+## Summary
+
+A query is an expression that begins with `from`, as in C#, and runs over sequences using the .NET LINQ operators. Explicit types use the Socordia form `from n: i32 in numbers`.
+
+## Motivation
+
+LINQ is the standard way to query collections in .NET. Socordia code that reads like C# LINQ is easier to learn and to review.
+
+## Example Usage
+
+```
+let names =
+    from customer in customers
+    where customer.Active
+    let name = customer.Name
+    orderby customer.Score descending, name ascending
+    select name;
+```
+
+## Definition
+
+```
+from <variable> in <source>
+where <bool expression>
+let <variable> = <expression>
+orderby <key> [ascending | descending], ...
+select <expression>
+```
+
+The core also includes `join ... on ... equals ...`, `join ... into ...`, `group ... by ...` and query continuation with `into`.
+
+## Behavior
+
+- Queries over `IEnumerable<T>` map to the existing .NET LINQ operators. There is no separate query runtime.
+- Sequence queries are deferred. Sorting and grouping may buffer when enumerated, as in .NET.
+- An explicitly typed source is an element cast (`Cast<T>`), not `OfType<T>` and not an implicit number conversion.
+- `select ... into result` and `group ... into result` start a new query scope, so earlier query variables are no longer visible.
+- With `join ... into matches`, the left variables stay visible, and the right single value is replaced by the group.
+- `where` must be `bool`.
+- An unrelated source, incompatible join keys, a variable outside its scope, or a missing `select` are errors at the clause.
+- Extension clauses, planned separately: `skip`, `take` and `distinct by`. `skip` and `take` take an `i32` count. `distinct by` keeps the first element per key in input order. Sorting must be stable so that pages are reproducible.
+- `left join` keeps left records without a match. The optional right variable needs an option or nullable contract first.
+- `from item at index in items` binds a zero-based index. `aggregate sum(...)` and `aggregate count()` end a query with a scalar.
+- `IQueryable<T>` is not supported until expression trees exist. Until then, the compiler reports provider queries as unsupported instead of silently running them on the client.
+
+## Alternatives
+
+A dedicated query runtime. It would duplicate LINQ and make interop with C# harder.
+
+## Impact
+
+- Compatibility: `from`, `where`, `select`, `orderby` and `join` become contextual keywords. `from` in unit rules and `where` in constraints keep their meaning.
+- Compiler: lowering of query clauses to LINQ operator calls.
+- LSP: the visible typed query variables are offered at each clause.
+- Tests: order, results, query continuation and deferred evaluation compared with equivalent .NET LINQ, plus page boundaries, duplicate keys and joins without matches.
+
+## Open Questions
+
+- Should `left join` wait for a decision on option and nullable types?
+- Which extension clauses ship with the core?

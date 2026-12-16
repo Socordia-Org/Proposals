@@ -1,0 +1,53 @@
+# Diagnostic Suppression In The Language
+
+Status: Draft
+Area: Language
+Author: Socordia Maintainers
+Date: 2026-12-16
+
+## Summary
+
+`@Supress("SOC900")` on a declaration suppresses one diagnostic inside that declaration. It does not suppress diagnostics elsewhere, and other IDs are unaffected.
+
+## Motivation
+
+A project-wide `NoWarn` hides a diagnostic everywhere. A local suppression keeps the rest of the project checked.
+
+## Example Usage
+
+```
+@Supress("SOC900")
+func legacy() -> none {
+    // code the rule does not apply to
+}
+```
+
+## Definition
+
+```
+@Supress("<diagnostic ID>")
+<declaration>
+```
+
+## Behavior
+
+- The string literal names a diagnostic ID. A `#pragma` form is not used.
+- File-level and block-level suppression are not part of this design.
+- The IDs are checked, and the suppression applies only to diagnostics inside the annotated declaration.
+- `.editorconfig` severities stay in charge. The suppression removes a diagnostic, it does not change a severity.
+- The suppression is applied in the error printing stage and in the LSP diagnostics filter. Build and LSP behave the same.
+
+## Alternatives
+
+`#pragma` comments. These are not part of the annotation system and are harder to check.
+
+## Impact
+
+- Compiler: the existing parser and annotation AST are used. The filter runs before diagnostics are printed.
+- LSP: the same filter in `DiagnosticsFilter`.
+- Depends on the build-level diagnostic control (see the build diagnostic proposal).
+- Tests: the diagnostic disappears inside the declaration, stays visible outside, and other IDs are not affected. The build and the LSP show the same result.
+
+## Open Questions
+
+- Should an unknown ID be an error or a warning?
