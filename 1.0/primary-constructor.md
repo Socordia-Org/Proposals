@@ -1,0 +1,51 @@
+# Primary Constructor
+
+Status: Accepted
+Area: Language
+Author: Socordia Maintainers
+Date: 2026-12-16
+
+## Summary
+
+A class or struct can declare its constructor parameters in its header, as in C#. Each parameter becomes a property and the matching constructor is generated.
+
+## Motivation
+
+Most small types only store constructor arguments. The primary constructor removes that boilerplate.
+
+## Example Usage
+
+```
+class Person(name: string, age: i32);
+
+let p = Person::new("Ada", 36);
+```
+
+## Definition
+
+```
+class <Name>(<parameter>: <type>, ...) { <members> }
+struct <Name>(<parameter>: <type>, ...) { <members> }
+```
+
+## Behavior
+
+- Each parameter becomes a property, set privately by the constructor.
+- `mut` on a parameter makes its property writable.
+- The generated `.ctor` takes the parameters in declaration order.
+- The same form works on a struct.
+
+## Alternatives
+
+Explicit constructors only. This keeps every type verbose.
+
+## Impact
+
+- Compatibility: a class without a primary constructor is unchanged.
+- Compiler: `PrimaryConstructorStage`.
+- LSP: the parameters appear as properties.
+- Tests: `PrimaryConstructorTests`.
+
+## Open Questions
+
+- Default values for primary constructor parameters are not yet specified.

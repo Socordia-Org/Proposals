@@ -1,0 +1,53 @@
+# Numeric Literal Suffixes
+
+Status: Accepted
+Area: Language
+Author: Socordia Maintainers
+Date: 2026-12-16
+
+## Summary
+
+A numeric literal can carry a suffix that names its type, such as `1024us`, `1024l`, `1.5f` or `1.5m`. A suffix must directly follow the digits.
+
+## Motivation
+
+Literals of a specific type are needed for unsigned values, 64-bit values, single-precision floats and decimal values.
+
+## Example Usage
+
+```
+let small: u16 = 1024us;
+let big: i64 = 1024l;
+let ratio: f32 = 1.5f;
+let price: decimal = 1.5m;
+```
+
+## Definition
+
+```
+<digits><suffix>
+<digits>.<digits><suffix>
+```
+
+## Behavior
+
+- A suffix names the type of the literal.
+- A value outside the range of the named type is an error, for example `300ub`.
+- `f` produces an `f32` constant.
+- `m` produces a `decimal` value. The digits are read with the invariant culture.
+- A space between the digits and a following name is not a suffix, so `1 total` stays two tokens.
+
+## Alternatives
+
+Explicit casts only. This is verbose for common literals.
+
+## Impact
+
+- Compatibility: suffixes were parsed before, but several of them did not produce values.
+- Compiler: `Parser.Expressions` and `Utils.CreateLiteral`.
+- LSP: the number rule recognizes the suffixes.
+- Tests: `DecimalTests`, `FeatureTests` and the suffix range checks.
+
+## Open Questions
+
+- Implicit conversion between `decimal` and the backend numeric types is not yet supported.
