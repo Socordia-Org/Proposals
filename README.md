@@ -1,6 +1,48 @@
-# Proposals
-A Repo For New Design/Feature Proposals For Socordia
+# Socordia Proposals
 
-## Creating a new proposal
+Design and feature proposals for the Socordia language, compiler, and tooling.
 
-Copy [TEMPLATE.md](./TEMPLATE.md) into the matching folder (e.g. `planned/` for a new feature) and fill in the sections.
+## Folders
+
+| Folder | Contents |
+| --- | --- |
+| [`planned/`](./planned) | Features that are not implemented yet, plus rejected proposals. |
+| [`1.0/`](./1.0) | Language features that are implemented in language version 1.0. |
+
+## Statuses
+
+Every proposal has a `Status:` line at the top:
+
+| Status | Meaning |
+| --- | --- |
+| `Draft` | Written, not yet decided. |
+| `Discussion` | Under review. |
+| `Accepted` | Decided to implement, or already implemented. |
+| `Rejected` | Decided not to implement. |
+
+## Lifecycle
+
+1. A new feature gets a proposal in `planned/` with `Status: Draft`.
+2. When the feature is fully implemented, its proposal moves to the folder of its language version (for example `1.0/`) and gets `Status: Accepted`.
+3. A rejected proposal stays in `planned/` with `Status: Rejected` and a `## Decision` section that gives the date and the reason. The feature is also removed from the roadmap.
+
+## Writing a proposal
+
+1. Copy [TEMPLATE.md](./TEMPLATE.md) into `planned/` and name the file after the feature, for example `type-tags.md`.
+2. Fill in the header (`Status`, `Area`, `Author`, `Date`) and every section.
+3. Write the proposal in English.
+
+The template sections are:
+
+- **Summary** – what is proposed and why, in one or two sentences.
+- **Motivation** – the problem and concrete examples.
+- **Example Usage** – how the feature looks in code.
+- **Definition** – syntax, signatures and types.
+- **Behavior** – exact semantics, edge cases and diagnostics.
+- **Alternatives** – other options and why they were not chosen.
+- **Impact** – compatibility, effects on the compiler, LSP and SDK, and the tests needed.
+- **Open Questions** – what is still undecided.
+
+## Contributing
+
+Please read [copilot-instructions.md](./.github/copilot-instructions.md) before adding or moving a proposal. It contains the rules for proposal language, folders and statuses.
