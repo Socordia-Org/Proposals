@@ -52,7 +52,8 @@ Tag names are lowercase, with underscores for multi-part names.
 - Variables: when a variable carries a tag, the check is emitted immediately before the value is stored into it, in its declaration and in every later assignment. The stored value is only written after the check succeeds. A violating value throws an exception that names the variable and the tag.
 - Each runtime check throws the same exception type, `System.ArgumentOutOfRangeException` for a violated tag on a parameter and `System.InvalidOperationException` for a violated tag on a variable. The exact types are part of the standard library contract and can be changed before the feature ships.
 - A tag does not imply other tags.
-- The standard tags are `non_zero`, `positive`, `non_negative`, `negative`, `non_positive`, `even`, `odd`, `finite` and `non_empty`, each with a list of permitted base types.
+- The standard tags are `non_zero`, `positive`, `non_negative`, `negative`, `non_positive`, `even`, `odd`, `finite`, `non_empty` and `notnull`, each with a list of permitted base types.
+- `notnull` is permitted on reference types. Its condition is that the value is not `none`. A value type always satisfies it, so `notnull i32` is accepted and has no runtime effect. The compile-time check reports a `none` literal or a value known to be null. The runtime check throws when the value is `none`.
 
 ## Alternatives
 
@@ -75,3 +76,4 @@ Refinement types in a separate system. A tag keeps the type syntax familiar.
 - Should a variable check happen before each store, or only before the variable is used in a call? The current proposal uses the store point, because that keeps an invalid value out of the variable.
 - Should a tag on a return value be checked before the `return`?
 - Does `finite positive f32` need both tags, or does `positive` imply some of the same guarantees?
+- Should `notnull` on a value type be rejected instead of accepted as a no-op? The current proposal accepts it.
