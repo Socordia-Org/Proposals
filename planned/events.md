@@ -52,6 +52,9 @@ event <name>: <delegate type>;
 - Simultaneous subscribe and unsubscribe must not lose updates.
 - Imported events are resolved from their metadata without assuming a particular storage or accessor implementation.
 - Errors: non-delegate types, incompatible handlers, and raising, reading or assigning the event from outside are reported at the member access.
+- Warning: a lambda used as the handler of `+=` or `-=` is reported. Each evaluation of a lambda creates a new delegate object, so a later `-=` with another lambda cannot match the subscription and the handler stays attached. A lambda that captures `self` also keeps its closure, and with it the subscriber, alive for as long as the publisher holds the event. This can cause a memory leak.
+- The warning is raised on the handler operand of `+=` and `-=`. A named delegate variable or a named function is not reported, because it can be unsubscribed with the same value.
+- The warning suggests storing the handler in a named variable or function before subscribing. The diagnostic ID is assigned when the analyzer is written, following the existing `SOC` IDs.
 - Static events, interface events and custom accessors are separate steps.
 
 ## Alternatives
@@ -62,9 +65,11 @@ A public delegate field. This allows anyone to replace or raise the handlers.
 
 - Compiler: a new member kind and accessor generation.
 - LSP: completion marks events, offers handlers after `+=` and `-=`, and hover shows the delegate signature.
+- Analyzer: the lambda warning is an analyzer rule, so it is configurable through `.editorconfig` severities like other `SOC` rules.
 - Requires named delegate types (see the delegate types proposal).
 - Tests: C# subscribes to a Socordia event and the reverse, unsubscribing, multiple subscriptions, raising without subscribers, and forbidden access from outside. A metadata test checks the event entry and accessors.
 
 ## Open Questions
 
 - Should a thread-safe subscribe be guaranteed by the language, or left to the accessors?
+- Should the lambda warning be an error in a stricter language version?
