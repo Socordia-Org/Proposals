@@ -1,9 +1,13 @@
 # Compile-Time Functions With Const Func
 
-Status: Draft
+Status: Rejected
 Area: Language
 Author: Socordia Maintainers
 Date: 2026-12-16
+
+## Decision
+
+Rejected on 2026-12-16. Socordia will not implement compile-time functions with `const func`. The feature is removed from the roadmap. Compile-time conditions in type tags and `#static_assert` have no `const func` support.
 
 ## Summary
 

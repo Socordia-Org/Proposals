@@ -11,3 +11,5 @@
 - Geplante Sprachfeatures liegen im Ordner `planned/`, mit `Status: Draft`.
 - Sobald ein Feature vollständig implementiert ist, wandert sein Proposal aus `planned/` in den Ordner der
   entsprechenden Sprachversion (zum Beispiel `1.0/`) und erhält `Status: Accepted`.
+- Wird ein Feature abgelehnt, bleibt sein Proposal in `planned/`, bekommt `Status: Rejected` und einen Abschnitt
+  `## Decision` mit Datum und Begründung. Das Feature wird zusätzlich aus der ROADMAP entfernt.
