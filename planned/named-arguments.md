@@ -1,6 +1,6 @@
 # Named Arguments
 
-Status: Draft
+Status: Accepted
 Area: Language
 Author: Socordia Maintainers
 Date: 2026-12-16
@@ -50,3 +50,7 @@ Builder-style calls. These need extra types and are more verbose.
 ## Open Questions
 
 - Should positional arguments after named ones be allowed when their position is unambiguous, as in C#?
+
+
+- A parameter left out before a supplied one is rejected for now. Passing its default value needs a constant of the parameter's type, which is not carried into the call yet.
+- Named arguments for imported .NET methods need parameter names, which the method signature model does not carry yet.
