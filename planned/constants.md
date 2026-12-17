@@ -1,9 +1,13 @@
 # Constants
 
-Status: Draft
+Status: Rejected
 Area: Language
 Author: Socordia Maintainers
 Date: 2026-12-16
+
+## Decision
+
+Rejected on 2026-12-17. Socordia will not add a const declaration with this design. The feature is removed from the planning.
 
 ## Summary
 
@@ -82,3 +86,4 @@ Allow module-level constants only. This is simpler, but it forces local magic nu
 ## Open Questions
 
 - None.
+
