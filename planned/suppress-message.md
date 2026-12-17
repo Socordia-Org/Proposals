@@ -24,12 +24,12 @@ everywhere else.
 ## Example Usage
 
 ```
-@SuppressMessage("SOC021", "Base member is implemented by the generated code")
+@SuppressMessage("SOC", "SOC021", Justification = "Base member is implemented by the generated code")
 public class Generated : Base
 {
 }
 
-@SuppressMessage("CA1811", "Used by reflection")
+@SuppressMessage("CA", "CA1811", Justification = "Used by reflection")
 func helper() -> i32 {
     return 1;
 }
@@ -38,12 +38,13 @@ func helper() -> i32 {
 ## Definition
 
 ```
-@SuppressMessage("<category>", "<id>", "<justification>")
+@SuppressMessage("<category>", "<id>", Justification = "<justification>")
 ```
 
-- `<category>` names the analyzer family, such as `SOC` for Socordia or `CA` for a C# analyzer.
-- `<id>` is the diagnostic identifier, such as `SOC021` or `CA1811`.
-- `<justification>` is an optional string that says why the suppression is needed.
+- `<category>` names the analyzer family, such as `SOC` for Socordia or `CA` for a C# analyzer. It is positional.
+- `<id>` is the diagnostic identifier, such as `SOC021` or `CA1811`. It is positional.
+- `Justification` is a named argument that says why the suppression is needed. The form matches the C#
+  `SuppressMessageAttribute`, which takes only the category and the check id as constructor arguments.
 
 ## Behavior
 
@@ -53,7 +54,9 @@ func helper() -> i32 {
 - The annotation does not change the severity of a diagnostic. `.editorconfig` keeps control of severity.
 - A justification that is empty is an error, so a suppression always states its reason.
 - The same behavior holds in the build and in the LSP. Both read the annotation from the same declaration.
-- The annotation is emitted as `SuppressMessageAttribute` with the category, id and justification.
+- The annotation is emitted as `SuppressMessageAttribute` with the category and id as constructor arguments. The
+  justification is not written into the metadata yet: Cilica cannot encode named arguments, so the compiler skips the
+  attribute when it has a named argument. The suppression itself applies at compile time and in the editor regardless.
 - An unknown id is not an error, because a C# analyzer may define it. A suppression that matches no diagnostic is reported
   as unused, when the unused-suppression analyzer is enabled.
 
@@ -71,11 +74,14 @@ func helper() -> i32 {
 - Compiler: emits `SuppressMessageAttribute` and checks the justification and the annotation target.
 - LSP: diagnostics inside an annotated declaration are filtered, the same way as in the build.
 - SDK: no change.
-- Tests: a suppression removes only the named diagnostic inside the declaration; a suppression on a parameter is an error;
-  an empty justification is an error; the attribute is emitted with its three values.
+- Tests: a suppression removes only the named diagnostic inside the declaration; a suppression outside the declaration does
+  not apply; a different id is not affected; an empty or missing justification does not suppress.
 
 ## Open Questions
 
+- How is the justification written into the metadata? Cilica cannot encode named arguments (`CustomAttrib.EncodeNamedArgs`
+  throws), so the attribute with `Justification` is not emitted. Either Cilica gets named-argument support, or the
+  justification is emitted by another route. This is the open part of the emission.
 - Should an unused suppression be a warning by default?
 - Should the category be required, or may a bare id be written?
 - Does this proposal supersede `diagnostic-suppression.md`, or do the two stay as one feature with the form above?
