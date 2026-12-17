@@ -1,0 +1,81 @@
+# Suppress Message Attribute
+
+Status: Draft
+Area: Tooling
+Author: Socordia Maintainers
+Date: 2026-12-17
+
+## Summary
+
+`@SuppressMessage` names a diagnostic and a reason and suppresses that diagnostic inside the annotated declaration. It is
+the C# form of the local suppression in [diagnostic-suppression](./diagnostic-suppression.md), and it is emitted as
+`SuppressMessageAttribute` so that analyzers outside Socordia see the same suppression.
+
+## Motivation
+
+A diagnostic that is correct in general but wrong for one declaration must be silenced there without hiding it
+everywhere else.
+
+- A generated function trips an unused-name analyzer that the author cannot change.
+- A deliberate pattern, such as an empty catch, is reported on every use of it.
+- A C# analyzer reads `SuppressMessageAttribute` from the emitted assembly, so a suppression written in Socordia is lost
+  unless it is emitted.
+
+## Example Usage
+
+```
+@SuppressMessage("SOC021", "Base member is implemented by the generated code")
+public class Generated : Base
+{
+}
+
+@SuppressMessage("CA1811", "Used by reflection")
+func helper() -> i32 {
+    return 1;
+}
+```
+
+## Definition
+
+```
+@SuppressMessage("<category>", "<id>", "<justification>")
+```
+
+- `<category>` names the analyzer family, such as `SOC` for Socordia or `CA` for a C# analyzer.
+- `<id>` is the diagnostic identifier, such as `SOC021` or `CA1811`.
+- `<justification>` is an optional string that says why the suppression is needed.
+
+## Behavior
+
+- The suppression applies to diagnostics whose location is inside the annotated declaration, as stated in
+  [diagnostic-suppression](./diagnostic-suppression.md). It does not apply to other declarations.
+- The annotation is valid on a type, a function, a field and a property. On any other declaration it is an error.
+- The annotation does not change the severity of a diagnostic. `.editorconfig` keeps control of severity.
+- A justification that is empty is an error, so a suppression always states its reason.
+- The same behavior holds in the build and in the LSP. Both read the annotation from the same declaration.
+- The annotation is emitted as `SuppressMessageAttribute` with the category, id and justification.
+- An unknown id is not an error, because a C# analyzer may define it. A suppression that matches no diagnostic is reported
+  as unused, when the unused-suppression analyzer is enabled.
+
+## Alternatives
+
+- **The `@Supress("SOC900")` form from diagnostic-suppression.** That form has no category and no justification. This
+  proposal keeps the same placement and adds both, and it is emitted so that C# analyzers read it.
+- **A project-wide `NoWarn`.** It hides a diagnostic everywhere, which is what the local form avoids.
+- **A `#pragma`-style block.** A block suppression is not part of this design, as stated in the existing proposal.
+
+## Impact
+
+- Compatibility: `SuppressMessage` is a new annotation name. The spelling `Supress` in
+  [diagnostic-suppression](./diagnostic-suppression.md) is not implemented; this proposal replaces it.
+- Compiler: emits `SuppressMessageAttribute` and checks the justification and the annotation target.
+- LSP: diagnostics inside an annotated declaration are filtered, the same way as in the build.
+- SDK: no change.
+- Tests: a suppression removes only the named diagnostic inside the declaration; a suppression on a parameter is an error;
+  an empty justification is an error; the attribute is emitted with its three values.
+
+## Open Questions
+
+- Should an unused suppression be a warning by default?
+- Should the category be required, or may a bare id be written?
+- Does this proposal supersede `diagnostic-suppression.md`, or do the two stay as one feature with the form above?
