@@ -50,10 +50,12 @@ Only `Func` and `Action` from the BCL. These cannot carry parameter names or a d
 
 - Done: delegate declarations emit a sealed MulticastDelegate type with runtime-implemented Invoke and constructor, a function name assigned to the delegate type is bound to a matching static function, and calls through the variable invoke it.
 - Done: calls through a delegate variable check the argument count and types against Invoke and report a compile error otherwise.
-- Not yet done: a function name that does not match the signature is reported as not found.
+- Done: a function name with a different signature is reported with both signatures, and the variable is still declared so no second error follows.
+- Not yet done: a function name that does not match the signature gives no hint about the closest overload.
 
 ## Open Questions
 
 - Should a delegate declaration be allowed in a class body, or only at module level?
+
 
 
