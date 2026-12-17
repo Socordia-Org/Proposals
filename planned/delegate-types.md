@@ -1,6 +1,6 @@
 # Delegate Types
 
-Status: Draft
+Status: In progress
 Area: Language
 Author: Socordia Maintainers
 Date: 2026-12-16
@@ -46,6 +46,12 @@ Only `Func` and `Action` from the BCL. These cannot carry parameter names or a d
 - LSP: the delegate signature is shown in hover.
 - Tests: a parser test for each signature form, a fixture that calls a delegate through a variable, a C# library using the type, and negative calls with a wrong argument count and wrong type.
 
+## Implementation Status
+
+- Done: delegate declarations emit a sealed MulticastDelegate type with runtime-implemented Invoke and constructor, a function name assigned to the delegate type is bound to a matching static function, and calls through the variable invoke it.
+- Not yet done: argument count and type checks at calls, a function name that does not match the signature is currently rejected as not found.
+
 ## Open Questions
 
 - Should a delegate declaration be allowed in a class body, or only at module level?
+
