@@ -7,7 +7,7 @@ Date: 2026-12-16
 
 ## Summary
 
-A `switch` expression and an `is` pattern test a value against patterns: a constant, a type, a property, a tuple or a range. The same patterns can match AST nodes inside macros.
+A `match` statement and a `match` expression test a value against patterns: a constant, a type, a property, a tuple or a range. Both work like the C# `switch` forms, once as a statement and once as an expression. The same patterns can match AST nodes inside macros.
 
 ## Motivation
 
@@ -16,11 +16,22 @@ Branching on the kind of a value currently needs chains of `if` statements and c
 ## Example Usage
 
 ```
-let text = switch value {
+let text = match value {
     0 => "zero",
     1..10 => "small",
     _ => "large",
 };
+
+match (shape) {
+    case Circle(0):
+        print("degenerate");
+    case Circle(radius) when radius > 10:
+        print("large");
+    case Circle:
+        print("circle");
+    default:
+        print("other");
+}
 
 if (shape is Circle c) {
     print(c.Radius);
@@ -30,7 +41,8 @@ if (shape is Circle c) {
 ## Definition
 
 ```
-switch <expression> { <pattern> => <expression>, ... }
+match <expression> { <pattern> [when <condition>] => <expression>, ... }
+match (<expression>) { case <pattern> [when <condition>]: <statement> ... default: <statement> ... }
 <expression> is <pattern>
 ```
 
@@ -38,36 +50,38 @@ Planned pattern forms: constant, type, property, tuple, range and discard `_`.
 
 ## Behavior
 
-- A pattern that binds a variable (`is Circle c`) makes the variable available in the true branch.
+- A pattern that binds a variable (`is Circle c`) makes the variable available in the true branch and in the matching arm.
 - The first matching arm is taken.
-- A switch over a union must cover every variant (see the union coverage section below).
+- The statement form runs the statements of the first matching case, like a C# `switch` statement; the expression form produces the value of the first matching arm, like a C# `switch` expression.
+- A `match` must be exhaustive, as a statement and as an expression. A value that no case covers is a compiler error at the `match`, not a warning; see the exhaustiveness section below.
 - Matching on AST nodes in macros uses the node types of `AstNode`.
 
-## Union Coverage
+## Exhaustiveness
 
-A switch over a tagged union must cover every variant, whether as an expression or as a statement. This applies to named variants and to type variants declared with `union Shape(Circle, Square);`. The check uses the variants of the resolved union, including unions from referenced assemblies.
+A `match` must be exhaustive, as a statement and as an expression. A value that no case covers is a compiler error at the `match`, not a warning. The message names the missing variants or values.
+
+A `match` over a tagged union must cover every variant. This applies to named variants and to type variants declared with `union Shape(Circle, Square);`. The check uses the variants of the resolved union, including unions from referenced assemblies.
 
 - A variant is covered only when the patterns together match all of its values. A case with `when` or a restrictive payload pattern such as `Circle(0)` does not cover it alone.
-- An unfiltered catch-all (`default` or `_`) covers all remaining variants.
-- A missing variant is a compiler error at the switch, not a warning. The message names every missing variant.
+- For other types, the cases must cover every value the compiler can enumerate, such as `true` and `false` for `bool` or all members of an `enum`; where the value set cannot be enumerated, an unfiltered catch-all is required.
+- An unfiltered catch-all (`default` or `_`, depending on the `match` form) covers all remaining values.
 - The LSP proposes the missing cases. A code fix adds individual cases and does not insert a catch-all silently.
 
 ## Alternatives
 
 Only `if` with type tests. This is what the language offers now, but it does not check exhaustiveness.
 
-Match syntax that differs from C#. The planned syntax follows C# so users familiar with it can read it directly.
+Syntax that differs from C#. The statement and expression forms follow the C# `switch` forms so users familiar with it can read them directly; only the keyword is `match`.
 
 ## Impact
 
-- Compatibility: `switch` and `is` are new; existing identifiers with these names need checking.
-- Compiler: pattern lowering to conditional branches, and an exhaustiveness check for unions.
+- Compatibility: `match` and `is` are new; existing identifiers with these names need checking.
+- Compiler: pattern lowering to conditional branches for the statement and expression form, and an exhaustiveness check for every `match`.
 - LSP: missing cases are proposed, and bound variables are resolved in the arm.
 - Macros: `match_node` depends on this feature.
-- Tests: complete and incomplete switches, filtered and restrictive cases, explicit catch-all, unions from referenced assemblies, and recompilation after adding a variant.
+- Tests: complete and incomplete matches in both forms, filtered and restrictive cases, explicit catch-all, exhaustiveness over unions and other types, unions from referenced assemblies, and recompilation after adding a variant.
 
 ## Open Questions
 
 - Which pattern forms come first?
 - Should macros match AST nodes through the node types or through a dedicated pattern syntax?
-- How are non-exhaustive matches handled over types other than unions? A missing catch-all there is currently undecided.
