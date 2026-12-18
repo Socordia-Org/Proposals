@@ -1,6 +1,6 @@
 # Type Tags
 
-Status: Draft
+Status: Accepted
 Area: Language
 Author: Socordia Maintainers
 Date: 2026-12-16
@@ -47,6 +47,8 @@ Tag names are lowercase, with underscores for multi-part names.
 - A tagged value can be passed to its base type, or to the same base type with fewer tags (`positive even i32` to `even i32` to `i32`).
 - A value without a tag can gain one when the value is known at compile time and satisfies the condition. `divide(12, 3)` is accepted, `divide(12, 0)` is a compile-time error.
 - A value that is known at compile time and violates the condition is a compile-time error.
+- A tag written before an array type applies to the array itself, not to its elements: `not_empty i32[]` constrains the array, and `non_zero i32[]` is an error, because `non_zero` has no array overload.
+- A tag on a return type is not checked at the `return`. The value is checked where it is used with a tagged type, such as a tagged variable, parameter or call argument, so the same check applies at each use.
 - A value that is only known at runtime gets a runtime check, so the tag is still enforced. The compiler does not reject such a call.
 - Parameters: when a parameter carries a tag, the check is emitted at the very beginning of the method body, before any other statement runs. A violating argument throws `System.ArgumentException`, or the subtype of the BCL throw helper used, and names the function, the parameter, and the tag.
 - Variables: when a variable carries a tag, the check is emitted immediately before the value is stored into it, in its declaration and in every later assignment. The stored value is only written after the check succeeds. A violating value throws `System.InvalidOperationException` and names the variable and the tag.
@@ -77,6 +79,4 @@ Refinement types in a separate system. A tag keeps the type syntax familiar.
 
 ## Open Questions
 
-- How are tags written on arrays? `non_zero i32[]` could mean the element type or the array itself.
-- Should a variable check happen before each store, or only before the variable is used in a call? The current proposal uses the store point, because that keeps an invalid value out of the variable.
-- Should a tag on a return value be checked before the `return`?
+- None at this time.
