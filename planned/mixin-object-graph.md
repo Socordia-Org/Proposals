@@ -137,6 +137,7 @@ interface IMixinAnalyzer
   - A declaration inside a field loop does not clash between two fields.
   - A generated node has an origin, and a finding on it is reported at the `includes` reference.
   - A template analyzer finds an operator applied to `$field`.
+  - Instantiator: `$name`, `SELF` and a type parameter are built from the graph, a defaulted type parameter reports failure and keeps the text path, and every base mixin carries a graph exactly when the parser kept its placeholders.
 - Migration in steps: (1) graph classes and the builder, with `RawSyntaxNode` for everything, (2) instantiator and the round-trip test, (3) origin on nodes, (4) template analyzers, (5) remove the text renderer.
 
 ## Open Questions
@@ -150,9 +151,10 @@ interface IMixinAnalyzer
   - Generated members keep their origin in `AstNode.Origin`, not in `Tag`, because `Tag` of a document root holds its scope.
   - Rendered mixin members match their declaration node by node for all base mixins (`SyntaxTreeDiff`). The rule blocks of a mixin are empty nodes in the declaration and are left out of the comparison.
   - SOC034 (`MixinOperatorOnFieldAnalyzer`) warns when a mixin applies an operator to `$field`. It is a diagnostic analyzer that reads the mixin declaration from the source, not an `IMixinAnalyzer` on the graph. The declaration does not reach the analyzers in the build, because the expansion removes it. The source was chosen over changing the pipeline.
+  - The instantiator builds a member from its graph when the parser kept every placeholder (`MixinInstantiator`). `SELF`, a `$name` placeholder and a type parameter become the target type, the syntax of the argument node or the type argument, so no text is rendered and parsed again for that member. Members with a `$fields` block, a `$code` placeholder or a placeholder inside a string keep the text path; a type parameter or parameter that takes its default also falls back to text, because a default is text in the template. `SyntaxDecoder` now stores a property with the declared type of the property, so a null default and a literal's `object` value read back with the type they were written with. Of the base mixins, `Collection`, `EqualityBy`, `Identified`, `Iterator`, `Ordering` and `Versioned` take the graph path.
 - Parser change attempted and reverted: reading `$fields` as a loop node in the statement parser and in the expression parser raised the compiler suite from 29 to 118 failures. Only the statement parser at HEAD plus the expression path brought 2 more, so the statement parser caused most of it. The cause is not found. The change is not committed. The next attempt starts from the failing tests one by one, with the statement parser alone, and measures the suite after each step.
-- Order of the remaining steps: first the instantiator with `$fields` kept as text, so the graph gives origin and template analyzers without touching the parser. The parser change follows as its own step.
-- Still open: the instantiator from the graph into AST nodes. The pipeline does not use the graph yet, so the text path is still the only one that builds mixin members.
+- The parser change follows as its own step. The instantiator takes `$fields` as text until then.
+- Still open: the graph lives only in the code analysis, built from the declaration of a mixin of the compilation. A template of a referenced library still carries fragments in `Describe()`, not a graph, so only mixins of the compilation take the graph path. The runtime nodes, the writer and the reader follow when the parser keeps `$fields` and the names and strings the graph needs.
 
 - Does a generic `SyntaxNode` with properties cover every AST node? The nodes read for this proposal (`MixinDeclaration`, `ClassDeclaration`, `ImplementationDeclaration`) keep their data in `Children` and `Properties`, but this was not checked for all of them.
 - Should the graph be written as builder calls in `Describe()` or as a compact binary resource? Large templates make many calls.
