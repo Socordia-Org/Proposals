@@ -101,9 +101,12 @@ public static abstract sealed class <Type><Arity>Extensions   // [Extension]
 | `for x in value` | Used when the type has no `GetEnumerator`. The collection is passed to the extension, and `MoveNext` and `Current` are found on the result. |
 | Binary and unary operators | Used when the operand type declares no matching operator. Matches by exact operand types, so a primitive on the left works (`2 * vector`). Generic operators are not considered. |
 
-- Extensions come from two sources: `implement` blocks of the current compilation, and static classes marked `[Extension]` in referenced assemblies, such as `System.Linq.Enumerable`. The current compilation is searched first; the first applicable candidate is taken.
+- Extensions come from two sources: `implement` blocks of the current compilation, and static classes marked `[Extension]` in referenced assemblies, such as `System.Linq.Enumerable`. Only extensions in scope count (see the import rule above). Two applicable candidates that fit the arguments equally well are an error, `Ambiguous extension method`; the compilation is not preferred over a reference for that.
 - An instance member always wins over an extension of the same name, as in C#.
-- Not covered: static calls `Type::Name(...)`, compound-assignment overloads (`+=`), properties and indexers.
+- A static call `Type::Name(value)` finds an extension whose receiver is the type when the type has no static member of that name. The value is the first argument.
+- `implement` on a primitive such as `i32` is allowed. Its holder is named after the primitive (`i32Extensions`).
+- Not covered: compound-assignment overloads (`+=`), properties and indexers, generic operators.
+- Visibility of operators: the operator lookup gets no node, so it is not yet filtered by import. Tracked in the roadmap.
 - Errors:
   - `'<Type>' takes <n> type argument(s)` when the written arguments do not match the target.
   - `Only functions can be added to a type of another assembly` for other members.
@@ -116,7 +119,7 @@ public static abstract sealed class <Type><Arity>Extensions   // [Extension]
 - **A dedicated syntax**, such as `func Shout(self: string)` or an `extension` keyword. It would add a second way to extend a type. `implement` already names the target and keeps `self` consistent with members.
 - **Write the method into the foreign type.** Not possible: the assembly is closed.
 - **Pipeline operator only** (`value |> Shout()`). It does not help `for`, deconstruction or operators, and the LINQ chain would read differently from C#.
-- **Scope extensions by `import`.** C# does this and avoids surprises, but needs the import graph in the lookup. Not done yet, see Open Questions.
+- **Scope extensions by `import` everywhere.** Chosen: an extension is in scope only when its namespace is imported, declared by the document, or a reference. This matches C#.
 
 ## Impact
 
@@ -137,8 +140,7 @@ public static abstract sealed class <Type><Arity>Extensions   // [Extension]
 
 ## Open Questions
 
-- Should extensions be visible only for imported namespaces, as in C#? Today every extension of the compilation and every reference is visible.
-- How should two applicable extensions be resolved? Today the first one wins.
-- Should `implement` on a primitive such as `i32` be allowed? It is not tested.
-- Should operators with generic targets and static extension calls (`Type::Name(...)`) be supported?
+- Should operators be filtered by import too? The operator lookup has no node yet, so this needs the lookup to take the node of the operation.
+- Should operators with generic targets be supported?
+- Should the LSP complete extension methods in member completion of the target type? Not implemented; the LSP lives in the VSCode-Extension repository.
 - Should the holder get a name that the author can choose, for C# consumers that call it directly?
