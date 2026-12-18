@@ -35,7 +35,7 @@ implement <Type> {
 
 ## Behavior
 
-- A member in an `implement` block becomes a method of the target type.
+- A member in an `implement` block becomes a method of the target type when the type is of the same assembly. For a type of another assembly, a function becomes an extension method (see the `extension-methods` proposal).
 - Calls, field access and assignment work through an instance.
 - Members in a class or struct body are attached to the type.
 - An `implement` block can extend a type the program does not declare, such as a BCL type.

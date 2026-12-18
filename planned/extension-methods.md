@@ -1,6 +1,6 @@
 # Extension Methods
 
-Status: In Progress
+Status: Accepted
 Area: Language
 Author: Socordia Maintainers
 Date: 2026-12-18
@@ -105,8 +105,9 @@ public static abstract sealed class <Type><Arity>Extensions   // [Extension]
 - An instance member always wins over an extension of the same name, as in C#.
 - A static call `Type::Name(value)` finds an extension whose receiver is the type when the type has no static member of that name. The value is the first argument.
 - `implement` on a primitive such as `i32` is allowed. Its holder is named after the primitive (`i32Extensions`).
-- Not covered: compound-assignment overloads (`+=`), properties and indexers, generic operators.
-- Visibility of operators: the operator lookup gets no node, so it is not yet filtered by import. Tracked in the roadmap.
+- Not covered: compound-assignment overloads (`+=`), properties and indexers.
+- Generic operators: an operator with type parameters binds them from its operands (`SpecializeForOperands`). The operands must match the parameters exactly, with no implicit conversion.
+- Visibility of operators: an operator is filtered by import like an extension method, because the operation node is passed to the lookup (`TryGetOperatorAt`). Two operators that fit the same operands are an error, `Ambiguous operator`.
 - Errors:
   - `'<Type>' takes <n> type argument(s)` when the written arguments do not match the target.
   - `Only functions can be added to a type of another assembly` for other members.
@@ -134,13 +135,13 @@ public static abstract sealed class <Type><Arity>Extensions   // [Extension]
   - `CreateSelf`, `TypeOf` and `StorageOf` read `self` as a parameter inside an extension body.
   - `ImplicitTypeCastTable` treats an array as `IEnumerable<T>` and the other generic sequence interfaces.
   - `Driver` hands the loaded references to the lookup.
-- LSP: extension methods should appear in member completion of the target type, with their holder as the source. Not implemented.
+- LSP: the extension methods of a foreign type appear in member completion of a receiver of that type, as methods (`MemberCompletion.ForeignTypeMembers` in the VSCode-Extension repository).
 - SDK: no change. The emitted holder carries `ExtensionAttribute`, so C# consumers use the methods as extensions.
-- Tests: `ExtensionMethodTests` and the fixtures `extension-methods`, `extension-methods-linq`, `extension-operators-enumerator` and `tuple-deconstruction` cover members, generic targets, LINQ on lists and arrays, operators, `for` and deconstruction. Still needed: ambiguity between two extensions, an extension from a referenced Socordia library, and the error cases.
+- Tests: `ExtensionMethodTests` and the fixtures `extension-methods`, `extension-methods-linq`, `extension-operators-enumerator` and `tuple-deconstruction` cover members, generic targets, LINQ on lists and arrays, operators, `for` and deconstruction. Also covered: generic operators, the import filter for operators, and ambiguity between two operators (`extension-operator-*` fixtures). Still needed: an extension from a referenced Socordia library, and the error cases of the definition.
 
 ## Open Questions
 
-- Should operators be filtered by import too? The operator lookup has no node yet, so this needs the lookup to take the node of the operation.
-- Should operators with generic targets be supported?
-- Should the LSP complete extension methods in member completion of the target type? Not implemented; the LSP lives in the VSCode-Extension repository.
+- Should operators be filtered by import too? Resolved: yes, the operation node is passed to the lookup.
+- Should operators with generic targets be supported? Resolved: yes, the type parameters are bound from the operands.
+- Should the LSP complete extension methods in member completion of the target type? Resolved: yes, in the VSCode-Extension repository.
 - Should the holder get a name that the author can choose, for C# consumers that call it directly?
