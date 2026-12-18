@@ -1,6 +1,6 @@
 # Pipeline Operator
 
-Status: Draft
+Status: Accepted
 Area: Language
 Author: Socordia Maintainers
 Date: 2026-12-16
@@ -33,7 +33,9 @@ let result = input |> trim() |> parse(10) |> format();
 - The left expression must match the first parameter of the right function. Otherwise a clear diagnostic is reported.
 - The operator is lowered before validation, so analyzers and the LSP see the resulting call.
 - Hover and definition on the right side of the operator work as for ordinary calls.
-- The operator is experimental until the lowering order is settled with analyzers.
+- A pipe whose right side is not a function call is an error, `The right side of '|>' must be a function call`.
+- Nested pipes are lowered from the left: `x |> f() |> g(y)` is `g(f(x), y)`, so the left side always reaches the call as a value.
+- The formatter lays a pipeline out with each step on a line of its own by default, and the steps after the first sit one level deeper. The option `socordia_pipe_style` (`multiline` or `inline`) changes this. A pipe inside the arguments of a call is not split off its line.
 
 ## Alternatives
 
@@ -41,10 +43,11 @@ Method chaining only. This does not work for free functions.
 
 ## Impact
 
-- Compiler: lexer and parser for `|>`, lowering in the driver before validation.
-- LSP: hover and definition on the right side.
-- Depends on function references and generics (see the generic functions proposal).
-- Tests: a simple chain, a mixed chain with method calls, a type error with a diagnostic, and nesting with parentheses.
+- Compiler: the lexer and the parser already read `|>` as a binary operator. The rewrite to a call is `PipeLowerer`, a stage of the lowering pipeline that runs before validation (`Lowerer.Pipeline`).
+- Formatter: `|>` is one token and a binary operator. The option `socordia_pipe_style` is read by `EditorFormattingOptions` and applied in `Formatter`.
+- LSP: hover and definition on the right side are not done yet. The rewrite gives them a call to resolve, so they follow the ordinary call lookup.
+- Depends on function references and generics (see the generic functions proposal). Not required for calls to named functions, which is what is implemented.
+- Tests: `PipelineOperatorTests` covers a chain (the value 70), a nested form with the same result, and a type error with the call diagnostic. `DocumentFormattingTests` covers the default layout, `inline`, and a pipe inside brackets.
 
 ## Open Questions
 
