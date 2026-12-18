@@ -49,7 +49,7 @@ Rewrite the filter as an `if` inside the catch body and rethrow. This changes wh
 ## Impact
 
 - Compatibility: existing `catch` clauses are unchanged.
-- Compiler: the code generation for `try`, `catch`, `finally` and filter regions, including early exits. The existing error for `return` inside `try` must be handled first.
+- Compiler: the code generation for `try`, `catch`, `finally` and filter regions, including early exits. The regions of `try`, `catch` and `finally` exist since the [exceptions](./exceptions.md) proposal, with `leave` for `return`, `break` and `continue`; a filter adds a filter block to the guard of its clause.
 - LSP: `when` is offered after the catch signature, and the exception variable is resolved in the filter.
 - Tests: a matching type with `true` and `false`, a type mismatch without a filter call, several handlers, an exception inside the filter, and propagation without a match. A runtime test records the order of filter, inner `finally` and handler. A metadata test checks the filter region.
 

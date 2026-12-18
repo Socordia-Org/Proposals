@@ -1,6 +1,6 @@
 # Delegate Types
 
-Status: In progress
+Status: In Progress
 Area: Language
 Author: Socordia Maintainers
 Date: 2026-12-16

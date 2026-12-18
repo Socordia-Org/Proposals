@@ -17,14 +17,16 @@ Every proposal has a `Status:` line at the top:
 | --- | --- |
 | `Draft` | Written, not yet decided. |
 | `Discussion` | Under review. |
+| `In Progress` | Decided to implement, and someone is working on it now. |
 | `Accepted` | Decided to implement, or already implemented. |
 | `Rejected` | Decided not to implement. |
 
 ## Lifecycle
 
 1. A new feature gets a proposal in `planned/` with `Status: Draft`.
-2. When the feature is fully implemented, its proposal moves to the folder of its language version (for example `1.0/`) and gets `Status: Accepted`.
-3. A rejected proposal stays in `planned/` with `Status: Rejected` and a `## Decision` section that gives the date and the reason. The feature is also removed from the roadmap.
+2. While the feature is being implemented, the proposal stays in `planned/` and gets `Status: In Progress`, so everyone can see that someone is working on it. Set it back to `Draft` when the work stops.
+3. When the feature is fully implemented, its proposal moves to the folder of its language version (for example `1.0/`) and gets `Status: Accepted`.
+4. A rejected proposal stays in `planned/` with `Status: Rejected` and a `## Decision` section that gives the date and the reason. The feature is also removed from the roadmap.
 
 ## Writing a proposal
 

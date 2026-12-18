@@ -31,7 +31,8 @@ let price: decimal = 1.5m;
 
 ## Behavior
 
-- A suffix names the type of the literal.
+- A suffix names the type of the literal, and the digits are checked against that type, not against `i32`. `4000000000l` is an `i64` and `18446744073709551615ul` is a `u64`.
+- Digits that do not fit an `i32` are an error without a suffix.
 - A value outside the range of the named type is an error, for example `300ub`.
 - `f` produces an `f32` constant.
 - `m` produces a `decimal` value. The digits are read with the invariant culture.
@@ -43,10 +44,10 @@ Explicit casts only. This is verbose for common literals.
 
 ## Impact
 
-- Compatibility: suffixes were parsed before, but several of them did not produce values.
+- Compatibility: suffixes were parsed before, but several of them did not produce values. A number above `i32` with a wide suffix was rejected until 2026-12-18.
 - Compiler: `Parser.Expressions` and `Utils.CreateLiteral`.
 - LSP: the number rule recognizes the suffixes.
-- Tests: `DecimalTests`, `FeatureTests` and the suffix range checks.
+- Tests: `DecimalTests`, `FeatureTests`, the suffix range checks and the fixture `literal-suffix-wide`.
 
 ## Open Questions
 

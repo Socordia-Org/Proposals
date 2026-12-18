@@ -9,6 +9,7 @@
 
 - **Proposals sind immer auf Englisch.**
 - Geplante Sprachfeatures liegen im Ordner `planned/`, mit `Status: Draft`.
+- Solange an einem Feature gearbeitet wird, bleibt sein Proposal in `planned/` und erhält `Status: In Progress`. So sieht man, dass jemand daran arbeitet. Wird die Arbeit eingestellt, geht der Status zurück auf `Draft`.
 - Sobald ein Feature vollständig implementiert ist, wandert sein Proposal aus `planned/` in den Ordner der
   entsprechenden Sprachversion (zum Beispiel `1.0/`) - oder in den ordner "experimental" und erhält `Status: Accepted`.
 - Wird ein Feature abgelehnt, bleibt sein Proposal in `planned/`, bekommt `Status: Rejected` und einen Abschnitt
