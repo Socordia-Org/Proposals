@@ -1,0 +1,157 @@
+# Mixin Object Graph
+
+Status: Draft
+Area: Compiler
+Author: Socordia Maintainers
+Date: 2026-12-18
+
+## Summary
+
+A mixin is stored in the assembly as a graph of template objects instead of text with placeholders, and the expansion instantiates that graph directly into syntax tree nodes. No code is rendered to a string and parsed again, and every generated node knows which template node it came from, so analyzers can inspect a mixin and report findings on generated code.
+
+## Motivation
+
+Today a mixin compiles to a `Describe()` method that builds a `MixinTemplate` through `MixinTemplateBuilder`. The placeholders are objects (`Self`, `Argument`, `FieldLoop`, `FieldName`, `FieldType`, `ElementType`, `RuleCode`, `Value`), but everything between them is a `Literal` that holds source text. The expansion renders the fragments into one string, parses it with `CompilationUnit.FromText` and moves the resulting nodes into the type. This has consequences:
+
+- The structure of the generated code is lost in the assembly. A tool can only show the text (`MixinTemplate.ToSource()`), not ask what the code does.
+- A field loop repeats text, so a declaration inside the loop body is declared once per field. Changing `Comparable` to compare with a local variable failed with `The name 'order' is already declared` for exactly this reason. A graph knows that a declaration sits inside a `FieldLoop`.
+- Generated nodes have no position (`MarkGenerated` sets `Span = null`), so an analyzer cannot attach a finding to them and cannot tell them from written code.
+- Analyzers run after the mixin expansion (`MixinExpansionStage` before `AnalyzersStage`) and see only the result. Nothing checks a mixin on its own, for example a template that applies an operator to `$field` whatever its type is.
+- Two parallel models exist, `Socordia.CodeAnalysis.Mixins.Templates` (records) and `Socordia.Core.CompilerService.Templates` (runtime classes), and `MixinTemplateWriter` maps between them.
+
+## Example Usage
+
+The mixin source does not change. This is the body of `Comparable`:
+
+```
+func CompareTo(other: SELF) -> i32
+{
+    $fields { if ($field.CompareTo(other.$field) != 0) { return $field.CompareTo(other.$field); } }
+    return 0;
+}
+```
+
+Today the template of this member is one `Literal` per text run between the placeholders. With the graph it is a tree of nodes:
+
+```
+Function "CompareTo"
+  Parameter "other" : Self
+  Returns i32
+  Body
+    FieldLoop
+      If
+        NotEqual
+          Call(Member(FieldRef, "CompareTo"), [Member(Name "other", FieldRef)])
+          Int 0
+        Return Call(Member(FieldRef, "CompareTo"), [Member(Name "other", FieldRef)])
+    Return Int 0
+```
+
+A tool or a plugin that is written in C# can build the same graph without any source text:
+
+```
+var compareTo = T.Function("CompareTo")
+    .Param("other", T.Self)
+    .Returns(T.Type("i32"))
+    .Body(
+        T.ForEachField(field => T.If(
+            T.Call(field.Ref.Member("CompareTo"), T.Name("other").Member(field)).NotEqual(0),
+            T.Return(T.Call(field.Ref.Member("CompareTo"), T.Name("other").Member(field))))),
+        T.Return(0));
+```
+
+A template analyzer reports a finding on the mixin, with the node that causes it:
+
+```
+Comparable.scs: Operator '<' is applied to a field of any type. Use 'CompareTo' or declare a rule for the types it supports.
+```
+
+## Definition
+
+The runtime assembly has no dependencies, so the graph is defined there with a small closed set of classes. Syntax is one generic node with a kind and properties, and the nodes with a meaning for the template are the existing placeholders.
+
+```
+// Socordia.Core.CompilerService.Templates (sketch)
+abstract class TemplateNode { int Id; }
+
+// Syntax of the generated code. Kind is the name of a node kind such as "If", "Call" or "BinaryOperator", not source text.
+sealed class SyntaxNode(string kind, TemplateProperty[] properties, TemplateNode[] children) : TemplateNode;
+
+// The placeholders that exist today, now as nodes of the same graph.
+sealed class SelfNode;
+sealed class ArgumentNode(string parameter);
+sealed class FieldLoopNode(string separator, TemplateNode[] body);
+sealed class FieldNameNode;
+sealed class FieldTypeNode;
+sealed class ElementTypeNode;
+sealed class RuleNode(string side, TemplateNode subject);   // was RuleCode
+sealed class ValueNode;
+
+// Source text of an assembly that was written before the graph. Read, never written.
+sealed class RawSyntaxNode(string text);                       // was Literal
+
+// What the compiler does with a graph (Socordia.CodeAnalysis)
+interface ITemplateInstantiator { IReadOnlyList<AstNode> Instantiate(MixinTemplate template, InstantiationContext context); }
+record InstantiationContext(string Target, Arguments Arguments, IReadOnlyList<MixinField> Fields, Rules Rules);
+
+// Where a generated node came from
+record GeneratedFrom(string Mixin, int TemplateNodeId, MixinReference IncludedBy);
+
+// Optional analysis of a template
+interface IMixinAnalyzer
+{
+    IReadOnlyList<DiagnosticDescriptor> SupportedDiagnostics { get; }
+    void Analyze(TemplateAnalysisContext context);
+}
+```
+
+## Behavior
+
+- **Authoring stays the same.** The parser reads the mixin as today. `MixinTemplateModelBuilder` translates the parsed body into graph nodes node by node instead of cutting source text into fragments (`MixinFragmenter`). A placeholder becomes its node, any other syntax becomes a `SyntaxNode` of the kind of its AST node.
+- **Storage.** `MixinTemplateWriter` keeps emitting a `Describe()` method that constructs the graph with the builder, so the template stays readable by reflection and needs no new metadata format. `Literal` is no longer written.
+- **Instantiation.** The expander walks the graph with an `InstantiationContext` and creates AST nodes directly. A `FieldLoopNode` instantiates its body once per field and a `ArgumentNode` becomes the node of the argument. No text is rendered and `CompilationUnit.FromText` is not called for mixin members.
+- **Hygiene.** A local that a template declares inside a `FieldLoopNode` is scoped to one iteration or gets a fresh name, so the body can declare a variable without a clash between fields.
+- **Origin.** Every instantiated node gets a `GeneratedFrom`. It replaces `Span = null`, so a finding on generated code can point to the template node and to the `includes` clause that caused it.
+- **Template analyzers.** An `IMixinAnalyzer` visits the graph once per mixin. It runs when a library is compiled and when an editor reads the template of a referenced assembly, because no source is needed. It is optional: without any analyzer the expansion behaves as it does without this proposal.
+- **Instance diagnostics.** Existing analyzers see generated nodes with their origin. A finding on a generated node is reported at the `includes` reference, with the mixin and the template node in the message. Analyzers that judge written style, such as whitespace or unused functions, skip nodes that have an origin.
+- **Old assemblies.** A template that contains `Literal` fragments is read as `RawSyntaxNode`. The expander parses its text as it does today, and template analyzers report it as opaque, because they cannot look inside it.
+- **Printing.** `MixinTemplate.ToSource()` becomes a printer over the graph, so the source shown for a generated member (see `mixin-extensions.md`) follows the formatter instead of the text of the original file.
+- **Errors.** A graph that names an unknown node kind or a missing property is a compile error at the mixin, not at the type that includes it.
+
+## Alternatives
+
+- **Keep text templates and add a better parser step.** The structure would still be recovered from text at every expansion, and there would still be no origin on the nodes.
+- **A typed class for every node kind (about 100 AST classes, mirrored in the runtime).** Strong typing, but the runtime would copy the whole syntax tree and change with every new language feature. The generic `SyntaxNode` with a converter in `Socordia.CodeAnalysis` keeps the runtime small.
+- **Serialize the mixin's AST as a binary resource.** Compact, but it needs a new metadata format and a reader in every tool. `Describe()` already works and can be inspected without one.
+- **Macros as the mechanism.** The macro system could generate members, but a macro runs when the type is compiled and has no template to inspect.
+
+## Impact
+
+- Compatibility: mixin source does not change. Assemblies with `Literal` templates still load through `RawSyntaxNode`. The version of the template format is written so a reader can refuse a newer one.
+- Compiler: `MixinTemplateModelBuilder`, `MixinTemplateWriter`, `MixinTemplateReader` and `MixinExpander` change. The renderer (`MixinTemplateRenderer`, `RenderBody`) and the text parse step are removed once no path needs them. The two parallel template models are merged into one.
+- Dependencies: the graph classes live in `Socordia.Runtime`. Only `SocordiaC` references it today, so `Socordia.CodeAnalysis` needs a reference or the vocabulary moves to a shared assembly.
+- LSP and SDK: hover and definition for generated members can name the template node. The analyzer API gets `IMixinAnalyzer`.
+- Tests:
+  - Round trip: the AST of every base mixin, translated to a graph and instantiated, equals the AST of the current text path. This is the safety net for the migration.
+  - An old assembly with `Literal` templates still expands.
+  - A declaration inside a field loop does not clash between two fields.
+  - A generated node has an origin, and a finding on it is reported at the `includes` reference.
+  - A template analyzer finds an operator applied to `$field`.
+- Migration in steps: (1) graph classes and the builder, with `RawSyntaxNode` for everything, (2) instantiator and the round-trip test, (3) origin on nodes, (4) template analyzers, (5) remove the text renderer.
+
+## Open Questions
+
+- Placeholders inside strings and names: `Serialize` writes `"$field="`, `DebugPrint` writes `"SELF { "`, and a parameter is named `__$field`. A string property needs a value that is a list of text and placeholder parts, resolved when the template is instantiated.
+- `$fields` blocks: the parser skips the separator and the block, so they are not nodes today. The body is a list of statements in one place (`$fields { total = total + $field; }`) and a single expression in another (`$fields(' + ", " + ') { $field }`). The parser has to read both forms as a loop node.
+- Separators: decided as an explicit node. A loop node carries its separator as a node of its own, with a kind that says where it applies: an operator between expressions (` + ", " + `) or a list separator (`, ` between arguments). The graph states this kind when the template is written, so the reader does not infer it from the parent.
+- `$fields` parsing: decided to read both forms as loop nodes, the statement form (`$fields { total = total + $field; }`) and the expression form (`$fields(' + ", " + ') { $field }`). This changes the parser, which today skips the block, and so it also affects macros.
+- Implemented so far: `SyntaxEncoder` and `SyntaxDecoder` describe any node as kind, properties and children, and every mixin declaration of the base library survives the round trip.
+- Parser change attempted and reverted: reading `$fields` as a loop node in the statement parser and in the expression parser raised the compiler suite from 29 to 118 failures. Only the statement parser at HEAD plus the expression path brought 2 more, so the statement parser caused most of it. The cause is not found. The change is not committed. The next attempt starts from the failing tests one by one, with the statement parser alone, and measures the suite after each step.
+- Order of the remaining steps: first the instantiator with `$fields` kept as text, so the graph gives origin and template analyzers without touching the parser. The parser change follows as its own step.
+
+- Does a generic `SyntaxNode` with properties cover every AST node? The nodes read for this proposal (`MixinDeclaration`, `ClassDeclaration`, `ImplementationDeclaration`) keep their data in `Children` and `Properties`, but this was not checked for all of them.
+- Should the graph be written as builder calls in `Describe()` or as a compact binary resource? Large templates make many calls.
+- Where does the vocabulary live: `Socordia.Runtime`, or a new assembly that both the runtime and `Socordia.CodeAnalysis` reference?
+- Mixin capabilities are not part of this proposal. A template could declare what it needs from the type and from its fields, for example `requires fields: System.IComparable<SELF_FIELD>;`, and report one error at the `includes` clause when that is not met. This waits for the graph, and a later proposal decides it.
+- How are rules (`$rule`, `$code`) analyzed: as part of the graph of the member that uses them, or on their own?
+- Do template analyzers get their own diagnostic ids, or the range of the existing built-in analyzers?
