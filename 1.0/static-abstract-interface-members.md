@@ -1,6 +1,6 @@
 # Static Abstract Interface Members
 
-Status: Draft
+Status: Accepted
 Area: Language
 Author: Socordia Maintainers
 Date: 2026-12-16
@@ -34,10 +34,14 @@ static abstract func <name>(<parameters>) -> <type>;
 ## Behavior
 
 - Implementing types name the interface after `:`, as usual.
-- The static method must match the fully resolved signature. A same-named instance method is not enough.
-- A call such as `T::Zero()` is bound to the generic constraint and forwarded to the concrete type. It is not dispatched through an instance, reflection, or an interface type without a concrete receiver.
+- The static method must match the fully resolved signature, including through generic substitution and inherited interfaces. A same-named instance method is not enough.
+- Static interface members are emitted as `public static virtual abstract` with `HideBySig` and without `NewSlot`; implementing static methods are `public static`. The implementation is bound through `MethodImpl`.
+- Only `abstract` static interface members are allowed, and they cannot have a body. A static abstract member outside an interface is an error.
+- A call such as `T::Zero()` is bound to the generic constraint and forwarded to the concrete type. Positional and named arguments, generic static members, and calls through inherited constraints are supported. It is not dispatched through an instance, reflection, or an interface type without a concrete receiver.
+- The feature requires language version 3 and target framework `net7.0`.
 - Static abstract methods come first. Operators and properties for .NET generic math follow. Default implementations are a separate step.
 - Missing members, signature mismatches, and calls without a matching constraint are reported with specific diagnostics.
+- C# and Socordia declare and consume the same contract in either direction.
 
 ## Alternatives
 
