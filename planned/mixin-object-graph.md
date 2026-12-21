@@ -115,7 +115,7 @@ interface IMixinAnalyzer
 - **Template analyzers.** An `IMixinAnalyzer` visits the graph once per mixin. It runs when a library is compiled and when an editor reads the template of a referenced assembly, because no source is needed. It is optional: without any analyzer the expansion behaves as it does without this proposal.
 - **Instance diagnostics.** Existing analyzers see generated nodes with their origin. A finding on a generated node is reported at the `includes` reference, with the mixin and the template node in the message. Analyzers that judge written style, such as whitespace or unused functions, skip nodes that have an origin.
 - **Old assemblies.** A template that contains `Literal` fragments is read as `RawSyntaxNode`. The expander parses its text as it does today, and template analyzers report it as opaque, because they cannot look inside it.
-- **Printing.** `MixinTemplate.ToSource()` becomes a printer over the graph, so the source shown for a generated member (see `mixin-extensions.md`) follows the formatter instead of the text of the original file.
+- **Printing.** `MixinTemplate.ToSource()` becomes a printer over the graph, so the source shown for a generated member (see `../1.0/mixin-extensions.md`) follows the formatter instead of the text of the original file.
 - **Errors.** A graph that names an unknown node kind or a missing property is a compile error at the mixin, not at the type that includes it.
 
 ## Alternatives
