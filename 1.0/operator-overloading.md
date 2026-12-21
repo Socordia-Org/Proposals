@@ -44,7 +44,7 @@ operator func <name>(<lhs>, <rhs>) -> <type> { <body> }
 - An operator that has no declaration for the operand types is reported as an error.
 - An unknown operator name stays a plain static method.
 - `<<`, `>>` and `**` can be overloaded with `left_shift`, `right_shift` and `power`; see [bit-and-power-operators](../planned/bit-and-power-operators.md).
-- On a type of another assembly, an `operator func` in an `implement` block is emitted into an extension holder class and found by its operand types; see [extension-methods](../planned/extension-methods.md).
+- On a type of another assembly, an `operator func` in an `implement` block is emitted into an extension holder class and found by its operand types; see [extension-methods](extension-methods.md).
 
 ## Alternatives
 

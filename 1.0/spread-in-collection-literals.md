@@ -1,6 +1,6 @@
 # Spread In Collection Literals
 
-Status: Draft
+Status: Accepted
 Area: Language
 Author: Socordia Maintainers
 Date: 2026-12-16
@@ -30,12 +30,12 @@ let values = [..(1..4), 10];
 
 - `..source` is a spread only at the start of a list entry. `1..4` on its own stays a range.
 - In `[..(1..4)]`, the inner range is the source of the outer spread.
-- The first stage supports arrays as the result and one-dimensional arrays or `IEnumerable<T>` as sources.
+- The result is an array. The sources are one-dimensional arrays or `IEnumerable<T>`.
 - Normal implicit conversions apply to the target element type.
 - Without a target type, the element type is determined from single values and spread element types by the rules for ordinary literals. When no unique type exists, an explicit type is required.
 - Entries are evaluated from left to right. Each source is evaluated once and enumerated completely before the next entry is evaluated. The result is a materialized array, not a deferred query.
 - Empty sources add nothing. The enumerator is released on errors too.
-- Multidimensional arrays and asynchronous sources are not accepted at first.
+- Multidimensional arrays and asynchronous sources are not accepted.
 - An error in a source is reported at the spread entry.
 
 ## Alternatives

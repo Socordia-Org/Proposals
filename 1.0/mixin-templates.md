@@ -1,0 +1,137 @@
+# Mixin Templates
+
+Status: Accepted
+Area: Language
+Author: Socordia Maintainers
+Date: 2026-12-21
+
+## Summary
+
+A mixin template language that runs during expansion: compile-time conditions and variables, member loops with
+filtering and ordering, name transforms, generated constructors, hygiene via `$gensym`, rule fallbacks by type
+category or interface constraint, and member requirements in `requires`. Together these let one mixin adapt to the
+shape of its target instead of only repeating a fixed body.
+
+## Motivation
+
+A mixin that adds `Equals`, `Hashing`, serialization or wrappers needs to ask what the target provides. Without
+conditions a mixin can only generate every member unconditionally; without loops over methods, parameters or
+annotations it cannot delegate or wrap existing members; without ordering or filtering a generated declaration cannot
+depend on a stable member order; and without member requirements a mixin cannot state that it needs a property or
+function rather than only an interface.
+
+## Example Usage
+
+```sc
+public mixin Rules for class
+{
+    requires prop Count: i32, func Clone() -> Self;
+
+    $let hasX = $has(field, X);
+    $if $hasX && $is(class) { let HasX: bool; }
+    $else { let MissingX: bool; }
+
+    $properties(where: $name != "X", order: $name, descending: true) {
+        let Extra$name|pascal: i32;
+    }
+
+    $init {
+        $fields { self.$name = $name; }
+    }
+
+    $rule(text, i32)    { "number" }
+    $rule(text, *:IMarker) { "marked" }
+    $rule(text, ?class) { "class" }
+    $rule(text, *[])    { "array" }
+    $rule(text, *)      { "other" }
+
+    implement SELF
+    {
+        func Describe() -> string
+        {
+            return $fields(' + ", " + ') { $code(text, $field) };
+        }
+    }
+}
+```
+
+## Definition
+
+```ebnf
+<mixin_condition> ::= "$if" <expression> "{" <body> "}"
+                   | "$when" <expression> "{" <body> "}"
+                   | "$else" "if" <expression> "{" <body> "}"
+                   | "$else" "{" <body> "}"
+<mixin_variable>  ::= ("$let" | "$const") <name> "=" <expression> ";"
+<mixin_loop>      ::= "$" <loop-kind> <loop-options>? "{" <body> "}"
+<loop-kind>       ::= "fields" | "properties" | "methods" | "parameters" | "constructors"
+                   | "indexers" | "annotations" | "constants"
+<loop-options>    ::= "(" ("where" | "order" | "descending" | "separator") ":" <expression>
+                           ("," ...)* | <separator> ")"
+<mixin_init>      ::= "$init" <parameters>? "{" <body> "}"
+<transform>       ::= "upper" | "lower" | "pascal" | "camel" | "snake" | "prefix" "(" ... ")"
+                   | "suffix" "(" ... ")" | "concat" "(" ... ")" | "length" | "trim"
+                   | "replace" "(" ... ")" | "gensym"
+<rule-selector>   ::= <typename> | "*:" <typename> | "?" <target-kind> | "*[]" | "*"
+<member-require>  ::= <interface-typename>
+                   | "func" <name> "(" <parameters> ")" "->" <type>
+                   | "prop" <name> ":" <type>
+                   | "let" <name> ":" <type>
+```
+
+## Behavior
+
+- Conditions select the first matching branch; `$if`, `$when`, `$else if` and `$else` are supported. Expressions may
+  use `!`, `&&`, `||`, `==`, `!=`, `<`, `<=`, `>`, `>=`, `+`, `-`, `*`, `/`, `%`, string members (`StartsWith`,
+  `EndsWith`, `Contains`, `ToUpper`, `ToLower`, `Trim`, `Replace`, `Length`) and compile-time predicates: `$has`,
+  `$hasAnnotation`, `$implements`, `$is`, `$param` and the loop-count functions.
+- `$let` and `$const` bind compile-time values; `$const` bindings cannot be reassigned. Mixin parameters and the
+  target's name and kind are available as values.
+- Loops repeat their body per member. Inside a loop `$name`, `$type`/`$memberType`, `$kind`, `$index`, `$count`,
+  `$first`, `$last`, `$isStatic`, `$isReadOnly` and `$annotations` describe the current item, and the kind-specific
+  name (`$field`, `$property`, `$method`, `$parameter`, `$constructor`, `$indexer`, `$annotation`, `$constant`) is
+  available.
+- Loop options `where` and `order` filter and sort items; `descending: true` reverses an order; `separator` or a
+  first positional string joins repetitions. `$parameters` uses the enclosing method's parameters when inside one,
+  otherwise the target's parameters.
+- Transforms apply with `|` or as a call: `upper`, `lower`, `pascal`, `camel`, `snake`, `prefix`, `suffix`, `concat`,
+  `length`, `trim`, `replace` and `gensym`. `$gensym` appends a per-expansion counter.
+- `$init` generates a constructor, optionally with a parameter header. The body is rendered with the same template
+  constructs; field defaults are not synthesized automatically.
+- Rules are selected by specificity: exact type, matching `*:IFoo` constraint, target kind (`?class`, `?struct`,
+  `?enum`, `?union`, `?interface`), `*[]`, then `*`. Nested generic type arguments are scanned as one selector. Ties
+  report an ambiguous rule selection instead of choosing one.
+- `requires` accepts interfaces and member signatures (`func`, `prop`, `let`), comma-separated in one clause. Member
+  requirements compare name, parameter types and return type; parameter names are ignored. `Self` and `SELF` stand
+  for the target type. A member generated by another mixin in the same expansion satisfies a requirement.
+- Missing interfaces, missing members, unmatched rule types and ambiguous rule selections are compile-time
+  diagnostics. The diagnostics do not prevent the rest of the mixin from expanding.
+- Expansion remains compile-time only; no template state survives into the generated assembly.
+
+## Alternatives
+
+- **Only `$if $type.StartsWith("...")`.** Enough to distinguish tuple targets, but cannot gate members on what the
+  target provides or generate from existing members. The condition was generalized instead.
+- **Runtime reflection.** Generated code should be ordinary compiled members; checking the target at compile time
+  keeps the output statically typed and usable from libraries.
+- **One rule per member.** Requiring every mixin to list concrete member names prevents reuse for arbitrary targets.
+  Selectors with category and interface fallbacks keep rules independent of names.
+
+## Impact
+
+- Compatibility: existing mixins without the new constructs render unchanged. Rules that previously relied on the
+  fixed exact/`*[]`/`*` order still select the same rules; new selectors only win when more specific.
+- Compiler: `MixinLogic`, `MixinFragmenter`, `MixinTemplateModelBuilder`, `MixinExpander`, `MixinDeclarationParser`
+  and `MixinRequirements` evaluate and validate the constructs; `$rule` scanning handles interface and kind selectors
+  and nested generic arguments.
+- LSP: generated members keep their origin to the mixin; diagnostics report missing requirements and ambiguous or
+  missing rules at the source declaration.
+- Tests: `MixinTests`, `MixinPlaceholderTests` and `MixinParsingTests` cover conditions, loops, options, transforms,
+  `$init`, `$gensym`, rule selectors and ambiguity, and member requirement matching.
+
+## Open Questions
+
+- Should `$quote`/`$splice` AST splicing be added, or are source-text placeholders with `$gensym` sufficient?
+- Should `$init` synthesize field defaults or primary-constructor assignment automatically?
+- Should static-member loops become distinct from `$constants` once the language supports static members broadly?
+- Should an unmatched or ambiguous rule be a hard error that suppresses the generated member, or stay a diagnostic?
