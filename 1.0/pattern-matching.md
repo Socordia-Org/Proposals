@@ -1,6 +1,6 @@
 # Pattern Matching
 
-Status: In Progress
+Status: Accepted
 Area: Language
 Author: Socordia Maintainers
 Date: 2026-12-16
@@ -44,9 +44,10 @@ if (shape is Circle c) {
 match <expression> { <pattern> [when <condition>] => <expression>, ... }
 match (<expression>) { case <pattern> [when <condition>]: <statement> ... default: <statement> ... }
 <expression> is <pattern>
+match_node(<expression>) { <node-pattern> [when <condition>] => <quotation>, ... }
 ```
 
-Planned pattern forms: constant, type, property, tuple, range and discard `_`.
+Pattern forms: constant, type, property, tuple, range and discard `_`. In typed macros, node patterns use the node types of `AstNode` and their properties.
 
 ## Behavior
 
@@ -54,7 +55,7 @@ Planned pattern forms: constant, type, property, tuple, range and discard `_`.
 - The first matching arm is taken.
 - The statement form runs the statements of the first matching case, like a C# `switch` statement; the expression form produces the value of the first matching arm, like a C# `switch` expression.
 - A `match` must be exhaustive, as a statement and as an expression. A value that no case covers is a compiler error at the `match`, not a warning; see the exhaustiveness section below.
-- Matching on AST nodes in macros uses the node types of `AstNode`.
+- Matching on AST nodes in macros uses `match_node` with the node types of `AstNode`. A bound node pattern captures the node's source, and `$name` pastes it into the quotation.
 
 ## Exhaustiveness
 
@@ -78,10 +79,9 @@ Syntax that differs from C#. The statement and expression forms follow the C# `s
 - Compatibility: `match` and `is` are new; existing identifiers with these names need checking.
 - Compiler: pattern lowering to conditional branches for the statement and expression form, and an exhaustiveness check for every `match`.
 - LSP: missing cases are proposed, and bound variables are resolved in the arm.
-- Macros: `match_node` depends on this feature.
+- Macros: `match_node` uses the pattern forms on AST node types and captures matched nodes as template bindings.
 - Tests: complete and incomplete matches in both forms, filtered and restrictive cases, explicit catch-all, exhaustiveness over unions and other types, unions from referenced assemblies, and recompilation after adding a variant.
 
 ## Open Questions
 
-- Which pattern forms come first?
-- Should macros match AST nodes through the node types or through a dedicated pattern syntax?
+- None. The compiler implements the constant, type, property, tuple, range and discard patterns in both `match` forms, `when` guards, `is` patterns and `match_node` in macros.
