@@ -70,7 +70,7 @@ func <name><T>(<parameters>) -> T where T : <constraint> { ... }
 
 Generate a copy for each type argument. This does not scale and was not chosen.
 
-Use-site variance annotations at each conversion. This repeats the intent at every use and does not map to CLR variance metadata.
+Use-site variance attributes at each conversion. This repeats the intent at every use and does not map to CLR variance metadata.
 
 ## Impact
 

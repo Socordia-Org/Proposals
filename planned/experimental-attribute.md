@@ -43,7 +43,7 @@ func main() {
 @Experimental("<message>")
 ```
 
-The annotation is written on a type, a function, a field or a property. The message is optional.
+The attribute is written on a type, a function, a field or a property. The message is optional.
 
 ## Behavior
 
@@ -51,10 +51,10 @@ The annotation is written on a type, a function, a field or a property. The mess
 - A declaration that is experimental and used inside another experimental declaration is not reported, because the caller is
   experimental as well.
 - The warning can be turned off with `.editorconfig` like any other diagnostic, and it is not an error by default.
-- The annotation is emitted as `ExperimentalAttribute`. An experimental declaration of a library is reported to a consumer of
+- The attribute is emitted as `ExperimentalAttribute`. An experimental declaration of a library is reported to a consumer of
   that library in the same way.
 - Selecting the `experimental` language version does not change the warning. The two settings are independent.
-- An annotation on a declaration that is not a type, function, field or property is an error.
+- An attribute on a declaration that is not a type, function, field or property is an error.
 
 ## Alternatives
 
@@ -64,7 +64,7 @@ The annotation is written on a type, a function, a field or a property. The mess
 
 ## Impact
 
-- Compatibility: `Experimental` is a new annotation name. The `experimental` language version is not affected.
+- Compatibility: `Experimental` is a new attribute name. The `experimental` language version is not affected.
 - Compiler: emits `ExperimentalAttribute`, and reports a warning at each use from outside an experimental declaration.
 - LSP: a use of an experimental declaration is shown as a warning, and hover shows the message.
 - SDK: no change.
@@ -74,5 +74,5 @@ The annotation is written on a type, a function, a field or a property. The mess
 ## Open Questions
 
 - Should an experimental use be a warning or an informational message by default?
-- Should a library be able to set a default for all its declarations, for example one annotation on the module?
+- Should a library be able to set a default for all its declarations, for example one attribute on the module?
 - Which diagnostic id does the warning use, and should it be a separate id from other warnings?

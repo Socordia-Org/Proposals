@@ -48,7 +48,7 @@ No attribute, and rely on analyzers. Analyzers need to be installed separately, 
 
 ## Impact
 
-- Compiler: a warning at expression statements of annotated calls.
+- Compiler: a warning at expression statements of calls to methods carrying the attribute.
 - LSP: the same warning, with the same configuration.
 - Tests: an ignored call, an explicit discard, and use as an argument, plus a diagnostic for a call into a referenced Socordia library.
 

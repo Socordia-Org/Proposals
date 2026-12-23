@@ -41,30 +41,30 @@ func main() {
 <parameter>: <type>
 ```
 
-The annotation is written on a parameter of a function or constructor. It has no arguments.
+The attribute is written on a parameter of a function or constructor. It has no arguments.
 
 ## Behavior
 
 - A value is a compile-time constant when the compiler's constant folding evaluates it, for example a literal, a `const`
   name, or an arithmetic expression of constants. This is the same folding that already exists for constants.
 - An argument that is not a compile-time constant is an error at that argument. The error names the parameter.
-- The annotation is checked at each call that the compiler resolves. Calls through a delegate variable are checked against
-  the delegate's signature, which carries no annotation in this version.
-- The annotation has no effect on the value at run time. The compiler emits `ConstantExpectedAttribute` on the parameter.
+- The attribute is checked at each call that the compiler resolves. Calls through a delegate variable are checked against
+  the delegate's signature, which carries no attribute in this version.
+- The attribute has no effect on the value at run time. The compiler emits `ConstantExpectedAttribute` on the parameter.
 - A parameter that is left out and takes a default value is checked against the default, which must be a constant.
-- The annotation on a parameter of a type that is not a primitive or `string` is an error.
+- The attribute on a parameter of a type that is not a primitive or `string` is an error.
 
 ## Alternatives
 
-- **An enum parameter.** An enum restricts the values, but it is a new type for every API. The annotation keeps the
+- **An enum parameter.** An enum restricts the values, but it is a new type for every API. The attribute keeps the
   type and restricts only how the value is produced.
 - **A run-time check.** A check that throws at run time is found late. The compile-time check reports at the call.
 
 ## Impact
 
-- Compatibility: `ConstantExpected` is a new annotation name. Existing code that has no annotation is unchanged.
-- Compiler: checks each annotated argument with the existing constant folding, and emits the attribute on the parameter.
-- LSP: the annotation is shown in hover; an argument that is not constant is reported in the editor.
+- Compatibility: `ConstantExpected` is a new attribute name. Existing code that has no attribute is unchanged.
+- Compiler: checks each argument carrying the attribute with the existing constant folding, and emits the attribute on the parameter.
+- LSP: the attribute is shown in hover; an argument that is not constant is reported in the editor.
 - SDK: no change.
 - Tests: a literal and a `const` name are accepted; a run-time value is rejected at the argument; a default value is
   checked; the attribute is emitted on the parameter.
@@ -74,4 +74,4 @@ The annotation is written on a parameter of a function or constructor. It has no
 - Should a constant of a user type be accepted, or only primitives and `string`?
 - Should a `string` argument be checked for content, for example that a format is one of a known set? This proposal
   checks only that the value is constant.
-- Does the check run on calls through a delegate when the delegate type declares the annotation?
+- Does the check run on calls through a delegate when the delegate type declares the attribute?

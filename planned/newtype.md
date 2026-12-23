@@ -35,7 +35,7 @@ public newtype <Name> = <base value type>;
 - Operators of the base type are not inherited automatically.
 - A newtype is different from a type tag. It names a different domain type and does not check a value condition.
 - The CLR default value stays valid. A newtype does not guarantee, for example, that an ID is not `0`.
-- The first stage supports plain value types as the base. The .NET representation is aligned with readonly structs.
+- The first stage supports plain value types as the base. The .NET representation is aligned with immutable structs, which are the default in Socordia.
 
 ## Alternatives
 

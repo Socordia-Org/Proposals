@@ -136,7 +136,7 @@ public static abstract sealed class <Type><Arity>Extensions   // [Extension]
 - The getter becomes `get_<Name>` and the setter becomes `set_<Name>`, each with the target value as the first parameter and the property type as the result or the `value` parameter. A member read falls back to `get_<Name>` when the type has no field or instance property getter. The setter is emitted as an extension method, but assigning `value.Name = x` does not fall back to it yet.
 - `self` is the first parameter. For a struct it is a copy, so an extension cannot change the caller's value.
 - The number of type arguments written in the target must match the target's arity. A written name that does not resolve to a type is a type parameter of the extension.
-- Annotations, default values, `out`, `params` and generic constraints of the function are kept.
+- Attributes, default values, `out`, `params` and generic constraints of the function are kept.
 - Extension methods are found at these places, always after the normal lookup has found nothing:
 
 | Place | Behavior |

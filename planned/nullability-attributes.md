@@ -7,7 +7,7 @@ Date: 2026-12-17
 
 ## Summary
 
-The attributes that describe whether a value may be `null` are added as annotations: `AllowNull`, `DisallowNull`,
+The attributes that describe whether a value may be `null` are added as attributes: `AllowNull`, `DisallowNull`,
 `MaybeNull`, `NotNull`, `MaybeNullWhen`, `NotNullWhen`, `NotNullIfNotNull`, `MemberNotNull` and `MemberNotNullWhen`. Each is
 emitted as the C# attribute of the same name, so C# consumers of a Socordia library see the same nullability contract.
 
@@ -52,7 +52,7 @@ func copy_name(@NotNullIfNotNull("value") value: string) -> string { ... }
 ## Behavior
 
 - The attributes describe a contract for consumers. Socordia checks them in the same way as the existing `T?` and `none`
-  rules: the declaration is valid when its annotation matches the type.
+  rules: the declaration is valid when its attribute matches the type.
 - `NotNull` on a type that is already not nullable is accepted and has no effect.
 - `NotNullIfNotNull` names a parameter of the same signature. A name that is not a parameter is an error.
 - `MemberNotNull` and `MemberNotNullWhen` name fields or properties of the declaring type. A name that is not a member of that
@@ -72,8 +72,8 @@ func copy_name(@NotNullIfNotNull("value") value: string) -> string { ... }
 
 ## Impact
 
-- Compatibility: nine new annotation names. Existing code without them is unchanged.
-- Compiler: checks each annotation against the declaration's type and emits the matching attribute.
+- Compatibility: nine new attribute names. Existing code without them is unchanged.
+- Compiler: checks each attribute against the declaration's type and emits the matching attribute.
 - LSP: the contract is shown in hover; a `NotNullIfNotNull` or `MemberNotNull` name that is wrong is reported in the editor.
 - SDK: no change.
 - Tests: each attribute is emitted with its name; a wrong target is an error; a wrong parameter or member name is an error;

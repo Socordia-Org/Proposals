@@ -7,7 +7,7 @@ Date: 2026-12-16
 
 ## Summary
 
-A free function annotated with `@ModuleInitializer` runs once, before any other code of the module. The compiler emits the call into the module's type initializer.
+A free function carrying `@ModuleInitializer` runs once, before any other code of the module. The compiler emits the call into the module's type initializer.
 
 ## Motivation
 
@@ -34,8 +34,8 @@ func <name>() -> none { <body> }
 - Calls run in the order of declaration.
 - The runtime runs the initializer exactly once.
 - The function takes no parameters and returns nothing.
-- An annotation on any other declaration is reported.
-- The annotated function is not part of the public surface, so it needs no documentation comment.
+- An attribute on any other declaration is reported.
+- The function carrying the attribute is not part of the public surface, so it needs no documentation comment.
 
 ## Alternatives
 
@@ -43,9 +43,9 @@ Static constructors on a type. These run lazily and cannot guarantee the order o
 
 ## Impact
 
-- Compatibility: the annotation is new.
+- Compatibility: the attribute is new.
 - Compiler: `CollectFunctionsListener.RegisterModuleInitializer` and `CompileFunctionsStage`.
-- LSP: `MissingDocCommentTests` skips annotated functions.
+- LSP: `MissingDocCommentTests` skips functions carrying the attribute.
 - Tests: `ModuleInitializerTests` and `MissingDocCommentTests.ModuleInitializer_IsNotReported`.
 
 ## Open Questions

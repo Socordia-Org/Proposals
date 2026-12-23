@@ -43,7 +43,7 @@ Require the declaring file to be imported. This leaves the library's own types i
 ## Impact
 
 - Compatibility: names that were unknown in other modules now resolve.
-- Compiler: `CollectUnitGroupsStage` records each group with its base unit, and the library annotation carries the group name.
+- Compiler: `CollectUnitGroupsStage` records each group with its base unit, and the library attribute carries the group name.
 - LSP: the group names are offered in other modules.
 - Tests: `DefaultImportTests.BaseUnitGroupNames_AreUsableInAConsumer` and `NoDefaultImports_HidesBaseUnitGroupNames`.
 

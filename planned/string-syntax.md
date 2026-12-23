@@ -1,4 +1,4 @@
-# String Syntax Annotation
+# String Syntax Attribute
 
 Status: Draft
 Area: Tooling
@@ -19,7 +19,7 @@ string. A mistake such as an unclosed group in a pattern is found only at run ti
 - An invalid pattern like `"(ab"` compiles and fails when it runs.
 - A JSON or URI argument gets no help in the editor.
 
-C# solves this with the `StringSyntaxAttribute`. Socordia has no equivalent, and its annotations are only metadata for
+C# solves this with the `StringSyntaxAttribute`. Socordia has no equivalent, and its attributes are only metadata for
 the runtime, so the editor cannot use them yet.
 
 ## Example Usage
@@ -43,42 +43,42 @@ public class Config
 <syntax>  ::= Regex | Json | Uri | Xml | CompositeFormat | DateTimeFormat | GuidFormat
 ```
 
-The annotation is written on a parameter, a field or a function that returns `string`. The argument is one of the names
+The attribute is written on a parameter, a field or a function that returns `string`. The argument is one of the names
 above. The names match the values of the C# `StringSyntaxAttribute`, so a Socordia library can be used by C# code with the
 same meaning.
 
 ## Behavior
 
-- The annotation is valid on a `string` parameter, a `string` field and a function whose return type is `string`.
-- An unknown syntax name is an error at the annotation.
-- The annotation is emitted as `StringSyntaxAttribute` with the same name, so C# consumers see the same mark.
-- The annotation has no effect at run time. The compiler does not check the content of a string literal against the
+- The attribute is valid on a `string` parameter, a `string` field and a function whose return type is `string`.
+- An unknown syntax name is an error at the attribute.
+- The attribute is emitted as `StringSyntaxAttribute` with the same name, so C# consumers see the same mark.
+- The attribute has no effect at run time. The compiler does not check the content of a string literal against the
   syntax in this version.
-- A literal passed to an annotated parameter that is not valid for the syntax gives a warning, for example a `Regex`
+- A literal passed to an parameter carrying the attribute that is not valid for the syntax gives a warning, for example a `Regex`
   parameter given `"(ab"`. A value that is not a literal is not checked.
-- The annotation on a type other than `string` is an error.
+- The attribute on a type other than `string` is an error.
 
 ## Alternatives
 
 - **Type aliases such as `Regex` as its own type.** A separate type would change every API that takes a pattern.
-  The annotation keeps `string` and adds only the meaning.
-- **No annotation, only analyzers.** Analyzers need a per-method rule list. The annotation puts the meaning next to the
+  The attribute keeps `string` and adds only the meaning.
+- **No attribute, only analyzers.** Analyzers need a per-method rule list. The attribute puts the meaning next to the
   declaration, where both the compiler and the editor can read it.
 
 ## Impact
 
-- Compatibility: `StringSyntax` is a new annotation name. Existing code that has no annotation is unchanged.
+- Compatibility: `StringSyntax` is a new attribute name. Existing code that has no attribute is unchanged.
 - Compiler: emits `StringSyntaxAttribute` on parameters, fields and return values. Checks the argument name, and the
-  annotation target.
-- LSP: offers the syntax names after `@StringSyntax(`. Completion, highlighting and literal checks for an annotated
-  parameter depend on the syntax and are a separate step.
+  attribute target.
+- LSP: offers the syntax names after `@StringSyntax(`. Completion, highlighting and literal checks for a parameter
+  carrying the attribute depend on the syntax and are a separate step.
 - SDK: no change.
-- Tests: an annotation on a parameter, field and return value is emitted with the attribute; an unknown name is an
-  error; an annotation on an `int` is an error; a metadata check against the C# `StringSyntaxAttribute` values.
+- Tests: an attribute on a parameter, field and return value is emitted with the attribute; an unknown name is an
+  error; an attribute on an `int` is an error; a metadata check against the C# `StringSyntaxAttribute` values.
 
 ## Open Questions
 
-- Can an annotation argument be a bare name such as `Regex`? The parser reads arguments as expressions, and no existing
+- Can an attribute argument be a bare name such as `Regex`? The parser reads arguments as expressions, and no existing
   test uses a bare name, so this form must be confirmed before the feature is built.
 - Should a literal that is invalid for the syntax be an error or a warning?
 - Which syntaxes are in scope for the first version: only the C# set, or also Socordia-specific ones?

@@ -33,17 +33,17 @@ func legacy() -> none {
 
 - The string literal names a diagnostic ID. A `#pragma` form is not used.
 - File-level and block-level suppression are not part of this design.
-- The IDs are checked, and the suppression applies only to diagnostics inside the annotated declaration.
+- The IDs are checked, and the suppression applies only to diagnostics inside the declaration carrying the attribute.
 - `.editorconfig` severities stay in charge. The suppression removes a diagnostic, it does not change a severity.
 - The suppression is applied in the error printing stage and in the LSP diagnostics filter. Build and LSP behave the same.
 
 ## Alternatives
 
-`#pragma` comments. These are not part of the annotation system and are harder to check.
+`#pragma` comments. These are not part of the attribute system and are harder to check.
 
 ## Impact
 
-- Compiler: the existing parser and annotation AST are used. The filter runs before diagnostics are printed.
+- Compiler: the existing parser and attribute AST are used. The filter runs before diagnostics are printed.
 - LSP: the same filter in `DiagnosticsFilter`.
 - Depends on the build-level diagnostic control (see the build diagnostic proposal).
 - Tests: the diagnostic disappears inside the declaration, stays visible outside, and other IDs are not affected. The build and the LSP show the same result.

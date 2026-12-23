@@ -7,7 +7,7 @@ Date: 2026-12-17
 
 ## Summary
 
-`@SuppressMessage` names a diagnostic and a reason and suppresses that diagnostic inside the annotated declaration. It is
+`@SuppressMessage` names a diagnostic and a reason and suppresses that diagnostic inside the declaration carrying the attribute. It is
 the C# form of the local suppression in [diagnostic-suppression](./diagnostic-suppression.md), and it is emitted as
 `SuppressMessageAttribute` so that analyzers outside Socordia see the same suppression.
 
@@ -48,13 +48,13 @@ func helper() -> i32 {
 
 ## Behavior
 
-- The suppression applies to diagnostics whose location is inside the annotated declaration, as stated in
+- The suppression applies to diagnostics whose location is inside the declaration carrying the attribute, as stated in
   [diagnostic-suppression](./diagnostic-suppression.md). It does not apply to other declarations.
-- The annotation is valid on a type, a function, a field and a property. On any other declaration it is an error.
-- The annotation does not change the severity of a diagnostic. `.editorconfig` keeps control of severity.
+- The attribute is valid on a type, a function, a field and a property. On any other declaration it is an error.
+- The attribute does not change the severity of a diagnostic. `.editorconfig` keeps control of severity.
 - A justification that is empty is an error, so a suppression always states its reason.
-- The same behavior holds in the build and in the LSP. Both read the annotation from the same declaration.
-- The annotation is emitted as `SuppressMessageAttribute` with the category and id as constructor arguments. The
+- The same behavior holds in the build and in the LSP. Both read the attribute from the same declaration.
+- The attribute is emitted as `SuppressMessageAttribute` with the category and id as constructor arguments. The
   justification is not written into the metadata yet: Cilica cannot encode named arguments, so the compiler skips the
   attribute when it has a named argument. The suppression itself applies at compile time and in the editor regardless.
 - An unknown id is not an error, because a C# analyzer may define it. A suppression that matches no diagnostic is reported
@@ -69,10 +69,10 @@ func helper() -> i32 {
 
 ## Impact
 
-- Compatibility: `SuppressMessage` is a new annotation name. The spelling `Supress` in
+- Compatibility: `SuppressMessage` is a new attribute name. The spelling `Supress` in
   [diagnostic-suppression](./diagnostic-suppression.md) is not implemented; this proposal replaces it.
-- Compiler: emits `SuppressMessageAttribute` and checks the justification and the annotation target.
-- LSP: diagnostics inside an annotated declaration are filtered, the same way as in the build.
+- Compiler: emits `SuppressMessageAttribute` and checks the justification and the attribute target.
+- LSP: diagnostics inside a declaration carrying the attribute are filtered, the same way as in the build.
 - SDK: no change.
 - Tests: a suppression removes only the named diagnostic inside the declaration; a suppression outside the declaration does
   not apply; a different id is not affected; an empty or missing justification does not suppress.

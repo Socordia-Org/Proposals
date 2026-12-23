@@ -17,7 +17,7 @@ and SOC042 reports a rule whose side no `$code` requests.
 
 A mixin that adds `Equals`, `Hashing`, serialization or wrappers needs to ask what the target provides. Without
 conditions a mixin can only generate every member unconditionally; without loops over methods, parameters or
-annotations it cannot delegate or wrap existing members; without ordering or filtering a generated declaration cannot
+attributes it cannot delegate or wrap existing members; without ordering or filtering a generated declaration cannot
 depend on a stable member order; and without member requirements a mixin cannot state that it needs a property or
 function rather than only an interface.
 
@@ -67,7 +67,7 @@ public mixin Rules for class
 <mixin_variable>  ::= ("$let" | "$const") <name> "=" <expression> ";"
 <mixin_loop>      ::= "$" <loop-kind> <loop-options>? "{" <body> "}"
 <loop-kind>       ::= "fields" | "properties" | "methods" | "parameters" | "constructors"
-                   | "indexers" | "annotations" | "constants"
+                   | "indexers" | "attributes" | "constants"
 <loop-options>    ::= "(" ("where" | "order" | "descending" | "separator") ":" <expression>
                            ("," ...)* | <separator> ")"
 <mixin_init>      ::= "$init" <parameters>? "{" <body> "}"
@@ -87,12 +87,12 @@ public mixin Rules for class
 - Conditions select the first matching branch; `$if`, `$when`, `$else if` and `$else` are supported. Expressions may
   use `!`, `&&`, `||`, `==`, `!=`, `<`, `<=`, `>`, `>=`, `+`, `-`, `*`, `/`, `%`, string members (`StartsWith`,
   `EndsWith`, `Contains`, `ToUpper`, `ToLower`, `Trim`, `Replace`, `Length`) and compile-time predicates: `$has`,
-  `$hasAnnotation`, `$implements`, `$is`, `$param` and the loop-count functions.
+  `$hasAttribute`, `$implements`, `$is`, `$param` and the loop-count functions.
 - `$let` and `$const` bind compile-time values; `$const` bindings cannot be reassigned. Mixin parameters and the
   target's name and kind are available as values.
 - Loops repeat their body per member. Inside a loop `$name`, `$type`/`$memberType`, `$kind`, `$index`, `$count`,
-  `$first`, `$last`, `$isStatic`, `$isReadOnly` and `$annotations` describe the current item, and the kind-specific
-  name (`$field`, `$property`, `$method`, `$parameter`, `$constructor`, `$indexer`, `$annotation`, `$constant`) is
+  `$first`, `$last`, `$isStatic`, `$isReadOnly` and `$attributes` describe the current item, and the kind-specific
+  name (`$field`, `$property`, `$method`, `$parameter`, `$constructor`, `$indexer`, `$attribute`, `$constant`) is
   available.
 - Loop options `where` and `order` filter and sort items; `descending: true` reverses an order; `separator` or a
   first positional string joins repetitions. `$parameters` uses the enclosing method's parameters when inside one,
