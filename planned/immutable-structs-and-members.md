@@ -65,6 +65,7 @@ mut get { <body> }
 - Inside a non-mutating member, `self` cannot be replaced or mutated directly or through nested value-type fields. A write through `self`, calling a `mut` member on `self`, or passing `self` storage to an `out` parameter is rejected.
 - A `mut` member requires a mutable receiver. A call on a read-only local binding, a read-only field, a temporary or an immutable struct value is rejected at the call expression.
 - A local binding can still receive a new struct value if it is declared with `let mut`. Replacing the value through a mutable binding does not require the struct type itself to be `mut`.
+- A function parameter is immutable unless it is declared with `mut`. A plain parameter cannot be reassigned, updated with a compound assignment or mutated as a value-type receiver. A `mut` parameter follows the same enforcement as a mutable local binding.
 - The protection applies to the struct's own storage, not to objects behind reference fields.
 - No silent defensive copies are generated for Socordia code. A deliberate mutation can happen on an explicit local copy.
 - `mut` on a static member, class member, constructor or setter is an error at the keyword. Using `let mut`, a mutable primary constructor parameter, a `mut` member or a setter in a plain immutable `struct` is an error at the keyword or declaration that opts in.
@@ -88,4 +89,3 @@ mut get { <body> }
 ## Open Questions
 
 - How do `mut struct` and `mut` members interact with `ref struct` declarations in a later stage?
-- Should function parameters marked `mut` follow the same enforcement as mutable bindings? The parser already accepts `mut` on a parameter, but the compiler does not enforce it yet.
