@@ -7,7 +7,7 @@ Date: 2026-12-16
 
 ## Summary
 
-A `match` statement and a `match` expression test a value against patterns: a constant, a type, a property, a tuple or a range. Both work like the C# `switch` forms, once as a statement and once as an expression. The same patterns can match AST nodes inside macros.
+A `match` statement and a `match` expression test a value against patterns: a constant, a type, a property, a tuple, a range or the empty pattern. Both work like the C# `switch` forms, once as a statement and once as an expression. The same patterns can match AST nodes inside macros.
 
 ## Motivation
 
@@ -36,6 +36,10 @@ match (shape) {
 if (shape is Circle c) {
     print(c.Radius);
 }
+
+if (text is empty) {
+    print("empty");
+}
 ```
 
 ## Definition
@@ -47,11 +51,12 @@ match (<expression>) { case <pattern> [when <condition>]: <statement> ... defaul
 match_node(<expression>) { <node-pattern> [when <condition>] => <quotation>, ... }
 ```
 
-Pattern forms: constant, type, property, tuple, range and discard `_`. In typed macros, node patterns use the node types of `AstNode` and their properties.
+Pattern forms: constant, type, property, tuple, range, `empty` and discard `_`. In typed macros, node patterns use the node types of `AstNode` and their properties.
 
 ## Behavior
 
 - A pattern that binds a variable (`is Circle c`) makes the variable available in the true branch and in the matching arm.
+- `empty` matches a `string` that is `none` or `""`. It is not exhaustive by itself, so a `match` on a string still needs a catch-all. Using `empty` on any other type is a compiler error.
 - The first matching arm is taken.
 - The statement form runs the statements of the first matching case, like a C# `switch` statement; the expression form produces the value of the first matching arm, like a C# `switch` expression.
 - A `match` must be exhaustive, as a statement and as an expression. A value that no case covers is a compiler error at the `match`, not a warning; see the exhaustiveness section below.
@@ -84,4 +89,4 @@ Syntax that differs from C#. The statement and expression forms follow the C# `s
 
 ## Open Questions
 
-- None. The compiler implements the constant, type, property, tuple, range and discard patterns in both `match` forms, `when` guards, `is` patterns and `match_node` in macros.
+- None. The compiler implements the constant, type, property, tuple, range, `empty` and discard patterns in both `match` forms, `when` guards, `is` patterns and `match_node` in macros.
