@@ -33,6 +33,7 @@ struct <Name>(<parameter>: <type>, ...) { <members> }
 - Each parameter becomes a property, set privately by the constructor.
 - `mut` on a parameter makes its property writable.
 - The generated `.ctor` takes the parameters in declaration order.
+- A mixin `$init` without an explicit parameter header adopts the primary constructor parameters and replaces the generated `.ctor`; an explicit `$init(header)` keeps that header and the primary constructor is still generated.
 - The same form works on a struct.
 
 ## Alternatives

@@ -105,7 +105,9 @@ public mixin Rules for class
 - Transforms apply with `|` or as a call: `upper`, `lower`, `pascal`, `camel`, `snake`, `prefix`, `suffix`, `concat`,
   `length`, `trim`, `replace` and `gensym`. `$gensym` appends a per-expansion counter.
 - `$init` generates a constructor, optionally with a parameter header. The body is rendered with the same template
-  constructs; field defaults are not synthesized automatically.
+  constructs. Instance field initializers are assigned at the start of the generated constructor, and without an
+  explicit header the target's primary constructor parameters are synthesized, including `mut`. An explicit header
+  keeps its parameter list; a target with a primary constructor still receives its generated properties.
 - `$doc("…")` before a generated member emits a `///` doc comment. Placeholders, transforms, loop values and mixin
   parameters are expanded. Plain text is escaped and wrapped in `<summary>`; text containing XML markup is kept as
   written. Multi-line content gets one `///` prefix per line.
@@ -151,6 +153,5 @@ public mixin Rules for class
 ## Open Questions
 
 - Should `$quote`/`$splice` AST splicing be added, or are source-text placeholders with `$gensym` sufficient?
-- Should `$init` synthesize field defaults or primary-constructor assignment automatically?
 - Should static-member loops become distinct from `$constants` once the language supports static members broadly?
 - Should an unmatched or ambiguous rule be a hard error that suppresses the generated member, or stay a diagnostic?
