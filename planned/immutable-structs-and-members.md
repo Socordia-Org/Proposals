@@ -70,6 +70,7 @@ mut get { <body> }
 - No silent defensive copies are generated for Socordia code. A deliberate mutation can happen on an explicit local copy.
 - `mut` on a static member, class member, constructor or setter is an error at the keyword. Using `let mut`, a mutable primary constructor parameter, a `mut` member or a setter in a plain immutable `struct` is an error at the keyword or declaration that opts in.
 - The .NET metadata is read and written: an immutable struct maps to readonly metadata (`IsReadOnlyAttribute` and `initonly` fields), while `mut struct`, `let mut` fields and `mut` members omit the corresponding readonly metadata. Imported structs with readonly metadata are treated as immutable receivers.
+- Mixins can inspect mutability at compile time: `$isMutable()` checks the target type, `$isMutable(kind, name)` checks a member, and bare `$isMutable` inside a member loop is the current member's flag.
 
 ## Alternatives
 

@@ -87,13 +87,18 @@ public mixin Rules for class
 - Conditions select the first matching branch; `$if`, `$when`, `$else if` and `$else` are supported. Expressions may
   use `!`, `&&`, `||`, `==`, `!=`, `<`, `<=`, `>`, `>=`, `+`, `-`, `*`, `/`, `%`, string members (`StartsWith`,
   `EndsWith`, `Contains`, `ToUpper`, `ToLower`, `Trim`, `Replace`, `Length`) and compile-time predicates: `$has`,
-  `$hasAttribute`, `$implements`, `$is`, `$param` and the loop-count functions.
+  `$hasAttribute`, `$implements`, `$is`, `$isMutable`, `$param` and the loop-count functions.
 - `$let` and `$const` bind compile-time values; `$const` bindings cannot be reassigned. Mixin parameters and the
   target's name and kind are available as values.
 - Loops repeat their body per member. Inside a loop `$name`, `$type`/`$memberType`, `$kind`, `$index`, `$count`,
-  `$first`, `$last`, `$isStatic`, `$isReadOnly` and `$attributes` describe the current item, and the kind-specific
-  name (`$field`, `$property`, `$method`, `$parameter`, `$constructor`, `$indexer`, `$attribute`, `$constant`) is
-  available.
+  `$first`, `$last`, `$isStatic`, `$isReadOnly`, `$isMutable` and `$attributes` describe the current item, and the
+  kind-specific name (`$field`, `$property`, `$method`, `$parameter`, `$constructor`, `$indexer`, `$attribute`,
+  `$constant`) is available.
+- `$isMutable()` reports whether the target type is mutable: a class, including a referenced class, or a `mut struct`.
+  A plain `struct`, `enum`, `union`, `interface` and a referenced value type are immutable. `$isMutable(kind, name)`
+  reports whether the named member is mutable: a `let mut` field, a property or indexer with a setter or `mut get`,
+  a `mut` method or a `mut` parameter. Constructors, constants and attributes report false, and a missing member is
+  not mutable. Inside a member loop, bare `$isMutable` is the mutability of the current member.
 - Loop options `where` and `order` filter and sort items; `descending: true` reverses an order; `separator` or a
   first positional string joins repetitions. `$parameters` uses the enclosing method's parameters when inside one,
   otherwise the target's parameters.
