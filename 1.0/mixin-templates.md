@@ -87,13 +87,17 @@ public mixin Rules for class
 - Conditions select the first matching branch; `$if`, `$when`, `$else if` and `$else` are supported. Expressions may
   use `!`, `&&`, `||`, `==`, `!=`, `<`, `<=`, `>`, `>=`, `+`, `-`, `*`, `/`, `%`, string members (`StartsWith`,
   `EndsWith`, `Contains`, `ToUpper`, `ToLower`, `Trim`, `Replace`, `Length`) and compile-time predicates: `$has`,
-  `$hasAttribute`, `$implements`, `$is`, `$isMutable`, `$param` and the loop-count functions.
+  `$hasAttribute`, `$implements`, `$is`, `$isMutable`, `$isStatic`, `$param` and the loop-count functions.
+  `$hasAttribute(Name, argument, …)` also checks the attribute's argument values in order.
+- Attributes of a mixin are rendered before they are attached to the target, so their arguments may use mixin
+  parameters and placeholders. Library templates keep the raw attribute text including those placeholders.
 - `$let` and `$const` bind compile-time values; `$const` bindings cannot be reassigned. Mixin parameters and the
   target's name and kind are available as values.
 - Loops repeat their body per member. Inside a loop `$name`, `$type`/`$memberType`, `$kind`, `$index`, `$count`,
   `$first`, `$last`, `$isStatic`, `$isReadOnly`, `$isMutable` and `$attributes` describe the current item, and the
   kind-specific name (`$field`, `$property`, `$method`, `$parameter`, `$constructor`, `$indexer`, `$attribute`,
-  `$constant`) is available.
+  `$constant`) is available. In `$attributes`, `$attributeText` is the rendered attribute source and `$arguments`
+  its argument values joined by commas.
 - `$isMutable()` reports whether the target type is mutable: a class, including a referenced class, or a `mut struct`.
   A plain `struct`, `enum`, `union`, `interface` and a referenced value type are immutable. `$isMutable(kind, name)`
   reports whether the named member is mutable: a `let mut` field, a property or indexer with a setter or `mut get`,
@@ -139,16 +143,17 @@ public mixin Rules for class
 
 - Compatibility: existing mixins without the new constructs render unchanged. Rules that previously relied on the
   fixed exact/`*[]`/`*` order still select the same rules; new selectors only win when more specific.
-- Compiler: `MixinLogic`, `MixinFragmenter`, `MixinTemplateModelBuilder`, `MixinExpander`, `MixinDeclarationParser`
-  and `MixinRequirements` evaluate and validate the constructs; `$rule` scanning handles interface and kind selectors
-  and nested generic arguments. `MixinTemplateModelBuilder` and `MixinFragmenter` generate doc comments, and
-  `UnusedMixinRuleAnalyzer` reports unused rule sides.
+- Compiler: `MixinLogic`, `MixinFragmenter`, `MixinTemplateModelBuilder`, `MixinExpander`, `MixinDeclarationParser`,
+  `MixinSourceText` and `MixinRequirements` evaluate and validate the constructs, including rendered attributes and
+  their arguments; `$rule` scanning handles interface and kind selectors and nested generic arguments.
+  `MixinTemplateModelBuilder` and `MixinFragmenter` generate doc comments, and `UnusedMixinRuleAnalyzer` reports
+  unused rule sides.
 - LSP: generated members keep their origin to the mixin; diagnostics report missing requirements, ambiguous or
   missing rules and unused rule sides at the source declaration. `$doc` is included in template completion, hover and
   highlighting.
 - Tests: `MixinTests`, `MixinPlaceholderTests` and `MixinParsingTests` cover conditions, loops, options, transforms,
-  `$init`, `$gensym`, `$doc`, rule selectors and ambiguity, and member requirement matching. `UnusedMixinRuleTests`
-  covers SOC042; `MixinTemplateTests` covers the editor tokens and `$doc` hover.
+  `$init`, `$doc`, parameterized attributes, rule selectors and ambiguity, and member requirement matching.
+  `UnusedMixinRuleTests` covers SOC042; `MixinTemplateTests` covers the editor tokens and `$doc` hover.
 
 ## Open Questions
 
