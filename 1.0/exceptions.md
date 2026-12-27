@@ -1,6 +1,6 @@
 # Exceptions
 
-Status: Implemented\
+Status: Accepted\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-18
