@@ -1,9 +1,15 @@
 # Diagnostic Suppression In The Language
 
-Status: Draft\
+Status: Rejected\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-16
+
+## Decision
+
+Rejected on 2026-12-27. Superseded by [Suppress Message Attribute](../1.0/suppress-message.md), which was implemented
+with a category, a justification and the C# attribute name. The `@Supress("SOC900")` form was never implemented and is
+not planned.
 
 ## Summary
 

@@ -1,15 +1,15 @@
 # Suppress Message Attribute
 
-Status: Draft\
+Status: Implemented\
 Area: Tooling\
 Author: Socordia Maintainers\
 Date: 2026-12-17
 
 ## Summary
 
-`@SuppressMessage` names a diagnostic and a reason and suppresses that diagnostic inside the declaration carrying the attribute. It is
-the C# form of the local suppression in [diagnostic-suppression](./diagnostic-suppression.md), and it is emitted as
-`SuppressMessageAttribute` so that analyzers outside Socordia see the same suppression.
+`@SuppressMessage` names a diagnostic and a reason and suppresses that diagnostic inside the declaration carrying the
+attribute. It is the local suppression from [diagnostic-suppression](../planned/diagnostic-suppression.md) in the C#
+form, and it replaces that proposal.
 
 ## Motivation
 
@@ -24,6 +24,8 @@ everywhere else.
 ## Example Usage
 
 ```sc
+import System.Diagnostics.CodeAnalysis;
+
 @SuppressMessage("SOC", "SOC021", Justification = "Base member is implemented by the generated code")
 public class Generated : Base
 {
@@ -41,24 +43,30 @@ func helper() -> i32 {
 @SuppressMessage("<category>", "<id>", Justification = "<justification>")
 ```
 
-- `<category>` names the analyzer family, such as `SOC` for Socordia or `CA` for a C# analyzer. It is positional.
+- `<category>` names the analyzer family, such as `SOC` for Socordia or `CA` for a C# analyzer. It is positional and
+  informational; the suppression matches on `<id>`, not on the category.
 - `<id>` is the diagnostic identifier, such as `SOC021` or `CA1811`. It is positional.
 - `Justification` is a named argument that says why the suppression is needed. The form matches the C#
   `SuppressMessageAttribute`, which takes only the category and the check id as constructor arguments.
+- The attribute resolves to `System.Diagnostics.CodeAnalysis.SuppressMessageAttribute`, so the document imports
+  `System.Diagnostics.CodeAnalysis`.
 
 ## Behavior
 
-- The suppression applies to diagnostics whose location is inside the declaration carrying the attribute, as stated in
-  [diagnostic-suppression](./diagnostic-suppression.md). It does not apply to other declarations.
-- The attribute is valid on a type, a function, a field and a property. On any other declaration it is an error.
+- A finding is matched against the innermost declaration around its location, and only a `@SuppressMessage` on that
+  declaration suppresses it. A suppression on an outer declaration does not reach a finding inside a nested declaration.
+- The id is compared exactly. A different id is not affected, and an unknown id is not an error, because a C# analyzer may
+  define it.
+- A missing or empty justification does not suppress. This is not a compile error; the attribute is simply ineffective.
 - The attribute does not change the severity of a diagnostic. `.editorconfig` keeps control of severity.
-- A justification that is empty is an error, so a suppression always states its reason.
-- The same behavior holds in the build and in the LSP. Both read the attribute from the same declaration.
-- The attribute is emitted as `SuppressMessageAttribute` with the category and id as constructor arguments. The
-  justification is not written into the metadata yet: Cilica cannot encode named arguments, so the compiler skips the
-  attribute when it has a named argument. The suppression itself applies at compile time and in the editor regardless.
-- An unknown id is not an error, because a C# analyzer may define it. A suppression that matches no diagnostic is reported
-  as unused, when the unused-suppression analyzer is enabled.
+- The same behavior holds in the build and in the LSP. Both call the same `SuppressionFilter` from `AnalyzerRunner` and
+  `AnalysisRunner`.
+- The attribute target is not validated: the attribute is accepted on every declaration that can carry an attribute.
+- The compiler emits `SuppressMessageAttribute` with the category and id as constructor arguments, but only when the
+  attribute has no named argument. Cilica cannot encode named arguments yet (`CustomAttrib.EncodeNamedArgs` is not
+  implemented), so an attribute with `Justification` is skipped during emission. Since a suppression only takes effect
+  with a justification, a working suppression is currently not visible in the metadata for C# analyzers.
+- An unused suppression is not reported yet.
 
 ## Alternatives
 
@@ -70,18 +78,24 @@ func helper() -> i32 {
 ## Impact
 
 - Compatibility: `SuppressMessage` is a new attribute name. The spelling `Supress` in
-  [diagnostic-suppression](./diagnostic-suppression.md) is not implemented; this proposal replaces it.
-- Compiler: emits `SuppressMessageAttribute` and checks the justification and the attribute target.
-- LSP: diagnostics inside a declaration carrying the attribute are filtered, the same way as in the build.
+  [diagnostic-suppression](../planned/diagnostic-suppression.md) was never implemented; this proposal replaces it.
+- Compiler: analyzer findings inside a declaration carrying the attribute are filtered before they are printed. The
+  attribute is emitted when it has no named argument.
+- LSP: diagnostics inside a declaration carrying the attribute are filtered the same way as in the build. The
+  `SuppressMessageCodeFix` writes the attribute above the declaration for every built-in diagnostic.
 - SDK: no change.
-- Tests: a suppression removes only the named diagnostic inside the declaration; a suppression outside the declaration does
-  not apply; a different id is not affected; an empty or missing justification does not suppress.
+- Docs: `learn/src/diagnostics.md`, `learn/src/extended/attributes.md` and `Socordia/docs/implemented.md`.
+- Tests: `SuppressMessageTests` covers matching id, findings outside the declaration, other ids, empty and missing
+  justification, and the `AnalyzerRunner` path. `SuppressMessageCodeFixTests` covers the LSP fix.
 
 ## Open Questions
 
-- How is the justification written into the metadata? Cilica cannot encode named arguments (`CustomAttrib.EncodeNamedArgs`
-  throws), so the attribute with `Justification` is not emitted. Either Cilica gets named-argument support, or the
-  justification is emitted by another route. This is the open part of the emission.
-- Should an unused suppression be a warning by default?
-- Should the category be required, or may a bare id be written?
-- Does this proposal supersede `diagnostic-suppression.md`, or do the two stay as one feature with the form above?
+- How is the justification written into the metadata? Cilica cannot encode named arguments
+  (`CustomAttrib.EncodeNamedArgs` is not implemented), so an attribute with `Justification` is not emitted at all. Either
+  Cilica gets named-argument support, or the justification is emitted by another route.
+- Should an unused suppression be reported, and if so as a warning by default?
+- Should an empty or missing justification be a compile error instead of merely ineffective?
+- Should the attribute target be validated (only type, function, field, property) and an error raised on other
+  declarations?
+- Should the compiler count `import System.Diagnostics.CodeAnalysis;` as used once `@SuppressMessage` resolves? The
+  unused-import rule currently reports `SOC003` for that import.
