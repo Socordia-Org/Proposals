@@ -16,11 +16,13 @@ Built-in integer and floating-point remainder works, and a custom type can decla
 ## Example Usage
 
 ```sc
-public struct Duration {
-    public prop Ticks: i64 { get; set; }
+struct Duration {
+    let Ticks: i64;
+}
 
-    operator func mod(lhs: Duration, rhs: Duration) -> Duration {
-        return Duration::new(Ticks = lhs.Ticks % rhs.Ticks);
+implement Duration {
+    static operator func mod(lhs: Duration, rhs: Duration) -> Duration {
+        return Duration::new(lhs.Ticks % rhs.Ticks);
     }
 }
 
