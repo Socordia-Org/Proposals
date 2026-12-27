@@ -49,7 +49,7 @@ Only allow members in the type body. This would prevent extending types from oth
 ## Impact
 
 - Compatibility: members in `implement` blocks were supported before.
-- Compiler: `CollectImplementationsListener` and `CollectTypeMembersListener`.
+- Compiler: `CollectImplementationsListener` and `TypeMembers`, which the binder and the overload resolver use to find members.
 - LSP: members appear on the target type.
 - Tests: `InstanceMethodTests`, `FieldAccessTests`, `OverrideTests` and `ExtensionMethodTests` (enum and foreign extension members).
 
