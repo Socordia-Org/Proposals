@@ -161,5 +161,5 @@ public mixin Rules for class
   Partly answered: `$let name = $quote { … };` and `$splice($name)` were added for source-text fragments, which are
   spliced at each use with their placeholders resolved there. AST splicing is still open and tracked in the roadmap
   (Phase 40, Phase 3).
-- Should static-member loops become distinct from `$constants` once the language supports static members broadly?
-- Should an unmatched or ambiguous rule be a hard error that suppresses the generated member, or stay a diagnostic?
+- Decided with the maintainer: loops over static members become distinct from `$constants` once the language supports static members broadly.
+- Decided with the maintainer: an unmatched or ambiguous rule is a hard error, and the generated member is suppressed.
