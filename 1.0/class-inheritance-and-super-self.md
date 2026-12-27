@@ -1,6 +1,6 @@
 # Class Inheritance, Super And Self
 
-Status: Accepted\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-16
@@ -57,4 +57,4 @@ Use `base` as in C#. `super` was chosen to match the other keywords of the langu
 
 ## Open Questions
 
-- Virtual members declared directly in a class are not yet covered.
+- None. Virtual members declared in a class are covered by the override tests (`AbstractOverrideTests`, `OverrideTests`).
