@@ -1,6 +1,6 @@
 # Shift, Power And Bit Operators
 
-Status: In Progress\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-18
@@ -73,7 +73,7 @@ Precedence, from the loosest: comparison, `as`, `..`, `<<` `>>`, `+ -`, `* / %`,
 
 - Compatibility: `**` and the bit operators were not usable before. Precedence values moved up by one above `Range`, which only matters to code that reads the enum numbers.
 - Compiler: `Expression` (joins the shift, `ShiftAt`), `Parser.Expressions` (unit check), `BinaryOpPrecedences`, `Utils.Values` (`CreateShift`, `CreatePower`, bitwise branch), `OperatorOverloadingHelpers` and `OperatorNames`. The runtime gets `IntegerPower`.
-- LSP: the formatter and semantic tokens should treat `<<` and `>>` as one operator. Not implemented.
+- LSP: the formatter treats `**`, `<<` and `>>` as one operator each, and the TextMate grammar highlights them as operators. Covered by `DocumentFormattingTests`.
 - Tests: `ExtensionMethodTests` (fixture `shift-power-operators`) covers shifts, signs, precedence, nested generics, power and overloads on a struct and on `BigInteger`.
 
 ## Open Questions
