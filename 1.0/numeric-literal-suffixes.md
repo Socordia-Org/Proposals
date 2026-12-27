@@ -1,6 +1,6 @@
 # Numeric Literal Suffixes
 
-Status: Accepted\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-16
@@ -51,4 +51,4 @@ Explicit casts only. This is verbose for common literals.
 
 ## Open Questions
 
-- Implicit conversion between `decimal` and the backend numeric types is not yet supported.
+- Decided with the maintainer: an integer converts implicitly to `decimal`, as in C#. The conversion from `decimal` to a numeric type stays explicit.
