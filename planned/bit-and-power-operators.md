@@ -1,8 +1,8 @@
 # Shift, Power And Bit Operators
 
-Status: In Progress
-Area: Language
-Author: Socordia Maintainers
+Status: In Progress\
+Area: Language\
+Author: Socordia Maintainers\
 Date: 2026-12-18
 
 ## Summary

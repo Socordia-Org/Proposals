@@ -1,8 +1,8 @@
 # LINQ Query Expressions
 
-Status: Draft
-Area: Language
-Author: Socordia Maintainers
+Status: Draft\
+Area: Language\
+Author: Socordia Maintainers\
 Date: 2026-12-16
 
 ## Summary

@@ -1,8 +1,8 @@
 # First Some Macro
 
-Status: Draft
-Area: Standard Library
-Author: Socordia Maintainers
+Status: Draft\
+Area: Standard Library\
+Author: Socordia Maintainers\
 Date: 2026-12-16
 
 ## Summary

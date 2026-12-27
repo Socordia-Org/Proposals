@@ -1,8 +1,8 @@
 # Generic Literal Arguments
 
-Status: Draft
-Area: Language
-Author: Socordia Maintainers
+Status: Draft\
+Area: Language\
+Author: Socordia Maintainers\
 Date: 2026-12-27
 
 ## Summary

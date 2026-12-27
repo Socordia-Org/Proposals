@@ -1,8 +1,8 @@
 # Static Abstract Interface Members
 
-Status: Accepted
-Area: Language
-Author: Socordia Maintainers
+Status: Accepted\
+Area: Language\
+Author: Socordia Maintainers\
 Date: 2026-12-16
 
 ## Summary

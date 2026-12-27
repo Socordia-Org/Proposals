@@ -1,8 +1,8 @@
 # Mixin Templates
 
-Status: Accepted
-Area: Language
-Author: Socordia Maintainers
+Status: Accepted\
+Area: Language\
+Author: Socordia Maintainers\
 Date: 2026-12-21
 
 ## Summary

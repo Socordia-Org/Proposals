@@ -1,8 +1,8 @@
 # Suppress Message Attribute
 
-Status: Draft
-Area: Tooling
-Author: Socordia Maintainers
+Status: Draft\
+Area: Tooling\
+Author: Socordia Maintainers\
 Date: 2026-12-17
 
 ## Summary

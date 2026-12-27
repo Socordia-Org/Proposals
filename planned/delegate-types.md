@@ -1,8 +1,8 @@
 # Delegate Types
 
-Status: In Progress
-Area: Language
-Author: Socordia Maintainers
+Status: In Progress\
+Area: Language\
+Author: Socordia Maintainers\
 Date: 2026-12-16
 
 ## Summary

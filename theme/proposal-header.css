@@ -1,0 +1,8 @@
+/* The status, area, author and date at the top of a proposal read as a small, muted block. */
+.content main > h1 + p {
+  color: var(--fg, inherit);
+  opacity: 0.75;
+  font-size: 0.95em;
+  line-height: 1.7;
+  margin-top: 0.25em;
+}

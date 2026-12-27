@@ -1,8 +1,8 @@
 # Default Immutable Arrays
 
-Status: Accepted
-Area: Language
-Author: Socordia Maintainers
+Status: Accepted\
+Area: Language\
+Author: Socordia Maintainers\
 Date: 2026-12-27
 
 ## Summary

@@ -1,8 +1,8 @@
 # Compile-Time Functions With Const Func
 
-Status: Rejected
-Area: Language
-Author: Socordia Maintainers
+Status: Rejected\
+Area: Language\
+Author: Socordia Maintainers\
 Date: 2026-12-16
 
 ## Decision

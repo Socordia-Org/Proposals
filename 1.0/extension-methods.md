@@ -1,8 +1,8 @@
 # Extension Methods
 
-Status: Accepted
-Area: Language
-Author: Socordia Maintainers
+Status: Accepted\
+Area: Language\
+Author: Socordia Maintainers\
 Date: 2026-12-18
 
 ## Summary
