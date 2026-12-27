@@ -1,0 +1,18 @@
+[book]
+title = "Socordia Proposals"
+description = "Language, compiler and tooling proposals for Socordia"
+language = "en"
+src = "."
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+no-section-label = true
+git-repository-url = "https://github.com/Socordia-Org/Proposals"
+edit-url-template = "https://github.com/Socordia-Org/Proposals/edit/main/{path}"
+site-url = "/Proposals/"
+
+[output.html.search]
+enable = true
