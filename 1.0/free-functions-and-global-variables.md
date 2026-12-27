@@ -18,7 +18,7 @@ Many programs need functions and shared values that do not belong to a type.
 ```sc
 let counter: i32 = 10;
 
-func add(a: i32, b: i32) -> i32 => a + b;
+func add(a: i32, b: i32) -> i32 -> a + b;
 
 func main() -> none {
     let total = add(counter, 5);

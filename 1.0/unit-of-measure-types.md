@@ -20,8 +20,8 @@ unit m of f64;
 unit cm of f64;
 
 rules for m {
-    to cm => value * 100.0;
-    from cm => value / 100.0;
+    to cm(x: unit m): unit cm { return x * 100; }
+    from cm(x: unit cm): unit m { return x / 100; }
 }
 
 let length: unit m = 2.0<m>;
@@ -33,7 +33,10 @@ let total = length + other;   // converted with the rule
 
 ```sc
 unit <name> of <base type>;
-rules for <unit> { to <unit> => <expression>; from <unit> => <expression>; }
+rules for <unit> {
+    to <other>(<name>: unit <unit>): unit <other> { <body> }
+    from <other>(<name>: unit <other>): unit <unit> { <body> }
+}
 ```
 
 ## Behavior

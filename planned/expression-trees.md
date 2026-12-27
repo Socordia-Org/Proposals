@@ -27,7 +27,7 @@ func example(input: i32) -> string {
     return describe(input + 2);
 }
 
-let predicate: Expression<Func<i32, bool>> = n => n > 0;
+let predicate: Expression<Func<i32, bool>> = (n) => n > 0;
 ```
 
 ## Definition

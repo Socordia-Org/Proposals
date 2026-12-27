@@ -1,6 +1,6 @@
 # String Enums
 
-Status: In Progress\
+Status: Accepted\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-27
@@ -61,7 +61,7 @@ enum <Name> : string
 
 Generated shape (compiler output, not written by the user):
 
-```sc
+```csharp
 sealed class <Name>
 {
     private readonly string value__;      // the text of the member

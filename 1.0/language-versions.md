@@ -15,7 +15,7 @@ Features that are still changing must not break projects that do not opt in, and
 
 ## Example Usage
 
-```sc
+```xml
 <PropertyGroup>
     <SocordiaLangVersion>latest</SocordiaLangVersion>
 </PropertyGroup>
@@ -23,7 +23,7 @@ Features that are still changing must not break projects that do not opt in, and
 
 ## Definition
 
-```sc
+```text
 SocordiaLangVersion = latest | experimental | <number>
 ```
 

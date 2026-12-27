@@ -16,12 +16,14 @@ Counting loops are the most common loop shape. A dedicated range form keeps the 
 ## Example Usage
 
 ```sc
+let mut total = 0;
+
 for x in 1..4 {
     total = total + x;      // runs for 1, 2, 3, 4
 }
 
-for x in 3..<1 {
-    print(x);               // prints 3, 2
+for y in 3..<1 {
+    print(y);               // prints 3, 2
 }
 ```
 

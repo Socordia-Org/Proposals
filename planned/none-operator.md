@@ -39,7 +39,7 @@ func find(id: i32) -> Option<string>
 
 func main()
 {
-    let user: Option<string> = none;
+    let mut user: Option<string> = none;
     let fallback: Option<string> = none;
     user = none;
     let first = first_or_none(none);

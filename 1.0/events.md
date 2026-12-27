@@ -1,13 +1,13 @@
 # Events
 
-Status: Draft\
+Status: Accepted\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-16
 
 ## Summary
 
-An `event` is a member with a delegate type. Callers subscribe and unsubscribe with `+=` and `-=`, and only the declaring type raises it. Imported .NET events can be subscribed to.
+An `event` is a member with a delegate type. Callers subscribe and unsubscribe with `+=` and `-=`, and only the declaring type raises it with `raise`. Imported .NET events can be subscribed to.
 
 ## Motivation
 
@@ -22,21 +22,51 @@ public class Counter {
     public event Changed: ChangeHandler;
 
     public func Notify(value: i32) {
-        self.Changed(value);
+        raise Changed(value);
     }
 }
 
 func subscribe(counter: Counter, handler: ChangeHandler) {
     counter.Changed += handler;
 }
+
+func unsubscribe(counter: Counter, handler: ChangeHandler) {
+    counter.Changed -= handler;
+}
+```
+
+A static event belongs to the type and is accessed through `::`.
+
+```sc
+public delegate StaticHandler(value: i32) -> none;
+
+public class Hub {
+    static event Changed: StaticHandler;
+}
+
+implement Hub {
+    static func Notify(value: i32) {
+        raise Hub::Changed(value);
+    }
+}
+
+func subscribe(handler: StaticHandler) {
+    Hub::Changed += handler;
+}
 ```
 
 ## Definition
 
 ```sc
-event <name>: <delegate type>;
+[static] event <name>: <delegate type>;
+
+raise <event>(<arguments>);
+raise <Type>::<event>(<arguments>);
+
 <receiver>.<event> += <handler>;
 <receiver>.<event> -= <handler>;
+<Type>::<event> += <handler>;
+<Type>::<event> -= <handler>;
 ```
 
 ## Behavior
@@ -44,8 +74,8 @@ event <name>: <delegate type>;
 - `+=` and `-=` call the CLR accessors `add_Changed` and `remove_Changed` directly. They do not read and write back like a compound assignment.
 - The receiver and the handler are each evaluated once, in source order.
 - Delegate combination and removal follow .NET, including several subscriptions.
-- A static imported event is accessed as `Type::Event`.
-- Only the declaring type raises its own field-backed event directly. It reads a snapshot of the stored delegate once. Without subscribers the call does nothing, and its arguments are not evaluated.
+- A static event, declared or imported, is accessed as `Type::Event`.
+- Only the declaring type raises its own field-backed event, with `raise`. It reads a snapshot of the stored delegate once. Without subscribers the call does nothing, and its arguments are not evaluated.
 - Handlers run synchronously in subscription order. An exception thrown by a handler propagates as with a normal multicast delegate.
 - Derived classes raise the event through a provided method when needed.
 - Emitted as a real CLR event with `add` and `remove` accessors, matching visibility, and a private backing field.
@@ -55,7 +85,7 @@ event <name>: <delegate type>;
 - Warning: a lambda used as the handler of `+=` or `-=` is reported. Each evaluation of a lambda creates a new delegate object, so a later `-=` with another lambda cannot match the subscription and the handler stays attached. A lambda that captures `self` also keeps its closure, and with it the subscriber, alive for as long as the publisher holds the event. This can cause a memory leak.
 - The warning is raised on the handler operand of `+=` and `-=`. A named delegate variable or a named function is not reported, because it can be unsubscribed with the same value.
 - The warning suggests storing the handler in a named variable or function before subscribing. The diagnostic ID is assigned when the analyzer is written, following the existing `SOC` IDs.
-- Static events, interface events and custom accessors are separate steps.
+- Interface events and custom accessors are separate steps.
 
 ## Alternatives
 

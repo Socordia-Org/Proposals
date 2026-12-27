@@ -23,7 +23,7 @@ interface IShape {
 class Square : IShape {
     let Side: f64;
 
-    func Area() -> f64 => Side * Side;
+    func Area() -> f64 -> Side * Side;
 }
 
 func areaOf(shape: IShape) -> f64 {

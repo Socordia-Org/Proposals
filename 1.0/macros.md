@@ -16,8 +16,9 @@ Some code patterns repeat in many places, such as checks, cleanup and caching. M
 ## Example Usage
 
 ```sc
-macro repeat(count: i32, body: block) {
-    // expanded at the call site
+// `#repeat` is part of the standard library; `twice` is a macro of the program.
+macro twice(body: block) {
+    <[ $body; $body; ]>;
 }
 
 #assert(value > 0, "value must be positive");
@@ -25,12 +26,16 @@ macro repeat(count: i32, body: block) {
 #repeat(3) {
     print("tick");
 }
+
+#twice() {
+    print("tock");
+}
 ```
 
 ## Definition
 
 ```sc
-macro <name>(<parameters>) { <template> }
+macro <name>(<parameters>) { <[ <template> ]>; }
 #<name>(<arguments>)
 #<name>(<arguments>) { <block> }
 ```

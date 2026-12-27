@@ -114,7 +114,7 @@ implement <Target>[<A, B, ...>] {
 
 `<Target>` is an enum or a type from another assembly, including a primitive. For each function the compiler emits a static method in a holder class of the current assembly:
 
-```sc
+```csharp
 public static abstract sealed class <Type><Arity>Extensions   // [Extension]
 {
     [Extension] public static <return> <name><A, B, ..., T, ...>(<Target><A, B, ...> self, <parameters>);

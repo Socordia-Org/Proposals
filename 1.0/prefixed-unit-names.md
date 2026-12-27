@@ -20,8 +20,8 @@ unit_group power of f64 {
     W;
 } prefixed
 
-let engine: kW = 3<kW>;
-let watts = engine as W;     // 3000 W
+let engine: unit kW = 3<kW>;
+let watts = engine as unit W;     // 3000 W
 ```
 
 ## Definition

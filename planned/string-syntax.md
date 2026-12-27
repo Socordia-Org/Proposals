@@ -25,8 +25,8 @@ the runtime, so the editor cannot use them yet.
 ## Example Usage
 
 ```sc
-func match(@StringSyntax(Regex) pattern: string, text: string) -> bool {
-    return Regex::isMatch(text, pattern);
+func is_match(@StringSyntax(Regex) pattern: string, text: string) -> bool {
+    return Regex::IsMatch(text, pattern);
 }
 
 public class Config

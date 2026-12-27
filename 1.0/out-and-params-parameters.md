@@ -22,12 +22,12 @@ func parse(text: string, out value: i32) -> bool {
 }
 
 func sum(...values: i32) -> i32 {
-    let total = 0;
+    let mut total = 0;
     for v in values { total = total + v; }
     return total;
 }
 
-let number: i32 = 0;
+let mut number: i32 = 0;
 parse("42", number);
 let s = sum(1, 2, 3);
 ```

@@ -1,6 +1,6 @@
 # Nested Types and Type-Generating Mixins
 
-Status: In Progress\
+Status: Accepted\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-27
@@ -44,11 +44,11 @@ class Person {
         Guest
     }
 
-    func role() -> Person.Role { ... }
+    func role() -> Person.Role { return Person.Role::Admin; }
 }
 
 let builder = Person.Builder::new();
-let role = Person.Role.Admin;
+let role = Person.Role::Admin;
 ```
 
 Type-generating mixin, using the builder mixin:

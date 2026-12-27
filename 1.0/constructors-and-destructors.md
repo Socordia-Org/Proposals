@@ -23,7 +23,7 @@ class Pipe {
         self.Name = name;
     }
 
-    destructor() {
+    destructor {
         // release resources
     }
 }
@@ -35,8 +35,8 @@ let pipe = Pipe::new("main");
 
 ```sc
 constructor(<parameters>) { <body> }
-destructor() { <body> }
-finalizer() { <body> }
+destructor { <body> }
+finalizer { <body> }
 ```
 
 ## Behavior
