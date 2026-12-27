@@ -3,3 +3,5 @@
 
 # The summary is written from the proposal files before every build.
 /SUMMARY.md
+
+node_modules/

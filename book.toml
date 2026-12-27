@@ -8,11 +8,26 @@ src = "."
 build-dir = "book"
 create-missing = false
 
+[preprocessor.textmate]
+command = "node scripts/mdbook-textmate.mjs"
+renderers = ["html"]
+
+[[preprocessor.textmate.languages]]
+name = "socordia"
+path = "https://raw.githubusercontent.com/Socordia-Org/VSCode-Extension/main/Source/syntaxes/sc.tmLanguage.json"
+aliases = ["sc", "scs"]
+
+[[preprocessor.textmate.languages]]
+name = "ebnf"
+path = "grammars/ebnf.tmLanguage.json"
+aliases = ["bnf"]
+
 [output.html]
 no-section-label = true
 git-repository-url = "https://github.com/Socordia-Org/Proposals"
 edit-url-template = "https://github.com/Socordia-Org/Proposals/edit/main/{path}"
 site-url = "/Proposals/"
+additional-css = ["theme/textmate.css"]
 
 [output.html.search]
 enable = true

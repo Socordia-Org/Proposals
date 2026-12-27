@@ -17,6 +17,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install Node dependencies
+        run: npm ci
       - name: Install mdBook
         run: |
           curl -sSL -o "$RUNNER_TEMP/mdbook.tar.gz" \
@@ -28,6 +34,12 @@ jobs:
         run: ./scripts/generate-summary.ps1
       - name: Build the book
         run: mdbook build
+      - name: Remove source files that mdBook copied into the output
+        shell: pwsh
+        run: |
+          Remove-Item -Recurse -Force -ErrorAction SilentlyContinue `
+            book/node_modules, book/package.json, book/package-lock.json, `
+            book/book.toml, book/build.log, book/.gitignore
       - uses: actions/upload-pages-artifact@v3
         with:
           path: book
