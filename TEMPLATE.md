@@ -15,13 +15,13 @@ What problem does this solve? What limitation exists today? Concrete examples wh
 
 ## Example Usage
 
-```
+```sc
 // How the feature looks in code
 ```
 
 ## Definition
 
-```
+```sc
 // Syntax, signatures and types
 ```
 
