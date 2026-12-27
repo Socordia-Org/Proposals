@@ -12,7 +12,7 @@ $groups = [ordered]@{
 }
 
 # Status sections inside a group, in this order. Any other status comes after them.
-$statusOrder = 'In Progress', 'Discussion', 'Draft', 'Accepted', 'Rejected'
+$statusOrder = 'In Progress', 'Discussion', 'Draft', 'Accepted', 'Implemented', 'Rejected'
 
 function Get-ProposalStatus([string]$path) {
     $line = Get-Content -Path $path -TotalCount 3 | Where-Object { $_ -match '^Status:' } | Select-Object -First 1

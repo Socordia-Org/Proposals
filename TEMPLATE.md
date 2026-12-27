@@ -1,6 +1,6 @@
 # <Proposal Title>
 
-Status: Draft | Discussion | In Progress | Accepted | Rejected\
+Status: Draft | Discussion | In Progress | Accepted | Implemented | Rejected\
 Area: <Compiler / Language / Standard Library / SDK / Tooling>\
 Author: <Name>\
 Date: <YYYY-MM-DD>
