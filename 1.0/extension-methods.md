@@ -1,6 +1,6 @@
 # Extension Methods
 
-Status: Accepted\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-18
@@ -193,5 +193,5 @@ public static abstract sealed class <Type><Arity>Extensions   // [Extension]
 - Should operators be filtered by import too? Resolved: yes, the operation node is passed to the lookup.
 - Should operators with generic targets be supported? Resolved: yes, the type parameters are bound from the operands.
 - Should the LSP complete extension methods in member completion of the target type? Resolved: yes, in the VSCode-Extension repository.
-- Should assigning to an extension property (`value.Name = x`) fall back to `set_Name`? Open; the setter is emitted, but assignment does not use it yet.
-- Should the holder get a name that the author can choose, for C# consumers that call it directly?
+- Should assigning to an extension property (`value.Name = x`) fall back to `set_Name`? Resolved: yes, an assignment that finds no field or property on the type uses the extension setter.
+- Out of scope for this proposal: the holder name is not chosen by the author, as decided with the maintainer.
