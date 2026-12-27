@@ -22,6 +22,8 @@ foreach ($folder in $groups.Keys) {
     }
 
     $lines.Add('')
+    $lines.Add('---')
+    $lines.Add('')
     $lines.Add("# $($groups[$folder])")
     $lines.Add('')
 
