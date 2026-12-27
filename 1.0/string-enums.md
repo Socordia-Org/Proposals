@@ -111,9 +111,15 @@ sealed class <Name>
 
 ## Open Questions
 
-- Default value: a `let c: Color;` without a value would be `none` for a reference type. Should the compiler reject it, or use the first member?
-- Pattern matching and `switch` over string enums (the proposal does not include them).
-- Serialization and `Parse` from text: `EnumMembers.Parse` works on integer enums. A text-based parse for string enums needs its own design.
-- Should the generated class be `sealed` only, or also `readonly` as a struct?
-- Why does `includes Equality` fail on a class with static members (`field.IsInstance == (obj != null)`)? The generated class therefore carries its own `==` operator for now.
-- A mixin on a string enum is refused by the string enum check. The mixin expander also reports it, so the diagnostic appears twice.
+Decided with the maintainer:
+
+- A string enum without a value takes its first member.
+- The generated class is `sealed` and `readonly`.
+- The generated class keeps its own `==` operator; `includes Equality` is not used for it.
+- A mixin on a string enum is reported once, by the string enum check.
+
+Still open, and in scope for this proposal:
+
+- Pattern matching and `switch` over string enums.
+- Serialization and `Parse` from text. A text-based parse for string enums needs its own design.
+
