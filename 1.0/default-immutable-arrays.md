@@ -1,6 +1,6 @@
 # Default Immutable Arrays
 
-Status: Accepted\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-27
@@ -61,4 +61,4 @@ primes[3] = 7;     // error: declare the array as 'mut i32[]' to make it mutable
 
 ## Open Questions
 
-- Should a conversion from `T[]` to `mut T[]` be provided as an explicit copy function, so code does not have to build the copy by hand?
+- Resolved: a copy function `CopyToMutable` is part of Socordia.Base. It copies an immutable array into a mutable array, so the copy can be written.
