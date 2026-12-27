@@ -1,6 +1,6 @@
 # Unit Group Names In Importing Modules
 
-Status: Accepted\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-16
@@ -50,4 +50,4 @@ Require the declaring file to be imported. This leaves the library's own types i
 
 ## Open Questions
 
-- How should groups with the same name from two libraries be disambiguated?
+- Out of scope for this proposal: disambiguating groups with the same name from two libraries is not part of it, as decided with the maintainer.
