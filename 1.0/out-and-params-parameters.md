@@ -1,6 +1,6 @@
 # Out And Params Parameters
 
-Status: Accepted\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-16
@@ -60,5 +60,5 @@ Tuples as return values. This was not chosen for `out` because .NET callers expe
 
 ## Open Questions
 
-- A `params` parameter with array literals as arguments is not complete.
-- Calls from another compilation do not yet find the `params` parameter.
+- Resolved: a params parameter accepts an array literal as its argument, and the array is passed as the params array.
+- Limitation: a call from another compilation finds the params function when its namespace is imported. Without the import, no function of the library is found, params or not.
