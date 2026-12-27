@@ -1,6 +1,6 @@
 # Mixin Generated Code Preview
 
-Status: Accepted\
+Status: Implemented\
 Area: Tooling\
 Author: Socordia Maintainers\
 Date: 2026-12-21
