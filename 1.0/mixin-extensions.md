@@ -1,6 +1,6 @@
 # Mixin Extensions
 
-Status: Accepted\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-16
@@ -40,7 +40,7 @@ The mixin source is read from the template in the referenced library's assembly 
 - A mixin declaration type carries its template through `Describe()`. The template includes the original declaration source, so a referenced library keeps the mixin as written.
 - A definition request on a generated member of a referenced library opens a read-only virtual document containing that declaration and places the cursor on the member's name.
 - A generated member keeps its origin in the mixin source. When the mixin is declared in the current project, definition continues to open the real source file.
-- If a referenced library has no stored source or is not loaded, no virtual document is opened. Hover still names the mixin.
+- Limitation: if a referenced library has no stored source or is not loaded, no virtual document is opened. Hover still names the mixin.
 - Generic `where` constraints, interface requirements and member requirements (`requires` with `func`, `prop`, `let`) are implemented; see `1.0/mixin-templates.md`.
 - The `requires` clause is enforced at compile time during mixin expansion.
 
