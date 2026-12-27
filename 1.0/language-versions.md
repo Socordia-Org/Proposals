@@ -1,6 +1,6 @@
 # Language Versions
 
-Status: Accepted\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-16
@@ -47,4 +47,4 @@ One version for every project. This makes it impossible to add new features safe
 
 ## Open Questions
 
-- A code fix in the LSP that raises the version to the minimum is not yet implemented.
+- None for the implemented forms.
