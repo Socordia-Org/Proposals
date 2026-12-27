@@ -15,14 +15,14 @@ Callbacks and small transformations are common. Without lambdas, each needs a na
 
 ## Example Usage
 
-```
+```sc
 let add: Func<i32, i32, i32> = (a: i32, b: i32) => a + b;
 let double = static (x: i32) => x * 2;
 ```
 
 ## Definition
 
-```
+```sc
 (<parameters>) => <expression>
 static (<parameters>) => <expression>
 ```

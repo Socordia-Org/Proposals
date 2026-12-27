@@ -15,13 +15,13 @@ Looking a value up in a cache and then in a database is a common chain. Written 
 
 ## Example Usage
 
-```
+```sc
 let user = #first_some(cache.find(id), database.find(id));
 ```
 
 ## Definition
 
-```
+```sc
 #first_some(<expression>, <expression>, ...)
 ```
 

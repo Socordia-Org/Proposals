@@ -15,14 +15,14 @@ Calls with several parameters of the same type are easy to get wrong. A name in 
 
 ## Example Usage
 
-```
+```sc
 connect(host: server, timeout: 5<s>);
 connect(server, timeout: 5<s>);
 ```
 
 ## Definition
 
-```
+```sc
 <call>(<positional arguments>, <name>: <expression>, ...)
 ```
 

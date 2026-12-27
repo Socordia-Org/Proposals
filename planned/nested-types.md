@@ -13,7 +13,7 @@ Allow type declarations inside a class or struct (classes, structs, enums and in
 
 Today a type body accepts only members: `func`, `constructor`, `destructor`, `finalizer`, `let`, `prop`, `event` and `$` placeholders. A helper type that belongs to one class has to be a top-level declaration, which pollutes the module namespace and separates the helper from its owner.
 
-```
+```sc
 class Person {
     let Name: string;
 }
@@ -29,7 +29,7 @@ The builder mixin cannot generate such a helper either. `Builder` only adds `Wit
 
 ## Example Usage
 
-```
+```sc
 class Person {
     let Name: string;
     let Age: i32;
@@ -53,7 +53,7 @@ let role = Person.Role.Admin;
 
 Type-generating mixin, using the builder mixin:
 
-```
+```sc
 class Person includes Builder {
     let mut Name: string;
     let mut Age: i32;
@@ -66,7 +66,7 @@ let person = Person.Builder::new().WithName("Ada").WithAge(36).Build();
 
 ## Definition
 
-```
+```ebnf
 // Member of a class, struct or interface body.
 <nested-type-declaration> ::=
       <attributes>? <modifiers>? class <Name> <generic-params>? <body>

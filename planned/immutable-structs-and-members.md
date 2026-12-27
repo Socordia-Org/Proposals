@@ -40,7 +40,7 @@ mut struct Counter
 
 ## Definition
 
-```
+```sc
 struct <Name>(<fields>) { <members> }
 mut struct <Name>(<fields>) { <members> }
 

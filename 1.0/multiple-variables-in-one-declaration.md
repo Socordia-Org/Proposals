@@ -15,7 +15,7 @@ Without this form, every name needs its own statement, which repeats the source 
 
 ## Example Usage
 
-```
+```sc
 let (x, y) = point;      // Deconstruct(out x, out y) on the type of point
 let (x, y) = (1, 2);     // tuple literal, each name gets its element
 let (x, y) = 42;         // the same value is copied into every name
@@ -23,7 +23,7 @@ let (x, y) = 42;         // the same value is copied into every name
 
 ## Definition
 
-```
+```sc
 let (name1, name2, ...) = expression;
 ```
 

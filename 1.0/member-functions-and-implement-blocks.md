@@ -15,7 +15,7 @@ Some members belong in the type, others are added later, for example to a type f
 
 ## Example Usage
 
-```
+```sc
 implement System.String {
     func Shout() -> string {
         return self.ToUpper() + "!";
@@ -27,7 +27,7 @@ let loud = "hello".Shout();
 
 ## Definition
 
-```
+```sc
 implement <Type> {
     func <name>(<parameters>) -> <type> { <body> }
 }

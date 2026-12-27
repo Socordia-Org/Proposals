@@ -15,7 +15,7 @@ Query providers such as databases need the structure of a query, not its value. 
 
 ## Example Usage
 
-```
+```sc
 import System;
 import System.Linq.Expressions;
 
@@ -32,7 +32,7 @@ let predicate: Expression<Func<i32, bool>> = n => n > 0;
 
 ## Definition
 
-```
+```sc
 Expression<T>                      // short form of Expression<Func<T>>
 Expression<Func<T1, ..., R>>
 ```

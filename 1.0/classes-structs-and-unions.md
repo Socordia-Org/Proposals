@@ -15,7 +15,7 @@ These are the basic building blocks of the language. Without them, a program can
 
 ## Example Usage
 
-```
+```sc
 class Pipe {
     let Name: string;
 }
@@ -30,7 +30,7 @@ union Shape(Circle, Square);
 
 ## Definition
 
-```
+```sc
 class <Name> { <members> }
 struct <Name> { <members> }
 union <Name>(<type1>, <type2>, ...);

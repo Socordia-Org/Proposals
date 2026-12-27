@@ -15,7 +15,7 @@ Some code patterns repeat in many places, such as checks, cleanup and caching. M
 
 ## Example Usage
 
-```
+```sc
 macro repeat(count: i32, body: block) {
     // expanded at the call site
 }
@@ -29,7 +29,7 @@ macro repeat(count: i32, body: block) {
 
 ## Definition
 
-```
+```sc
 macro <name>(<parameters>) { <template> }
 #<name>(<arguments>)
 #<name>(<arguments>) { <block> }

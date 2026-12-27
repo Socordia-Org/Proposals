@@ -15,7 +15,7 @@ Unpacking an option currently needs a check and a separate variable. Null-condit
 
 ## Example Usage
 
-```
+```sc
 let user = found_user?;      // Option<User> -> User
 let text = read_result?;     // Result<string> -> string
 
@@ -25,7 +25,7 @@ let length = user!.GetLabel(load_locale()).Length;
 
 ## Definition
 
-```
+```sc
 <expression>?
 <receiver>!.<member>
 operator func unpacking(value: <Type>) -> <U>

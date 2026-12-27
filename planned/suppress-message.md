@@ -23,7 +23,7 @@ everywhere else.
 
 ## Example Usage
 
-```
+```sc
 @SuppressMessage("SOC", "SOC021", Justification = "Base member is implemented by the generated code")
 public class Generated : Base
 {
@@ -37,7 +37,7 @@ func helper() -> i32 {
 
 ## Definition
 
-```
+```sc
 @SuppressMessage("<category>", "<id>", Justification = "<justification>")
 ```
 

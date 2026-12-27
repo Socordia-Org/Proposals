@@ -15,7 +15,7 @@ An executable needs a well-defined start. A library should not require one.
 
 ## Example Usage
 
-```
+```sc
 func main() -> none {
     print("hello");
 }
@@ -23,7 +23,7 @@ func main() -> none {
 
 ## Definition
 
-```
+```sc
 func main() -> none { <body> }
 ```
 

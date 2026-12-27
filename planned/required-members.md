@@ -15,7 +15,7 @@ Constructors that take many optional values are hard to read. Required members l
 
 ## Example Usage
 
-```
+```sc
 public class Endpoint {
     public required prop Host: string { get; init; }
 }
@@ -25,7 +25,7 @@ let endpoint = Endpoint::new() { Host = "localhost" };
 
 ## Definition
 
-```
+```sc
 required prop <name>: <type> { get; init; }
 <Type>::new(<arguments>) { <member> = <value>, ... }
 ```

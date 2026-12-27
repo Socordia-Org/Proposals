@@ -15,7 +15,7 @@ Declaring every prefixed unit by hand repeats the same rule with a different fac
 
 ## Example Usage
 
-```
+```sc
 unit_group power of f64 {
     W;
 } prefixed
@@ -26,7 +26,7 @@ let watts = engine as W;     // 3000 W
 
 ## Definition
 
-```
+```sc
 unit_group <name> of <base type> { <units> } prefixed
 ```
 

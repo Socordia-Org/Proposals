@@ -21,7 +21,7 @@ found late, or not at all.
 
 ## Example Usage
 
-```
+```sc
 func format(value: i32, @ConstantExpected radix: i32) -> string {
     return to_text(value, radix);
 }
@@ -36,7 +36,7 @@ func main() {
 
 ## Definition
 
-```
+```sc
 @ConstantExpected
 <parameter>: <type>
 ```

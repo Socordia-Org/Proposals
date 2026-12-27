@@ -13,7 +13,7 @@ Allow an enum to use `string` as its base type, so each member has a text value 
 
 Many values are written as text in files, APIs or configuration. Today such a set of values is either a plain `string` with no check, or an integer enum that needs a mapping to and from text. A string enum keeps the fixed set of members and the text in one declaration.
 
-```
+```sc
 enum Color : string
 {
     Red = "red",
@@ -23,7 +23,7 @@ enum Color : string
 
 ## Example Usage
 
-```
+```sc
 enum Color : string
 {
     Red = "red",
@@ -50,7 +50,7 @@ func main() -> none
 
 ## Definition
 
-```
+```sc
 // Base type of an enum: an integer type (existing) or the string type (new).
 enum <Name> : string
 {
@@ -61,7 +61,7 @@ enum <Name> : string
 
 Generated shape (compiler output, not written by the user):
 
-```
+```sc
 sealed class <Name>
 {
     private readonly string value__;      // the text of the member

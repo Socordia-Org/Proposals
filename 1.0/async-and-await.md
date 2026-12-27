@@ -15,7 +15,7 @@ Asynchronous I/O is needed for most applications, and the language should use th
 
 ## Example Usage
 
-```
+```sc
 async func Load(path: string) -> Task<string> {
     let text = await File::ReadAllTextAsync(path);
     return text;
@@ -24,7 +24,7 @@ async func Load(path: string) -> Task<string> {
 
 ## Definition
 
-```
+```sc
 async func <name>(<parameters>) -> Task | Task<T> | ValueTask | ValueTask<T> { <body> }
 await <expression>
 ```

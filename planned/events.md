@@ -15,7 +15,7 @@ Event-based APIs are common in .NET. Without an event member, a delegate field i
 
 ## Example Usage
 
-```
+```sc
 public delegate ChangeHandler(value: i32) -> none;
 
 public class Counter {
@@ -33,7 +33,7 @@ func subscribe(counter: Counter, handler: ChangeHandler) {
 
 ## Definition
 
-```
+```sc
 event <name>: <delegate type>;
 <receiver>.<event> += <handler>;
 <receiver>.<event> -= <handler>;

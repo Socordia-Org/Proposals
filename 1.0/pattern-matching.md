@@ -15,7 +15,7 @@ Branching on the kind of a value currently needs chains of `if` statements and c
 
 ## Example Usage
 
-```
+```sc
 let text = match value {
     0 => "zero",
     1..10 => "small",
@@ -44,7 +44,7 @@ if (text is empty) {
 
 ## Definition
 
-```
+```sc
 match <expression> { <pattern> [when <condition>] => <expression>, ... }
 match (<expression>) { case <pattern> [when <condition>]: <statement> ... default: <statement> ... }
 <expression> is <pattern>

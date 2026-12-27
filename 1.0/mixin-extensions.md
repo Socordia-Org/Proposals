@@ -29,7 +29,7 @@ A definition request on `MarkOf` in another compilation opens the source of `Tag
 
 ## Definition
 
-```
+```sc
 definition <generated-member> -> <mixin-source>
 ```
 

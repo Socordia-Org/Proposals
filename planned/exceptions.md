@@ -15,7 +15,7 @@ Before, `throw` accepted only a string and wrapped it in a plain `System.Excepti
 
 ## Example Usage
 
-```
+```sc
 import System;
 
 public class AppError : Exception {
@@ -40,7 +40,7 @@ func parse(text: string) -> i32 {
 
 ## Definition
 
-```
+```sc
 throw <expression>;
 
 try { <body> }

@@ -15,7 +15,7 @@ Many functions only accept values in a subset of their type, such as non-zero di
 
 ## Example Usage
 
-```
+```sc
 let retries: non_negative i32 = 3;
 let batch_size: positive even i32 = 8;
 
@@ -29,7 +29,7 @@ divide(12, 0);    // runtime error (ArgumentOutOfRangeException)
 
 ## Definition
 
-```
+```sc
 // Tag use: one or more tags before the base type
 let name: tag1 tag2 <base type> = value;
 

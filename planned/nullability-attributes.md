@@ -22,7 +22,7 @@ consumers. A C# caller of a Socordia method cannot tell whether the result can b
 
 ## Example Usage
 
-```
+```sc
 public class Cache
 {
     @MaybeNull
@@ -37,7 +37,7 @@ func copy_name(@NotNullIfNotNull("value") value: string) -> string { ... }
 
 ## Definition
 
-```
+```sc
 @AllowNull                          // parameter, field, property: null is accepted on write
 @DisallowNull                       // parameter, field, property: null is rejected on write
 @MaybeNull                          // return value, parameter, field, property: may be null on read

@@ -15,7 +15,7 @@ Two IDs that are both `i64` can be swapped by mistake without any warning. A new
 
 ## Example Usage
 
-```
+```sc
 public newtype CustomerId = i64;
 public newtype OrderId = i64;
 
@@ -25,7 +25,7 @@ let raw = customer.Value;
 
 ## Definition
 
-```
+```sc
 public newtype <Name> = <base value type>;
 ```
 

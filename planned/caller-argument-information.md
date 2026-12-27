@@ -15,7 +15,7 @@ Assertion helpers and loggers want to show what they were given, such as `total 
 
 ## Example Usage
 
-```
+```sc
 func check(condition: bool, @CallerArgumentExpression("condition") expression: string = "") {
     if (!condition) { print(expression); }
 }
@@ -32,7 +32,7 @@ report(invoice_total + 1);   // no single name: default ""
 
 ## Definition
 
-```
+```sc
 @CallerArgumentExpression("<parameter>")
 @CallerArgumentName("<parameter>")
 ```

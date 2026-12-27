@@ -15,7 +15,7 @@ Flags, hash functions, bit masks and parsers need shifts and bit operators. Befo
 
 ## Example Usage
 
-```
+```sc
 let mask = 1 << 4;
 let high = value >> 8;
 let flags = read | write;
@@ -31,7 +31,7 @@ let shifted = bits << 1;
 
 ## Definition
 
-```
+```sc
 <integer> << <i32>
 <integer> >> <i32>
 <number> ** <number>

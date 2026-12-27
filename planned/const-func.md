@@ -19,7 +19,7 @@ Some conditions, like a valid port range, should be checked once at compile time
 
 ## Example Usage
 
-```
+```sc
 const func is_port(value: i32) -> bool {
     return value >= 1 && value <= 65535;
 }
@@ -29,7 +29,7 @@ tag port(value: i32) where is_port(value);
 
 ## Definition
 
-```
+```sc
 const func <name>(<parameters>) -> <type> { <body> }
 ```
 

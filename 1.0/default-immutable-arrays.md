@@ -15,7 +15,7 @@ A runtime array is mutable by default, so any function that receives one can cha
 
 ## Example Usage
 
-```
+```sc
 let primes: i32[] = [2, 3, 5, 8, 11, 13];
 let mut counts: mut i32[] = [0, 0, 0];
 
@@ -25,7 +25,7 @@ primes[3] = 7;     // error: declare the array as 'mut i32[]' to make it mutable
 
 ## Definition
 
-```
+```ebnf
 <array_type>         ::= <typename> "[" "]"          // ImmutableArray<T>
 <mutable_array_type> ::= "mut" <typename> "[" "]"   // T[] of the CLR
 <multidim_type>      ::= <typename> "[" "," + "]"   // T[,] of the CLR

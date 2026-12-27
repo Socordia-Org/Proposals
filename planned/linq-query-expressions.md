@@ -15,7 +15,7 @@ LINQ is the standard way to query collections in .NET. Socordia code that reads 
 
 ## Example Usage
 
-```
+```sc
 let names =
     from customer in customers
     where customer.Active
@@ -26,7 +26,7 @@ let names =
 
 ## Definition
 
-```
+```sc
 from <variable> in <source>
 where <bool expression>
 let <variable> = <expression>

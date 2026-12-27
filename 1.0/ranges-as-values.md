@@ -15,7 +15,7 @@ Ranges are useful outside of loops, for example to build a fixed set of values o
 
 ## Example Usage
 
-```
+```sc
 let values = 1..4;       // 1, 2, 3, 4
 let short = 1..<4;       // 1, 2, 3
 let down = 4..1;         // 4, 3, 2, 1
@@ -27,7 +27,7 @@ let first = values[0];
 
 ## Definition
 
-```
+```sc
 let name = lower..upper;
 let name = lower..<upper;
 ```

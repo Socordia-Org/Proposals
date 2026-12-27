@@ -15,7 +15,7 @@ Some calls read better with the body written where it runs, such as a retry. Wri
 
 ## Example Usage
 
-```
+```sc
 let page = #retry(3, 200<ms>) {
     let response = fetch(url);
     return response.Body;
@@ -24,7 +24,7 @@ let page = #retry(3, 200<ms>) {
 
 This expands to a normal library call:
 
-```
+```sc
 let page = retry(3, 200<ms>, () => {
     let response = fetch(url);
     return response.Body;
@@ -33,7 +33,7 @@ let page = retry(3, 200<ms>, () => {
 
 ## Definition
 
-```
+```sc
 #<name>(<arguments>) { <block> }
 ```
 

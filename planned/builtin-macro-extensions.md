@@ -15,7 +15,7 @@ The current forms cover only the simplest case. `#swap` only accepts `i32`, `#to
 
 ## Example Usage
 
-```
+```sc
 #guard(ready) {
     start();
 } else {
@@ -33,7 +33,7 @@ let width = #dbg(size.Width);   // prints the source and value, returns the valu
 
 ## Definition
 
-```
+```sc
 #guard(<condition>) <block> [else <block>]
 #swap(<assignable>, <assignable>)
 #todo("<message>")

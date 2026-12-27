@@ -15,7 +15,7 @@ A project-wide `NoWarn` hides a diagnostic everywhere. A local suppression keeps
 
 ## Example Usage
 
-```
+```sc
 @Supress("SOC900")
 func legacy() -> none {
     // code the rule does not apply to
@@ -24,7 +24,7 @@ func legacy() -> none {
 
 ## Definition
 
-```
+```sc
 @Supress("<diagnostic ID>")
 <declaration>
 ```

@@ -15,7 +15,7 @@ Generic math and factory patterns need a way to create or combine values of a ty
 
 ## Example Usage
 
-```
+```sc
 public interface IZero<T> {
     static abstract func Zero() -> T;
 }
@@ -27,7 +27,7 @@ func zero_of<T>() -> T where T : IZero<T> {
 
 ## Definition
 
-```
+```sc
 static abstract func <name>(<parameters>) -> <type>;
 ```
 

@@ -15,7 +15,7 @@ Libraries sometimes need one-time setup, such as registering handlers, that must
 
 ## Example Usage
 
-```
+```sc
 @ModuleInitializer
 func setup() -> none {
     register();
@@ -24,7 +24,7 @@ func setup() -> none {
 
 ## Definition
 
-```
+```sc
 @ModuleInitializer
 func <name>() -> none { <body> }
 ```

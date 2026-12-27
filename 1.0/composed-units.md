@@ -15,7 +15,7 @@ Areas, speeds and energies are products of units. Without composition, each of t
 
 ## Example Usage
 
-```
+```sc
 let area = 6<m> * 2<m>;        // m² (M2)
 let cube = 3<m> * 4<m²>;       // m³ (M3)
 let mixed = 2<m> * 3<s>;       // M_Times_S
@@ -23,7 +23,7 @@ let mixed = 2<m> * 3<s>;       // M_Times_S
 
 ## Definition
 
-```
+```sc
 <unit> * <unit>
 unit m*m
 12<m*m>

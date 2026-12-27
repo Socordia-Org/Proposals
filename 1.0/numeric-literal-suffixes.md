@@ -15,7 +15,7 @@ Literals of a specific type are needed for unsigned values, 64-bit values, singl
 
 ## Example Usage
 
-```
+```sc
 let small: u16 = 1024us;
 let big: i64 = 1024l;
 let ratio: f32 = 1.5f;
@@ -24,7 +24,7 @@ let price: decimal = 1.5m;
 
 ## Definition
 
-```
+```sc
 <digits><suffix>
 <digits>.<digits><suffix>
 ```

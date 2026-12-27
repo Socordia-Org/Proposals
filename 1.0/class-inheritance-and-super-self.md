@@ -15,7 +15,7 @@ Inheritance and explicit access to the instance and the base class are needed fo
 
 ## Example Usage
 
-```
+```sc
 class StringBox : BaseBox<string>, IBox<string> {
     override func ToString() -> string {
         return "box: " + super.ToString();
@@ -29,7 +29,7 @@ class StringBox : BaseBox<string>, IBox<string> {
 
 ## Definition
 
-```
+```sc
 class <Name> : <BaseClass>, <Interface>, ... { <members> }
 super.<member>
 self.<member>

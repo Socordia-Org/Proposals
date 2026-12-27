@@ -19,7 +19,7 @@ Socordia already collects declarations by attribute: the methods marked `@Module
 
 ## Example Usage
 
-```
+```sc
 @Command
 public struct Hello implements ICommand
 {
@@ -50,7 +50,7 @@ func commandsOfNamespace() -> Type[]
 
 ## Definition
 
-```
+```ebnf
 #typesWithAttribute(<attribute>)
 #typesWithAttribute(<attribute>, <condition>, ...)
 

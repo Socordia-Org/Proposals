@@ -15,7 +15,7 @@ Lazy sequences are common in .NET code. Writing them by hand means implementing 
 
 ## Example Usage
 
-```
+```sc
 func evens(limit: i32) -> IEnumerable<i32> {
     for i in 0..limit {
         if (i % 2 == 0) {
@@ -27,7 +27,7 @@ func evens(limit: i32) -> IEnumerable<i32> {
 
 ## Definition
 
-```
+```sc
 yield return <value>;
 yield break;
 ```

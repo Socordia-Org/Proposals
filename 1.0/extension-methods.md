@@ -24,7 +24,7 @@ Extension members close that gap and unlock the .NET libraries that are built on
 
 ## Example Usage
 
-```
+```sc
 import System;
 import System.Linq;
 
@@ -101,7 +101,7 @@ func main() {
 
 ## Definition
 
-```
+```sc
 implement <Target>[<A, B, ...>] {
     func <name>[<T, ...>](<parameters>) -> <type> { <body> }
     operator func <operator name>(<operands>) -> <type> { <body> }
@@ -114,7 +114,7 @@ implement <Target>[<A, B, ...>] {
 
 `<Target>` is an enum or a type from another assembly, including a primitive. For each function the compiler emits a static method in a holder class of the current assembly:
 
-```
+```sc
 public static abstract sealed class <Type><Arity>Extensions   // [Extension]
 {
     [Extension] public static <return> <name><A, B, ..., T, ...>(<Target><A, B, ...> self, <parameters>);

@@ -15,7 +15,7 @@ Streams such as network data or file lines produce values over time. Consuming t
 
 ## Example Usage
 
-```
+```sc
 async func print_lines(stream: IAsyncEnumerable<string>) -> Task {
     await for line in stream {
         print(line);
@@ -30,7 +30,7 @@ async func read_lines() -> IAsyncEnumerable<string> {
 
 ## Definition
 
-```
+```sc
 await for <variable> in <sequence> <block>
 async func <name>(...) -> IAsyncEnumerable<T> { ... yield return <value>; yield break; }
 ```

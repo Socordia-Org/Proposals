@@ -15,7 +15,7 @@ Several cases are currently silently resolved or rejected without a reason. Each
 
 ## Example Usage
 
-```
+```sc
 let speed = 100<km> / 2<h>;     // km_Per_h
 let meters = 1 as unit m;       // planned: a cast from a number to a unit
 ```

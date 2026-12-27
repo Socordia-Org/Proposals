@@ -15,7 +15,7 @@ Most small types only store constructor arguments. The primary constructor remov
 
 ## Example Usage
 
-```
+```sc
 class Person(name: string, age: i32);
 
 let p = Person::new("Ada", 36);
@@ -23,7 +23,7 @@ let p = Person::new("Ada", 36);
 
 ## Definition
 
-```
+```sc
 class <Name>(<parameter>: <type>, ...) { <members> }
 struct <Name>(<parameter>: <type>, ...) { <members> }
 ```

@@ -15,7 +15,7 @@ Before this change, a unit group was only usable in the file that declared it, s
 
 ## Example Usage
 
-```
+```sc
 import Socordia.Base.Units;
 
 func distance(d: length) -> length {

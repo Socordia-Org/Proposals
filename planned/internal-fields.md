@@ -17,7 +17,7 @@ The generated constructor takes one parameter per field. A mixin that adds a fie
 
 ## Example Usage
 
-```
+```sc
 public class Settings includes Freezable
 {
     let mut Volume: i32;
@@ -29,7 +29,7 @@ settings.Freeze();
 
 ## Definition
 
-```
+```sc
 // A field is internal when its name starts with two underscores.
 let [mut] __<name>: <type>;
 ```

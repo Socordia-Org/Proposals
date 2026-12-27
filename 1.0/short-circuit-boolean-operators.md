@@ -15,7 +15,7 @@ Guards such as `value != 0 && 100 / value > 10` must not evaluate the division w
 
 ## Example Usage
 
-```
+```sc
 if (value != 0 && 100 / value > 10) {
     print("large");
 }
@@ -25,7 +25,7 @@ let ok = a == b and c != d;
 
 ## Definition
 
-```
+```sc
 <bool> && <bool>
 <bool> || <bool>
 <bool> and <bool>

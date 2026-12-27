@@ -15,7 +15,7 @@ Interop with native data layouts often needs overlapping fields, for example to 
 
 ## Example Usage
 
-```
+```sc
 public union Color {
     let value: u32 = 0;
     let mut R: u8 = 0;
@@ -24,7 +24,7 @@ public union Color {
 
 ## Definition
 
-```
+```sc
 union <Name> {
     let <name>: <type> = <offset>;
 }

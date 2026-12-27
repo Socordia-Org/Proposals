@@ -24,7 +24,7 @@ the runtime, so the editor cannot use them yet.
 
 ## Example Usage
 
-```
+```sc
 func match(@StringSyntax(Regex) pattern: string, text: string) -> bool {
     return Regex::isMatch(text, pattern);
 }
@@ -38,7 +38,7 @@ public class Config
 
 ## Definition
 
-```
+```ebnf
 @StringSyntax(<syntax>)
 <syntax>  ::= Regex | Json | Uri | Xml | CompositeFormat | DateTimeFormat | GuidFormat
 ```

@@ -15,14 +15,14 @@ Lambdas need a delegate type to bind to. Without a way to declare one, only the 
 
 ## Example Usage
 
-```
+```sc
 public delegate Transform(value: i32) -> i32;
 public delegate Notify(message: string);
 ```
 
 ## Definition
 
-```
+```sc
 public delegate <Name>(<parameters>) -> <type>;
 public delegate <Name>(<parameters>);
 ```

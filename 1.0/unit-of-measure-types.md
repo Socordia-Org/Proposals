@@ -15,7 +15,7 @@ Plain numbers do not say what they measure. Adding metres to seconds is a silent
 
 ## Example Usage
 
-```
+```sc
 unit m of f64;
 unit cm of f64;
 
@@ -31,7 +31,7 @@ let total = length + other;   // converted with the rule
 
 ## Definition
 
-```
+```sc
 unit <name> of <base type>;
 rules for <unit> { to <unit> => <expression>; from <unit> => <expression>; }
 ```

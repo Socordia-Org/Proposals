@@ -15,7 +15,7 @@ Spans give a view over array memory without copying, which matters for parsing a
 
 ## Example Usage
 
-```
+```sc
 import System;
 
 func set_first(values: Span<i32>, value: i32) {
@@ -29,7 +29,7 @@ func tail(values: ReadOnlySpan<i32>) -> ReadOnlySpan<i32> {
 
 ## Definition
 
-```
+```sc
 Span<T>
 ReadOnlySpan<T>
 ```

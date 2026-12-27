@@ -15,7 +15,7 @@ Writing the zero value of a type explicitly is verbose, and the target type is o
 
 ## Example Usage
 
-```
+```sc
 let count: i32 = default;        // 0
 let point: Point = default;      // zeroed struct
 let label = default(string);     // none for a reference type
@@ -23,7 +23,7 @@ let label = default(string);     // none for a reference type
 
 ## Definition
 
-```
+```sc
 default
 default(<Type>)
 ```

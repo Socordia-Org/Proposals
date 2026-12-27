@@ -19,7 +19,7 @@ Programs use named values that never change, such as limits, timeouts and fixed 
 
 ## Example Usage
 
-```
+```sc
 const MAX_PLAYERS: i32 = 22;
 const TIMEOUT_MS = 5_000;
 const APP_NAME: string = "Soccordia";
@@ -32,7 +32,7 @@ func main() -> none {
 
 ## Definition
 
-```
+```sc
 const <name>: <type> = <initializer>;
 const <name> = <initializer>;
 ```

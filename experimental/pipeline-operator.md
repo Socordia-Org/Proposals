@@ -15,13 +15,13 @@ Date: 2026-12-16
 
 ## Example Usage
 
-```
+```sc
 let result = input |> trim() |> parse(10) |> format();
 ```
 
 ## Definition
 
-```
+```sc
 <value> |> <call>
 ```
 

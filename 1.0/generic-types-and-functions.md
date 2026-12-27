@@ -15,7 +15,7 @@ Collections and reusable algorithms must work for any element type without dupli
 
 ## Example Usage
 
-```
+```sc
 class Box<T> {
     let Value: T;
 }
@@ -47,7 +47,7 @@ func narrow(consumer: IConsumer<obj>) -> IConsumer<string> {
 
 ## Definition
 
-```
+```sc
 class <Name><T, U> where T : <constraint> { <members> }
 interface <Name><out T, in U> { ... }
 func <name><T>(<parameters>) -> T where T : <constraint> { ... }

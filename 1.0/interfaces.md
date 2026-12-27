@@ -15,7 +15,7 @@ Interfaces let code depend on a contract instead of a concrete type, which is ne
 
 ## Example Usage
 
-```
+```sc
 interface IShape {
     func Area() -> f64;
 }
@@ -33,7 +33,7 @@ func areaOf(shape: IShape) -> f64 {
 
 ## Definition
 
-```
+```sc
 interface <Name> {
     func <name>(<parameters>) -> <type>;
 }

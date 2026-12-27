@@ -21,7 +21,7 @@ C++ solves this with non-type template parameters (`template<typename T, T Low, 
 
 ## Example Usage
 
-```
+```sc
 @ValueGeneric
 public struct Clamped<T, const Low: T, const High: T>
 {
@@ -44,7 +44,7 @@ let other: Clamped<int, 0, 10> = column; // error: Clamped<int, 0, 7> is not Cla
 
 ## Definition
 
-```
+```sc
 <Name><<type-parameter>, ..., const <value-parameter>: <type>, ...>
 <Name><<type-argument-or-literal>, ...>
 <Name><<literal>, ...>                              // derived form, see Behavior

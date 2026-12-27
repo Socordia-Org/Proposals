@@ -17,7 +17,7 @@ The language already has a nullary `default` operator with the same "no operand"
 
 ## Example Usage
 
-```
+```sc
 class Option<T>
 {
     let Present: bool;
@@ -48,7 +48,7 @@ func main()
 
 ## Definition
 
-```
+```sc
 implement <Type>
 {
     operator func none() -> <Type>

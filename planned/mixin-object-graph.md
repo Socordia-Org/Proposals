@@ -23,7 +23,7 @@ Today a mixin compiles to a `Describe()` method that builds a `MixinTemplate` th
 
 The mixin source does not change. This is the body of `Comparable`:
 
-```
+```sc
 func CompareTo(other: SELF) -> i32
 {
     $fields { if ($field.CompareTo(other.$field) != 0) { return $field.CompareTo(other.$field); } }
@@ -33,7 +33,7 @@ func CompareTo(other: SELF) -> i32
 
 Today the template of this member is one `Literal` per text run between the placeholders. With the graph it is a tree of nodes:
 
-```
+```sc
 Function "CompareTo"
   Parameter "other" : Self
   Returns i32
@@ -49,7 +49,7 @@ Function "CompareTo"
 
 A tool or a plugin that is written in C# can build the same graph without any source text:
 
-```
+```sc
 var compareTo = T.Function("CompareTo")
     .Param("other", T.Self)
     .Returns(T.Type("i32"))
@@ -62,7 +62,7 @@ var compareTo = T.Function("CompareTo")
 
 A template analyzer reports a finding on the mixin, with the node that causes it:
 
-```
+```sc
 Comparable.scs: Operator '<' is applied to a field of any type. Use 'CompareTo' or declare a rule for the types it supports.
 ```
 
@@ -70,7 +70,7 @@ Comparable.scs: Operator '<' is applied to a field of any type. Use 'CompareTo' 
 
 The runtime assembly has no dependencies, so the graph is defined there with a small closed set of classes. Syntax is one generic node with a kind and properties, and the nodes with a meaning for the template are the existing placeholders.
 
-```
+```sc
 // Socordia.Core.CompilerService.Templates (sketch)
 abstract class TemplateNode { int Id; }
 

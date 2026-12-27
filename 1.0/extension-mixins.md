@@ -55,7 +55,7 @@ public class Other includes Kind { }
 
 ## Definition
 
-```
+```sc
 mixin <Name><T1, ...> for <kinds> [where <T> : <constraint>]
 {
     func <name>(<parameters>) -> <type> { <body> }

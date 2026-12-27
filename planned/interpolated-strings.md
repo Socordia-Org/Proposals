@@ -13,7 +13,7 @@ A string literal can embed values with `$name` or `${expression}`. A literal tha
 
 Building text with `+` is noisy and allocates an intermediate string per operand:
 
-```
+```sc
 print("hello " + name + ", you are " + age + " years old");
 ```
 
@@ -21,7 +21,7 @@ An interpolated string reads like the result, and the handler pattern formats ea
 
 ## Example Usage
 
-```
+```sc
 func greet(msg: string)
 {
     print("hello $msg");
@@ -36,7 +36,7 @@ let call = "${Format("x")}";
 
 ## Definition
 
-```
+```sc
 "text $name text"
 "text ${expression} text"
 "text ${expression,alignment} text"

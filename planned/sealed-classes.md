@@ -15,7 +15,7 @@ Classes that are not meant to be extended should say so. Without a check, the ba
 
 ## Example Usage
 
-```
+```sc
 public sealed class Token {
     let Text: string;
 }
@@ -27,7 +27,7 @@ internal class Helper {
 
 ## Definition
 
-```
+```sc
 sealed class <Name> { ... }
 ```
 

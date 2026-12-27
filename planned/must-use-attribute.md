@@ -15,7 +15,7 @@ Some results, such as a normalized string, are useless when ignored. The compile
 
 ## Example Usage
 
-```
+```sc
 @MustUse
 func normalize_name(name: string) -> string {
     return name.Trim();
@@ -27,7 +27,7 @@ _ = normalize_name(input);
 
 ## Definition
 
-```
+```sc
 @MustUse
 func <name>(<parameters>) -> <type> { <body> }
 ```

@@ -15,7 +15,7 @@ Some exceptions must be handled only for certain properties of the exception. Wi
 
 ## Example Usage
 
-```
+```sc
 try {
     load();
 } catch (e: Exception) when (e.Message == "retry") {
@@ -27,7 +27,7 @@ try {
 
 ## Definition
 
-```
+```sc
 catch (<name>: <type>) when (<boolean expression>) { <body> }
 ```
 

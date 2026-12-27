@@ -15,7 +15,7 @@ Types such as vectors, money or units need arithmetic that reads like the mathem
 
 ## Example Usage
 
-```
+```sc
 class Box {
     let Value: i32;
 }
@@ -31,7 +31,7 @@ let sum = a + b;
 
 ## Definition
 
-```
+```sc
 operator func <name>(<lhs>, <rhs>) -> <type> { <body> }
 ```
 

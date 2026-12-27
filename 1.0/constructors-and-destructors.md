@@ -15,7 +15,7 @@ Object creation and cleanup need explicit members, and the call syntax should be
 
 ## Example Usage
 
-```
+```sc
 class Pipe {
     let Name: string;
 
@@ -33,7 +33,7 @@ let pipe = Pipe::new("main");
 
 ## Definition
 
-```
+```sc
 constructor(<parameters>) { <body> }
 destructor() { <body> }
 finalizer() { <body> }

@@ -15,7 +15,7 @@ Many generic types have one common argument. Without defaults, every use repeats
 
 ## Example Usage
 
-```
+```sc
 public class Cache<K, V = string> {
 }
 
@@ -25,7 +25,7 @@ let numbers = Cache<i32, i64>::new();
 
 ## Definition
 
-```
+```sc
 class <Name><T, U = <default>> { ... }
 ```
 

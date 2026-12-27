@@ -25,7 +25,7 @@ is made once for the whole project. The attribute marks one API, in a library, f
 
 ## Example Usage
 
-```
+```sc
 @Experimental("The signature may change before 1.0")
 public func parse_fast(text: string) -> Document {
     return Document::new(text);
@@ -38,7 +38,7 @@ func main() {
 
 ## Definition
 
-```
+```sc
 @Experimental
 @Experimental("<message>")
 ```

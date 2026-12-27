@@ -15,7 +15,7 @@ An `out` parameter lets a function write into a caller's variable. A `params` pa
 
 ## Example Usage
 
-```
+```sc
 func parse(text: string, out value: i32) -> bool {
     value = 42;
     return true;
@@ -34,7 +34,7 @@ let s = sum(1, 2, 3);
 
 ## Definition
 
-```
+```sc
 func <name>(<parameters>, out <name>: <type>) -> <type> { <body> }
 func <name>(...<name>: <type>) -> <type> { <body> }
 ```

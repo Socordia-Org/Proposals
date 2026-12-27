@@ -15,14 +15,14 @@ Combining arrays currently needs temporaries and loops. A spread expresses the c
 
 ## Example Usage
 
-```
+```sc
 let all: i32[] = [0, ..first, ..second, 99];
 let values = [..(1..4), 10];
 ```
 
 ## Definition
 
-```
+```sc
 [<element>, ..<source>, ...]
 ```
 
