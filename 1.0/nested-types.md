@@ -1,6 +1,6 @@
 # Nested Types and Type-Generating Mixins
 
-Status: Accepted\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-27
@@ -144,12 +144,14 @@ Grammar additions:
 
 ## Open Questions
 
-- **Name of the generated builder type.** `$typeBuilder` in the request is read here as a placeholder that expands to `<Type>Builder`, so `Person` gives `PersonBuilder`. Should the builder be `Person.Builder` instead? A nested `Builder` inside a type that also includes the `Builder` mixin is confusing, which is why this proposal uses `PersonBuilder`.
-- **Builder mixin behavior.** Should the existing `Builder` mixin keep generating `With<Field>` and `Build` on the target, and only add the nested builder through a new mixin, or should `Builder` change? Changing it would break existing `Person.WithName(...)` code, so a separate mixin (for example `TypeBuilder`) is an option.
-- **Default access of a nested type.** Is the default `internal`-like (visible in the module, as top-level types are) or `private` (visible only in the outer type)?
-- **Outer instance access.** Should a nested class be able to hold a reference to an outer instance, as C# does with `this` on the outer type, or should this stay out of scope?
-- **Nested generic types.** Should a nested type use the outer type's generic parameters implicitly, or must it declare its own?
-- **Interface nesting.** Should an interface be allowed to contain a nested type, and should a nested type in an interface be implicitly static?
-- **Mixin generation scope.** Should a mixin also be able to generate top-level types, or only nested ones?
-- **Name placeholder syntax.** Is `$type Name { ... }` the right placeholder, or should the existing `$rule` / `$fields` style be used, for example `$nested(Builder) { ... }`?
+Decided with the maintainer:
+
+- The generated builder type is named Person.Builder.
+- The existing Builder mixin is unchanged; the nested builder comes from a separate mixin.
+- A nested type is internal-like by default, visible in the module.
+- A nested class can hold a reference to an outer instance.
+- A nested type uses the generic parameters of the outer type implicitly.
+- An interface may contain a nested type, which is not implicitly static.
+- A mixin generates nested types only, not top-level types.
+- The name placeholder stays `$type Name { ... }`.
 
