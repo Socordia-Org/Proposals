@@ -1,6 +1,6 @@
 # Async Sequences
 
-Status: Accepted\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-16
