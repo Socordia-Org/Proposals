@@ -12,5 +12,8 @@
 - Solange an einem Feature gearbeitet wird, bleibt sein Proposal in `planned/` und erhält `Status: In Progress`. So sieht man, dass jemand daran arbeitet. Wird die Arbeit eingestellt, geht der Status zurück auf `Draft`.
 - Sobald ein Feature vollständig implementiert ist, wandert sein Proposal aus `planned/` in den Ordner der
   entsprechenden Sprachversion (zum Beispiel `1.0/`) - oder in den ordner "experimental" und erhält `Status: Accepted`.
+- Ein Proposal in einem Versionsordner (zum Beispiel `1.0/`), dessen Feature vollständig implementiert ist, erhält
+  `Status: Implemented`. `Accepted` bleibt für Features, die beschlossen, aber noch nicht vollständig umgesetzt sind,
+  und für Features im Ordner "experimental".
 - Wird ein Feature abgelehnt, bleibt sein Proposal in `planned/`, bekommt `Status: Rejected` und einen Abschnitt
   `## Decision` mit Datum und Begründung. Das Feature wird zusätzlich aus der ROADMAP entfernt.
