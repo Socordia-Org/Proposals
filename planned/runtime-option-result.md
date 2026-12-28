@@ -7,7 +7,7 @@ Date: 2026-12-27
 
 ## Summary
 
-Expand `Socordia.Base` with the `Option<T>` and `Result<T, E>` structs, their combinators, and a shared unpack contract.
+Expand `Socordia.Base` with `Option<T>` and `Result<T, E>` as generic unions, their combinators as member functions, and a shared unpack contract.
 
 ## Motivation
 
@@ -23,8 +23,10 @@ let length = text.Map(value => value.Length).UnwrapOr(0);
 ## Definition
 
 ```sc
-public struct Option<T>
-{
+public union Option<T>(Some<T>, Unit);
+public union Result<T, E>(Ok<T>, Err<E>);
+
+implement Option<T> {
     static func Some(value: T) -> Option<T>
     static func None() -> Option<T>
     func IsSome() -> bool
@@ -37,8 +39,7 @@ public struct Option<T>
     static operator func unpacking(option: Option<T>) -> T
 }
 
-public struct Result<T, E>
-{
+implement Result<T, E> {
     static func Ok(value: T) -> Result<T, E>
     static func Err(error: E) -> Result<T, E>
     func IsSuccess() -> bool
@@ -54,10 +55,12 @@ public struct Result<T, E>
 }
 ```
 
+`Some`, `Unit`, `Ok` and `Err` are the case types of the unions. Each union's methods are declared in an `implement` block in a file of their own.
+
 ## Behavior
 
-- `Option<T>` holds a value or is empty. It is a struct, not a union, so it has no `Some`/`None` cases for pattern matching.
-- `Result<T, E>` holds a value on success or an error on failure. `Err` is the failure case.
+- `Option<T>` holds a value (`Some<T>`) or is empty (`Unit`). Its methods are members of the union.
+- `Result<T, E>` holds a value (`Ok<T>`) on success or an error (`Err<E>`) on failure.
 - `Map`, `AndThen` and `OrElse` do not throw for expected failures. They evaluate the user function only for a present value or a success.
 - `MapErr` maps the error of a failure and keeps a success unchanged.
 - `Unwrap` and `UnwrapErr` throw `InvalidOperationException` when the case does not match. `UnwrapOr` returns the fallback instead.
@@ -66,16 +69,15 @@ public struct Result<T, E>
 
 ## Alternatives
 
-Only free helper functions or exception-based APIs. Runtime combinators keep expected failures explicit and composable.
+Only free helper functions or exception-based APIs. Member functions on the union keep expected failures explicit and composable, and free functions would need a module path at every call.
 
 ## Impact
 
-- Standard Library: `Socordia.Base/Values/Option.scs` and `Result.scs` with the combinators and unpack operators. Implemented.
-- Compiler: relies on generic structs and existing failure types. No compiler change.
-- Tests: `OptionTests` and `ResultTests` cover the combinators and unpacking. Implemented.
+- Standard Library: `Socordia.Base/Values/Option.scs`, `Option.implementation.scs`, `Result.scs` and `Result.implementation.scs`. Implemented.
+- Compiler: a method of a union receives `self` by reference, and a cast to a case of a union reads its payload. Implemented in the union work.
+- Tests: `OptionTests`, `ResultTests` and `UnpackingTests` cover the combinators and unpacking. Implemented.
 - Remaining: pattern matching and `??` for `Option<T>` and `Result<T, E>`.
 
 ## Open Questions
 
-- Should `Option<T>` be a union with `Some`/`None` cases, so it can be matched, as the first draft described? The implemented struct has no such cases.
 - Which combinators belong in the first release? The implemented set is listed in Definition.
