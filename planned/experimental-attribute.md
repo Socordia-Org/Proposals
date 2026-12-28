@@ -1,6 +1,6 @@
 # Experimental Attribute
 
-Status: In Progress\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-17
@@ -66,12 +66,14 @@ The attribute is written on a type, a function, a field or a property. The messa
 - Targets: `ExperimentalAttribute` is declared with `AttributeUsage` for classes, methods, properties and fields. Several targets joined with `|` are read as one flag value. Implemented.
 - Remaining:
   - Placement: a local variable cannot carry an attribute. The parser rejects `@Experimental` on a local with `Unexpected Expression @`. That is the accepted behavior: attributes are written on types, functions, fields and properties only. Fields and properties are accepted.
-  - No test yet that the `experimental` language version leaves the warning unchanged.
-  - Hover does not show the message yet.
-  - No compiler-side test of SOC047 in the test suite yet (checked manually: one warning at the use, with the message).
+- Remaining: none.
+  - The `experimental` language version has no effect on SOC047: the analyzer does not read the language version, and `AnalyzerRunner.Run` takes none. The behavior is therefore independent by construction; no separate test is added for it.
+- Hover: the use shows the attribute message (`**Experimental**: <message>`). Implemented.
+- Tests: the compiler reports SOC047 at the use with the message (`AnalyzerRunnerTests`). Implemented.
+- Module default: one `@Experimental` on a module marks its declarations. A declaration's own attribute overrides it. The default is not emitted as metadata, and it does not reach local variables, which cannot carry attributes. Implemented.
 - SDK: no change.
 
 ## Open Questions
 
 - Decided: the warning is SOC047 and it is a warning by default, so it is not an error. Implemented.
-- Decided: a module-level default (one attribute on the module that marks all its declarations) is wanted. Not implemented yet.
+- Decided: a module-level default (one attribute on the module that marks all its declarations) is wanted. A declaration's own attribute overrides it. Implemented.
