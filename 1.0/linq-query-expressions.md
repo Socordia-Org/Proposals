@@ -1,6 +1,6 @@
 # LINQ Query Expressions
 
-Status: In Progress\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-16
@@ -34,7 +34,16 @@ orderby <key> [ascending | descending], ...
 select <expression>
 ```
 
-The core also includes `join ... on ... equals ...`, `join ... into ...`, `group ... by ...` and query continuation with `into`.
+The core also includes:
+
+- `join ... on ... equals ...` and `join ... into ...` (group join).
+- `group ... by ... into ...`.
+- Query continuation with `into`, for `select ... into` and `group ... into`.
+- `distinct by`, `skip` and `take`.
+- `from item at index in items` and nested `from`.
+- `aggregate sum`, `aggregate count`, `aggregate min`, `aggregate max` and `aggregate average`.
+
+There are no extension clauses. Every clause above ships in the core.
 
 ## Behavior
 
@@ -60,12 +69,13 @@ A dedicated query runtime. It would duplicate LINQ and make interop with C# hard
 - Compatibility: `from`, `where`, `select`, `orderby` and `join` become contextual keywords. `from` in unit rules and `where` in constraints keep their meaning.
 - Compiler: lowering of query clauses to LINQ operator calls.
 - LSP: the visible typed query variables are offered at each clause.
-- Tests: order, results, query continuation and deferred evaluation compared with equivalent .NET LINQ, plus page boundaries, duplicate keys and joins without matches.
+- Tests: order, results, query continuation and deferred evaluation compared with equivalent .NET LINQ, plus page boundaries and duplicate keys.
 
 ## Open Questions
 
-- Which extension clauses ship with the core?
+- None.
 
 ## Decision
 
-- 2026-12-28: `left join` and composite join keys (`on (a, b) equals (c, d)`) are rejected and are not part of this proposal. The remaining clauses stay as described above.
+- 2026-12-28: Every implemented clause ships in the core. There are no extension clauses.
+- 2026-12-28: `left join` and composite join keys (`on (a, b) equals (c, d)`) are rejected and are not part of this proposal.
