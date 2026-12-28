@@ -66,12 +66,13 @@ select <expression>
 
 ## Collect
 
-`collect <kind>` ends a query by materialising its results into a collection. It is not implemented yet, and it is the only part still open, so this proposal stays `In Progress` until it is done.
+`collect <kind>` ends a query by materialising its results into a collection. The standard kinds are implemented. The generic form is planned but not implemented yet, so this proposal stays `In Progress` until it is done.
 
-- `collect list` calls `ToList()` on the results.
-- `collect <type>` works for any type whose name is given. If the type has a constructor that takes one `IEnumerable<T>` parameter, the query passes its results to that constructor.
-- `collect` with a type that has no such constructor is an error at the clause.
+- `collect list` calls `ToList()` and returns a `List<T>`.
+- `collect array` calls `ToImmutableArray()` and returns the immutable array `T[]`, which is written `T[]` in Socordia.
+- `collect mut array` calls `ToArray()` and returns the mutable array `mut T[]`.
 - Like `aggregate`, `collect` takes the place of `select` as the result.
+- Not implemented: `collect <type>` for any other type name. The plan is that when the type has a constructor that takes one `IEnumerable<T>` parameter, the query passes its results to that constructor. Until then, any other name is reported as not implemented.
 
 ## Open Questions
 
