@@ -47,7 +47,6 @@ The core also includes `join ... on ... equals ...`, `join ... into ...`, `group
 - An unrelated source, incompatible join keys, a variable outside its scope, or a missing `select` are errors at the clause.
 - `skip` and `take` take an `i32` count and run after the sorting, so they page the sorted results. `distinct by` keeps the first element per key in input order and runs before the sorting. Sorting is stable so that pages are reproducible.
 - A nested `from name in source` after the first `from` pairs each element with the elements of `source`, as `SelectMany` does in C#. The source may read the variables before it.
-- `left join` keeps left records without a match. The optional right variable needs an option or nullable contract first.
 - `from item at index in items` binds a zero-based index. It is part of the core.
 - `aggregate sum`, `aggregate count`, `aggregate min`, `aggregate max` and `aggregate average` end a query with a scalar in place of `select`. They take no arguments, so the aggregate is over the elements of the stream. `min`, `max` and `average` throw on an empty stream, as LINQ does. `average` always yields `f64`.
 - `IQueryable<T>` is not supported until expression trees exist. Until then, the compiler reports provider queries as unsupported instead of silently running them on the client.
@@ -65,5 +64,8 @@ A dedicated query runtime. It would duplicate LINQ and make interop with C# hard
 
 ## Open Questions
 
-- Should `left join` wait for a decision on option and nullable types?
 - Which extension clauses ship with the core?
+
+## Decision
+
+- 2026-12-28: `left join` and composite join keys (`on (a, b) equals (c, d)`) are rejected and are not part of this proposal. The remaining clauses stay as described above.
