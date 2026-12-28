@@ -7,11 +7,11 @@ Date: 2026-12-16
 
 ## Summary
 
-A `match` statement and a `match` expression test a value against patterns: a constant, a type, a property, a tuple, a range or the empty pattern. Both work like the C# `switch` forms, once as a statement and once as an expression. The same patterns can match AST nodes inside macros.
+A `match` statement selects a case to run, and a `match` expression selects a value to return. The `is` operator tests a single pattern and can bind a name in an `if` condition; typed macros use `match_node` to match syntax trees.
 
 ## Motivation
 
-Branching on the kind of a value currently needs chains of `if` statements and casts. Patterns express the same logic with less code, and the compiler can check that every case is handled.
+Chains of tests and casts make it easy to repeat work or miss a case. Patterns combine tests and bindings, and exhaustive matches make the compiler report a missing case when a type gains a new variant.
 
 ## Example Usage
 
@@ -33,8 +33,14 @@ match (shape) {
         print("other");
 }
 
-if (shape is Circle c) {
-    print(c.Radius);
+if (shape is Circle c && c.radius > 0) {
+    print(c.radius);
+}
+
+func printIfString(hello: obj) {
+    if hello is string k {
+        print(k);
+    }
 }
 
 if (text is empty) {
@@ -45,48 +51,58 @@ if (text is empty) {
 ## Definition
 
 ```sc
-match <expression> { <pattern> [when <condition>] => <expression>, ... }
-match (<expression>) { case <pattern> [when <condition>]: <statement> ... default: <statement> ... }
-<expression> is <pattern>
-match_node(<expression>) { <node-pattern> [when <condition>] => <quotation>, ... }
+match <subject> { <pattern> [when <condition>] => <expression>, ... }
+match (<subject>) { case <pattern> [when <condition>]: <body> ... [default: <body>] }
+<subject> is <pattern>
+if <subject> is <type> <name> { <statements> }
+match_node(<subject>) { <node-pattern> [when <condition>] => <quotation>, ... }
 ```
 
-Pattern forms: constant, type, property, tuple, range, `empty` and discard `_`. In typed macros, node patterns use the node types of `AstNode` and their properties.
+| Pattern | Example | What it matches |
+| --- | --- | --- |
+| Constant | `42`, `"hello"`, `none` | The specified value. |
+| Type | `Circle`, `string k` | An instance of the type; an optional name receives the matched value. |
+| Property | `{ X: 0, Y: y }`, `Point { X: 0 }` | Values whose named members match the nested patterns, optionally restricted to a type. |
+| Tuple | `(0, y)` | Tuples whose elements match the nested patterns in order. |
+| Positional | `Circle(radius)` | A value whose deconstructed components match the nested patterns in order. |
+| Range | `1..10` | Values within the bounds; `..` includes the upper bound. |
+| Empty | `empty` | A string that is `none` or `""`. |
+| Discard | `_` | Any value, without introducing a name. |
+
+A name used as a nested binding, such as `y` in `(0, y)`, receives the corresponding component.
 
 ## Behavior
 
-- A pattern that binds a variable (`is Circle c`) makes the variable available in the true branch and in the matching arm.
-- `empty` matches a `string` that is `none` or `""`. It is not exhaustive by itself, so a `match` on a string still needs a catch-all. Using `empty` on any other type is a compiler error.
-- The first matching arm is taken.
-- The statement form runs the statements of the first matching case, like a C# `switch` statement; the expression form produces the value of the first matching arm, like a C# `switch` expression.
-- A `match` must be exhaustive, as a statement and as an expression. A value that no case covers is a compiler error at the `match`, not a warning; see the exhaustiveness section below.
-- Matching on AST nodes in macros uses `match_node` with the node types of `AstNode`. A bound node pattern captures the node's source, and `$name` pastes it into the quotation.
+- `match` evaluates its subject once and considers cases or arms in source order. A `when` guard runs after its pattern matches and can use its bindings. A false guard continues to the next case or arm. The selected statement case runs without falling through; the selected expression arm provides the result.
+- A binding in `match` belongs to its own guard and body. A binding introduced by `is` is allowed only in an `if` condition. It is available on the right of `&&` when the preceding test succeeded and in the true branch when the condition guarantees the match. It is not in scope in `else` or after the `if`. An `is` test without bindings can be used as a Boolean expression.
+- Parentheses around the `if` condition are optional for `if value is Type name { ... }`. Parenthesize the condition when a type-only test is immediately followed by the branch block (`if (value is Type) { ... }`), to distinguish the block from a typed property pattern.
+- `empty` is only valid for `string` and does not match nonempty strings. A positional pattern needs a suitable `Deconstruct` method.
+- `match_node` operates on `AstNode` types and their properties at macro expansion time. A bound node captures source that `$name` can splice into the quotation.
 
-## Exhaustiveness
+### Exhaustiveness
 
-A `match` must be exhaustive, as a statement and as an expression. A value that no case covers is a compiler error at the `match`, not a warning. The message names the missing variants or values.
+Both runtime `match` forms must cover every possible subject value. The compiler reports a non-exhaustive match as an error and lists missing variants or values when it can enumerate them.
 
 A `match` over a tagged union must cover every variant. This applies to named variants and to type variants declared with `union Shape(Circle, Square);`. The check uses the variants of the resolved union, including unions from referenced assemblies.
 
 - A variant is covered only when the patterns together match all of its values. A case with `when` or a restrictive payload pattern such as `Circle(0)` does not cover it alone.
-- For other types, the cases must cover every value the compiler can enumerate, such as `true` and `false` for `bool` or all members of an `enum`; where the value set cannot be enumerated, an unfiltered catch-all is required.
-- An unfiltered catch-all (`default` or `_`, depending on the `match` form) covers all remaining values.
-- The LSP proposes the missing cases. A code fix adds individual cases and does not insert a catch-all silently.
+- For `bool` or an `enum`, listing all known values or members can make a match exhaustive. An unguarded pattern that covers the entire subject type can also suffice, for example a type pattern on a subject of that same sealed class.
+- Use `default` in a statement or an unguarded `_` arm in an expression to cover all remaining values. `empty` alone is not exhaustive for `string`.
+- For enums, tagged unions and disjunctions, the **Add missing cases** quick fix adds the uncovered members or type variants without replacing existing arms or adding a catch-all. It uses placeholder bodies for the new cases. A guarded arm does not prevent the fix from adding an unguarded case for the same variant.
 
 ## Alternatives
 
-Only `if` with type tests. This is what the language offers now, but it does not check exhaustiveness.
-
-Syntax that differs from C#. The statement and expression forms follow the C# `switch` forms so users familiar with it can read them directly; only the keyword is `match`.
+- **Use only `if` and casts.** This works for individual tests, but the compiler cannot check the chain as an exhaustive match.
+- **Use the C# `switch` keyword for both forms.** Socordia keeps the familiar case, arm and guard syntax, but uses `match` to name the operation.
 
 ## Impact
 
-- Compatibility: `match` and `is` are new; existing identifiers with these names need checking.
-- Compiler: pattern lowering to conditional branches for the statement and expression form, and an exhaustiveness check for every `match`.
-- LSP: missing cases are proposed, and bound variables are resolved in the arm.
-- Macros: `match_node` uses the pattern forms on AST node types and captures matched nodes as template bindings.
-- Tests: complete and incomplete matches in both forms, filtered and restrictive cases, explicit catch-all, exhaustiveness over unions and other types, unions from referenced assemblies, and recompilation after adding a variant.
+- Compatibility: `match`, `case` and `is` are keywords. `empty` is contextual in a pattern and remains usable as an identifier elsewhere.
+- Compiler: lowers patterns to branches, checks binding scopes, and diagnoses non-exhaustive runtime matches.
+- LSP: resolves bindings in scope and offers a quick fix for missing cases it can enumerate.
+- SDK: no project format or configuration changes are required.
+- Tests: cover single evaluation of the subject, guard fallthrough, binding scope, restricted nested patterns, and missing cases for local and referenced types.
 
 ## Open Questions
 
-- None. The compiler implements the constant, type, property, tuple, range, `empty` and discard patterns in both `match` forms, `when` guards, `is` patterns and `match_node` in macros.
+- None for the accepted Socordia 1.0 feature.
