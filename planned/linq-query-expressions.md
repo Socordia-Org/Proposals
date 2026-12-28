@@ -45,7 +45,7 @@ The core also includes `join ... on ... equals ...`, `join ... into ...`, `group
 - With `join ... into matches`, the left variables stay visible, and the right single value is replaced by the group.
 - `where` must be `bool`.
 - An unrelated source, incompatible join keys, a variable outside its scope, or a missing `select` are errors at the clause.
-- Extension clauses, planned separately: `skip`, `take` and `distinct by`. `skip` and `take` take an `i32` count. `distinct by` keeps the first element per key in input order. Sorting must be stable so that pages are reproducible.
+- `skip` and `take` take an `i32` count and run after the sorting, so they page the sorted results. `distinct by` keeps the first element per key in input order and runs before the sorting. Sorting is stable so that pages are reproducible.
 - `left join` keeps left records without a match. The optional right variable needs an option or nullable contract first.
 - `from item at index in items` binds a zero-based index. `aggregate sum(...)` and `aggregate count()` end a query with a scalar.
 - `IQueryable<T>` is not supported until expression trees exist. Until then, the compiler reports provider queries as unsupported instead of silently running them on the client.
