@@ -47,7 +47,8 @@ The core also includes `join ... on ... equals ...`, `join ... into ...`, `group
 - An unrelated source, incompatible join keys, a variable outside its scope, or a missing `select` are errors at the clause.
 - `skip` and `take` take an `i32` count and run after the sorting, so they page the sorted results. `distinct by` keeps the first element per key in input order and runs before the sorting. Sorting is stable so that pages are reproducible.
 - `left join` keeps left records without a match. The optional right variable needs an option or nullable contract first.
-- `from item at index in items` binds a zero-based index. `aggregate sum(...)` and `aggregate count()` end a query with a scalar.
+- `from item at index in items` binds a zero-based index. It is part of the core.
+- `aggregate sum(...)` and `aggregate count()` end a query with a scalar.
 - `IQueryable<T>` is not supported until expression trees exist. Until then, the compiler reports provider queries as unsupported instead of silently running them on the client.
 
 ## Alternatives
