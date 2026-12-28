@@ -1,6 +1,6 @@
 # Nonliteral Constant Attribute Arguments
 
-Status: In Progress\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-27
@@ -51,3 +51,5 @@ Require literals only, or add dedicated attribute syntax for enums. Constant exp
 
 - Should `typeof`-style type constants be accepted in the same expression grammar?
 - Which constant forms are deferred to a later proposal?
+- Named arguments are checked and folded at compile time, but not written to metadata yet, because Cilica cannot encode named arguments (`CustomAttrib.EncodeNamedArgs`).
+- Completion inside an attribute offers enum members and immutable constants. Ordering after `Enum::Member |` (members of that enum first) is not done yet.
