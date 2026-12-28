@@ -31,9 +31,9 @@ let sum = point.x + point.y;
 
 - Named tuple types and tuple literals must use matching names when both are present; inferring names from a literal into a target type follows the usual conversion checks.
 - Named elements are accessed by name; positional access remains available for compatibility.
-- Tuple equality and conversion depend on element types in order; differing element names do not change runtime representation.
+- Element names take part in conversion: `(x: i32, y: i32)` and `(i32, i32)` are incompatible, and so are tuples with different names. Element types are compared in order as well.
 - Duplicate element names and duplicate positional indices are compile-time errors.
-- Names are metadata annotations erased at runtime; reflection sees the underlying value tuple shape.
+- Names are metadata annotations erased at runtime; the runtime representation stays the underlying value tuple shape, and reflection sees that shape.
 - Assigning a tuple with different names to a typed variable uses target-typed naming rules or reports a clear mismatch.
 
 ## Alternatives
@@ -48,5 +48,8 @@ Small record types or structs with fields. Named tuples keep concise syntax for 
 
 ## Open Questions
 
-- Should tuple element names participate in conversion compatibility?
 - Should names be preserved in generic tuple types?
+- Completion, hover and rename on tuple elements are implemented. A rename of an element changes only the accesses of the same tuple variable.
+- Parameters, fields and return values from the same compilation keep their names. Imported return values keep them through `TupleElementNamesAttribute`. Names on imported parameters and fields are not read yet.
+- A named tuple literal passed to a parameter of a function of the same compilation must use the parameter's names. Arguments to imported functions are not checked yet, because their parameter names are not read at the call site.
+- This proposal can move to `1.0/` or `experimental/` once the imported parameter names are done.
