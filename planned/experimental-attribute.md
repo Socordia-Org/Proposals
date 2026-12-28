@@ -65,7 +65,7 @@ The attribute is written on a type, a function, a field or a property. The messa
 - Emission: `@Experimental` on a class and on a function in user code is emitted as `ExperimentalAttribute`. Implemented.
 - Targets: `ExperimentalAttribute` is declared with `AttributeUsage` for classes, methods, properties and fields. Several targets joined with `|` are read as one flag value. Implemented.
 - Remaining:
-  - Placement: a local variable with @Experimental is rejected by the parser (Unexpected Expression @), so the proposal's error exists but has a parser message, not the one written in the proposal. Fields and properties are valid targets and are accepted. Open: give the parser error the proposal's wording, or state the parser message here as the accepted one.
+  - Placement: a local variable cannot carry an attribute. The parser rejects `@Experimental` on a local with `Unexpected Expression @`. That is the accepted behavior: attributes are written on types, functions, fields and properties only. Fields and properties are accepted.
   - No test yet that the `experimental` language version leaves the warning unchanged.
   - Hover does not show the message yet.
   - No compiler-side test of SOC047 in the test suite yet (checked manually: one warning at the use, with the message).

@@ -37,7 +37,7 @@ public class <Name> {
 - A class with no explicit constructor receives an implicit parameterless constructor with the same accessibility as the class.
 - The implicit constructor initializes fields to their default values or declared defaults before member initializers run.
 - If the class declares any constructor, no implicit parameterless constructor is added.
-- Primary constructors and constructors inherited or required by a base class follow normal constructor rules; a base class without an accessible parameterless constructor makes `Class::new()` invalid.
+- Primary constructors and constructors inherited or required by a base class follow normal constructor rules. A base class without a parameterless constructor does not make `Class::new()` invalid: the generated constructor calls the base constructor that takes the base's fields in order, then a parameterless one, then the shortest remaining signature.
 - Metadata emits the constructor so C# and reflection consumers can create the type.
 - Existing explicit constructors and struct behavior are unchanged.
 
@@ -53,5 +53,5 @@ Always require an explicit constructor, or initialize via object initializers on
 
 ## Open Questions
 
-- Should the implicit constructor be virtual or hidden in metadata?
-- How should classes with `required` members interact with the implicit constructor?
+- Decided: the implicit constructor is not virtual, because the runtime has no virtual constructors. It is public in metadata with the accessibility of the class, as C# does, so C# and reflection consumers can create the type.
+- Classes with `required` members are decided in [required-members](./required-members.md).
