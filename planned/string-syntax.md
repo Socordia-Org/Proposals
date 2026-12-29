@@ -1,6 +1,6 @@
 # String Syntax Attribute
 
-Status: Draft\
+Status: In Progress\
 Area: Tooling\
 Author: Socordia Maintainers\
 Date: 2026-12-17
@@ -57,6 +57,7 @@ same meaning.
 - A literal passed to an parameter carrying the attribute that is not valid for the syntax gives a warning, for example a `Regex`
   parameter given `"(ab"`. A value that is not a literal is not checked.
 - The attribute on a type other than `string` is an error.
+- hte lsp should support all the variants like the c# extension does and provide the exact same behavior
 
 ## Alternatives
 
