@@ -1,9 +1,13 @@
 # Type Declaration In Implement Blocks
 
-Status: Draft\
+Status: Rejected\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-27
+
+## Decision
+
+Rejected on 2026-12-30. Socordia will not add `implement class` and `implement struct` declarations. Methods are already allowed in type bodies, so the existing empty declaration followed by an `implement` block covers the same need without a second declaration form.
 
 ## Summary
 
