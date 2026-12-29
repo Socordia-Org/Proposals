@@ -1,6 +1,6 @@
 # String Syntax Attribute
 
-Status: In Progress\
+Status: Implemented\
 Area: Tooling\
 Author: Socordia Maintainers\
 Date: 2026-12-17
