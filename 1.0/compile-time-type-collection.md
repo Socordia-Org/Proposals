@@ -1,6 +1,6 @@
 # Compile-Time Type Collection
 
-Status: Draft\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-17
@@ -92,7 +92,7 @@ The result is always a `Type[]`, with `System.Type` as the only element type. An
   - Using the expression outside a value position, for example as a statement, is an error.
   - An attribute name that is declared in more than one namespace of the compilation is an error at the name. The error lists the namespaces, and a qualified name `<namespace>.<name>` selects one of them.
 - Marker argument filter (`arg: <constant>`): a type matches when its marker's first positional argument folds to the same constant, using the same folding as attribute arguments. A marker without a positional argument does not match. A constant that does not fold is an error at the condition.
-- Custom predicate (`where: <function>`): the function has the signature `(Type) -> bool` and is compiled in the same compilation. A type is collected when the function returns `true` for it. The function must be a free function of the compilation; a function that is not declared, or whose signature differs, is an error at the condition.
+- Planned, not in this version: custom predicate (`where: <function>`). The function has the signature `(Type) -> bool` and is compiled in the same compilation. A type is collected when the function returns `true` for it. The function must be a free function of the compilation; a function that is not declared, or whose signature differs, is an error at the condition.
 - The expression is evaluated during compilation, so a change to a marked type changes the array on the next build.
 
 ## Alternatives
@@ -131,6 +131,6 @@ The result is always a `Type[]`, with `System.Type` as the only element type. An
 
 - Decided: the element type is always `System.Type`. The caller cannot choose another element type, so the array is never `ICommand[]`. Creating instances is left to the caller.
 - Decided: types of referenced assemblies are collected only when the call passes `references: true`, see Behavior. The marker is read from the metadata of the referenced assembly, which needs the attribute to be emitted there.
-- Decided: a custom predicate is part of version 1 as `where: <function>`, see Behavior.
+- Decided: a custom predicate (`where: <function>`) is planned as a later step, not part of the first implementation. See Behavior.
 - Decided: the result is a `Type[]`, which is immutable by default, so it is fixed and cannot be extended by the caller. A growable list is not part of this proposal.
 - How does the expression interact with incremental builds and the LSP, which recompiles one document at a time?
