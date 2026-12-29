@@ -37,24 +37,24 @@ public struct Helper
 {
 }
 
-func allCommands() -> ImmutableArray<Type>
+func allCommands() -> Type[]
 {
     return #typesWithAttribute(Command);
 }
 
-func commandsOfNamespace() -> ImmutableArray<Type>
+func commandsOfNamespace() -> Type[]
 {
     return #typesWithAttribute(Command, inNamespace: "App.Commands");
 }
 
 // Only the commands whose marker is written as @Command("build").
-func buildCommands() -> ImmutableArray<Type>
+func buildCommands() -> Type[]
 {
     return #typesWithAttribute(Command, arg: "build");
 }
 
 // Only the commands for which the predicate returns true.
-func enabledCommands() -> ImmutableArray<Type>
+func enabledCommands() -> Type[]
 {
     return #typesWithAttribute(Command, where: isEnabled);
 }
@@ -75,7 +75,7 @@ func enabledCommands() -> ImmutableArray<Type>
                 | references: true | false
 ```
 
-The result is always an `ImmutableArray<Type>`, with `System.Type` as the only element type. The caller cannot name another element type. The array is immutable: the caller cannot add, remove or replace an entry, so the list of types is fixed once it is built. A caller that needs instances creates them from the `Type` entries, for example with an activator.
+The result is always a `Type[]`, with `System.Type` as the only element type. An array without `mut` is immutable, so `Type[]` is the immutable form. The caller cannot name another element type. The array is immutable: the caller cannot add, remove or replace an entry, so the list of types is fixed once it is built. A caller that needs instances creates them from the `Type` entries, for example with an activator.
 
 ## Behavior
 
@@ -83,7 +83,7 @@ The result is always an `ImmutableArray<Type>`, with `System.Type` as the only e
 - The search covers the types of the current compilation. Each condition narrows the result, and all conditions must hold.
 - Referenced assemblies are searched only when the call says so, with the condition `references: true`. The choice is made per call, not for the whole assembly, so two calls in one compilation can differ. Without the condition, or with `references: false`, only the current compilation is searched. The default is `false`, so the result of a call does not depend on referenced assemblies unless it asks for them. A type of a referenced assembly is collected when its metadata carries the marker attribute, and it is placed after the types of the current compilation, in the order the references are listed.
 - The order is declaration order across the files of the compilation, as for `@ModuleInitializer`. The order is therefore deterministic.
-- An empty result is an `ImmutableArray` of length zero, not an error.
+- An empty result is a `Type[]` of length zero, not an error.
 - Generic types are collected only when they are closed, so an open generic declaration is skipped.
 - Abstract types and interfaces are collected only when the attribute says so, to avoid creating instances of them by accident. Defaults are not guessed: the result contains only what the marker names.
 - Diagnostics:
@@ -132,5 +132,5 @@ The result is always an `ImmutableArray<Type>`, with `System.Type` as the only e
 - Decided: the element type is always `System.Type`. The caller cannot choose another element type, so the array is never `ICommand[]`. Creating instances is left to the caller.
 - Decided: types of referenced assemblies are collected only when the call passes `references: true`, see Behavior. The marker is read from the metadata of the referenced assembly, which needs the attribute to be emitted there.
 - Decided: a custom predicate is part of version 1 as `where: <function>`, see Behavior.
-- Decided: the result is an `ImmutableArray<Type>`, so it is fixed and cannot be extended by the caller. A growable list is not part of this proposal.
+- Decided: the result is a `Type[]`, which is immutable by default, so it is fixed and cannot be extended by the caller. A growable list is not part of this proposal.
 - How does the expression interact with incremental builds and the LSP, which recompiles one document at a time?
