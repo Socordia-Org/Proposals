@@ -1,6 +1,6 @@
 # Shared Closure Type Per Module
 
-Status: Accepted\
+Status: Implemented\
 Area: Compiler\
 Author: Socordia Maintainers\
 Date: 2026-12-29
@@ -78,11 +78,7 @@ Lambdas that capture variables are not part of the shared type. Each of them kee
 - Effects on the compiler: `CompileLambda` in `Utils.Values.cs` creates or reuses the namespace's shared type for lambdas without captures. Captured-variable handling in `LambdaCaptures.cs` and `CapturedBoxes.cs` is unchanged, because capturing lambdas keep their closure classes.
 - Implementation status: implemented for lambdas without captures in commit `787894b1`, shipped in SDK 0.3.2. The existing lambda and closure tests pass (27 tests).
 - Effects on LSP and SDK: debugger and stack-trace output shows the shared type name instead of `<closure>N`. The SDK does not need changes.
-- Tests that are still open, because they are not written yet:
-  - several lambdas in one module share one generated type,
-  - lambdas in different modules produce different shared types,
-  - lambdas with and without captures, and captures of boxed and unboxed variables, still produce the correct results,
-  - delegate invocation and the existing lambda tests in `CompilerCompatibility.Tests/LambdaExecutionTests.cs` still pass.
+- Tests: `CompilerCompatibility.Tests/SharedClosureTypeTests.cs` covers several lambdas sharing one generated type, lambdas of different modules getting different shared types, capturing lambdas keeping their own closure class, and delegate invocation. `CompilerCompatibility.Tests/ParameterCaptureTests.cs` covers captured parameters. The existing lambda tests in `CompilerCompatibility.Tests/LambdaExecutionTests.cs` still pass.
 
 ## Decisions
 
