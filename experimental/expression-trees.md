@@ -66,4 +66,4 @@ Always build a tree, and compile it when a delegate is expected. This would hide
 
 ## Open Questions
 
-- Should the short form `Expression<T>` stay experimental?
+- The short form `Expression<T>` is no longer experimental; it has its own language feature and needs no language version.
