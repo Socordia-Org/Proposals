@@ -48,8 +48,10 @@ Expression<Func<T1, ..., R>>
 - The described computation runs only when a receiver interprets the tree or calls `Compile()` and runs the delegate.
 - For an expression without a lambda, a normal call that already fits wins (`describe(i32)` before `describe(Expression<i32>)`). `describe(() => input + 2)` selects the tree call explicitly.
 - If a lambda is ambiguous between a delegate and a tree overload, a typed variable is required instead of guessing.
-- First scope: expression lambdas, literals, parameters, captured variables, operators, conversions, member access and calls.
-- Block lambdas, `await` and byref-like values are reported at the expression. There is no fallback to immediate evaluation.
+- Expression lambdas support literals, parameters, captured variables, operators, conversions, member access, indexing, array literals, calls, object creation and nested lambdas.
+- Block lambdas support variables, assignments, `if`, loops, `break`, `continue`, `return` and `throw`.
+- Methods and constructors are looked up when the tree is built.
+- `await`, `try`, `match`, `raise`, generic method calls and extension method calls are reported at the expression. There is no fallback to immediate evaluation.
 
 ## Alternatives
 
