@@ -1,6 +1,6 @@
 # Expression Trees
 
-Status: Draft\
+Status: Accepted\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-16
