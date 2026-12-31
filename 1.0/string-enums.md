@@ -1,6 +1,6 @@
 # String Enums
 
-Status: Accepted\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-27
@@ -76,13 +76,16 @@ sealed class <Name>
 - Every member needs a text value. A member without a value is an error, because the text cannot be counted like an ordinal. The diagnostic is `String enum member '<Name>' needs a text value`.
 - Member texts must be unique. A duplicate text is an error: `String enum value '<text>' is used by more than one member`.
 - Member access `Color::Red` reads the static instance. Its `Value` is the written text.
-- Equality uses the text: `Color::Red == Color::Red` and two values with the same text are equal. `!=` is the negation.
-- Two instances with the same text are the same member, so `==` never compares object identity.
+- Equality uses the case index: `Color::Red == Color::Red` is true, and `!=` is the negation. Because texts are unique, equal indexes mean equal texts.
+- Two instances of the same case are the same member, so `==` never compares object identity.
 - A string enum is a reference type at run time, so a value can be `none`-free only when the compiler guarantees an instance. Reading a default value gives the first member; see Open Questions.
 - A string enum cannot be a base of inheritance and cannot implement interfaces, as an integer enum cannot.
 - Mixins: a string enum cannot include mixins. The diagnostic is `String enum '<Name>' cannot include mixins.`. `EnumMembers` from Socordia.Base reads the integer value, and applying it to a string enum is reported by the mixin check as well.
 - Equality: `==` and `!=` compare the text of the members. The operator is generated in the class, not taken from the `Equality` mixin, because the mixin failed on a class with static members (see Open Questions).
-- Not part of this proposal: pattern matching over string enums, switch, serialization and parsing from text. These are in the Open Questions.
+- Each case has an `Index`: its position in the declaration. Equality compares the index, and `match` compares the index too, so no text comparison is needed at run time. `Value` still holds the text.
+- `Parse(text)` returns the member with that text and throws when no member has it.
+- An `i32` converts implicitly to the string enum: `let c: Color = 1;` gives the case at index 1. An integer without a case throws, as `Parse` does.
+- `match` over a string enum is checked for exhaustiveness like a CLR enum: a missing case is an error, and a catch-all arm is not needed when every case has an arm. The generated class carries `StringEnumAttribute` for this.
 
 ## Alternatives
 
@@ -117,9 +120,5 @@ Decided with the maintainer:
 - The generated class is `sealed` and `readonly`.
 - The generated class keeps its own `==` operator; `includes Equality` is not used for it.
 - A mixin on a string enum is reported once, by the string enum check.
-
-Still open, and in scope for this proposal:
-
-- Pattern matching and `switch` over string enums.
-- Serialization and `Parse` from text. A text-based parse for string enums needs its own design.
+- The `Index` is a run-time value only. It follows the declaration order and is not a stable identifier, so it is not written to metadata or stored.
 

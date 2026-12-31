@@ -1,6 +1,6 @@
 # Generic Unions
 
-Status: Accepted\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-27
