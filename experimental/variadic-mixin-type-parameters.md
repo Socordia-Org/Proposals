@@ -1,6 +1,6 @@
 # Variadic Mixin Type Parameters
 
-Status: In Progress\
+Status: Implemented\
 Area: Compiler\
 Author: Socordia Maintainers\
 Date: 2026-12-31
@@ -52,5 +52,6 @@ mixin <name><params...> for <kind> { ... }
 
 ## Open Questions
 
-- Should the variadic parameter be written with `...` or with a keyword?
-- Should `$types` also expose the index of the current argument, as `$fields` does?
+- Decided: the variadic parameter is written `...T`, a prefix on the last type parameter.
+- Not in this version: `$types` does not expose an index of the current argument. A later version can add it.
+- Not tested: a `$types` loop nested inside another `$types` loop. The renderer's literal path is not covered by the tests.
