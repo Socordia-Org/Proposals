@@ -49,10 +49,10 @@ Hand-write all combinations, which is what the file did before, or write runtime
 ## Impact
 
 - Standard Library: `Extensions/BigInteger.scs` written with `implement System.Numerics.BigInteger with i8..u64`.
-- Compiler/backend: no blocker remains for `BigInteger::new(...)`. Separate from this proposal, implicit widening of `u8`/`u16`/`u32` to `i64`/`u64` is still disabled in `ConversionRules.CanEmitWidening` because `CreateConvert` fails IR verification on 64-bit targets (`Return value must match the method signature (at ret)`).
+- Compiler/backend: no blocker remains for `BigInteger::new(...)`. Implicit widening of unsigned integers (`u8`, `u16`, `u32`) to wider integers, `decimal` and floating-point types is now enabled and zero-extends through `u64` (`conv.u8`) for 64-bit targets.
 - Tests: `ExtensionMethodTests` compiles and runs mixed expressions and comparisons covering `i8`, `i16`, `i32`, `i64`, `u8`, `u16`, `u32` and `u64`, including boundary values.
 
 ## Open Questions
 
 - The remainder operator (`mod`, `%`) is included here: `big % 3` is covered for `i8` to `u64`, and the tests `modInt` and `modU32` check it.
-- All unsigned types (`u8`, `u16`, `u32`, `u64`) are covered directly via `BigInteger::new(...)`. Implicit widening of unsigned integers to `i64`/`u64` and `decimal` remains a separate backend fix.
+- All unsigned types (`u8`, `u16`, `u32`, `u64`) are covered directly via `BigInteger::new(...)`. Implicit widening of unsigned integers to wider integers, `decimal` and floating-point types is fixed.
