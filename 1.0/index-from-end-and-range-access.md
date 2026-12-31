@@ -1,6 +1,6 @@
 # Index From End And Range Access
 
-Status: In Progress\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-27
@@ -46,7 +46,8 @@ Library methods such as `GetLast` or `Slice`, or lowering all ranges through use
 - LSP: syntax highlighting, hover and completion for sequence members.
 - Tests: arrays, strings, custom indexers, empty ranges, bounds errors and unchanged `for` range behavior.
 
-## Open Questions
+## Decisions
 
-- What result type should string slicing return?
-- Should `^n` also be usable outside index positions as an `Index` value?
+- String slicing returns a `string`.
+- `^n` is only valid in an index position. It is not an `Index` value on its own.
+- Ranges on a user type use an indexer that takes a `System.Range`. Without one, the compiler reports an error.
