@@ -34,7 +34,7 @@ mixin <name><params...> for <kind> { ... }
 
 - A mixin declares at most one variadic type parameter, and it must be the last one. Any type parameter before it keeps its fixed position.
 - An include without arguments for the variadic parameter gives it an empty list. The template loop then produces nothing for it.
-- The template loops over the variadic list with `$types(<separator>) { ... }`, as `$fields(<separator>) { ... }` does for fields. Each argument is one iteration, in written order, and the separator stands between iterations.
+- The template loops over the variadic list with `$types { ... }`, as `$fields { ... }` does for fields. Each argument is one iteration, in written order. The separator in `$types(<separator>) { ... }` is optional and stands between iterations.
 - Reject a second variadic parameter, a variadic parameter that is not last, and a variadic parameter with a default value, using compile-time errors at the mixin declaration.
 - Do not change the behavior of mixins with fixed type parameters.
 
