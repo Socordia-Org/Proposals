@@ -1,6 +1,6 @@
 # Named Tuple Elements
 
-Status: In Progress\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-27
@@ -50,6 +50,6 @@ Small record types or structs with fields. Named tuples keep concise syntax for 
 
 - Should names be preserved in generic tuple types?
 - Completion, hover and rename on tuple elements are implemented. A rename of an element changes only the accesses of the same tuple variable.
-- Parameters, fields and return values from the same compilation keep their names. Imported return values keep them through `TupleElementNamesAttribute`. Names on imported parameters and fields are not read yet.
-- A named tuple literal passed to a parameter of a function of the same compilation must use the parameter's names. Arguments to imported functions are not checked yet, because their parameter names are not read at the call site.
-- This proposal can move to `1.0/` or `experimental/` once the imported parameter names are done.
+- Parameters, fields and return values from the same compilation and from referenced assemblies keep their names through `TupleElementNamesAttribute`.
+- A named tuple literal passed to a parameter of either the same compilation (including overloads) or an imported function must use the parameter's names from `TupleElementNamesAttribute`.
+- Element names on method parameters in `implement` blocks are emitted as `TupleElementNamesAttribute` as well.
