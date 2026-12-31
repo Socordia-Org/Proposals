@@ -18,6 +18,10 @@ path = "https://raw.githubusercontent.com/Socordia-Org/VSCode-Extension/main/Sou
 aliases = ["sc", "scs"]
 
 [[preprocessor.textmate.languages]]
+name = "socordia-il"
+path = "https://raw.githubusercontent.com/Socordia-Org/VSCode-Extension/main/Source/syntaxes/il.tmLanguage.json"
+
+[[preprocessor.textmate.languages]]
 name = "ebnf"
 path = "grammars/ebnf.tmLanguage.json"
 aliases = ["bnf"]
