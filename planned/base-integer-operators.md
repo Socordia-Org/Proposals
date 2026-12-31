@@ -36,7 +36,7 @@ implement System.Numerics.BigInteger with i8..i64 {
 
 ## Behavior
 
-- Mixed `add`, `sub`, `mul`, `div`, `equality`, `inequality`, `less_than`, `greater_than`, `less_or_equal` and `greater_or_equal` operators are emitted for every supported integer type.
+- Mixed `add`, `sub`, `mul`, `div`, `mod`, `equality`, `inequality`, `less_than`, `greater_than`, `less_or_equal` and `greater_or_equal` operators are emitted for every supported integer type.
 - Each operator converts the integer operand to `BigInteger` and delegates to the existing `BigInteger` operator, preserving signed/unsigned semantics.
 - `u8`, `u16` and `u32` coverage depends on unsigned zero-extension being fixed in the backend. `u64` already converts to `BigInteger` and needs no extra operator.
 - The operators are written once in `BigInteger.scs` with `implement ... with i8..i64`. The range expands to one copy per type, with `SELF` set to that type. No generator is used.
@@ -54,5 +54,5 @@ Hand-write all combinations, which is what the file did before, or write runtime
 
 ## Open Questions
 
-- Should the remainder operator be included here as well as in operator overloading?
+- The remainder operator (`mod`, `%`) is included here: `big % 3` is covered for `i8` to `i64`, and the test `modInt` checks it.
 - Which smaller types can be covered before unsigned zero-extension is fixed?
