@@ -32,11 +32,11 @@ class PersonDto
     let Origin: string;
 }
 
-@Map(Person.Name, PersonDto.FullName)
-@Map(Person.Address.City, PersonDto.City)
-@Map(Person.Address.Street, PersonDto.Street)
-@Map(Person.Born, PersonDto.Birthday, FormatDate, ParseDate)
-@Constant(PersonDto.Origin, "crm")
+@Map("Name", "FullName")
+@Map("Address.City", "City")
+@Map("Address.Street", "Street")
+@Map("Born", "Birthday", "FormatDate", "ParseDate")
+@Constant("Origin", "crm")
 class PersonMapper includes Mapper<Person, PersonDto>
 {
     static func FormatDate(value: System.DateTime) -> string { return value.ToString("yyyy-MM-dd"); }
@@ -66,16 +66,16 @@ static func ToSource(target: <TTarget>) -> <TSource>
 @Uses(<mapperType>)
 ```
 
-A path is a checked expression: the type name, followed by one or more member names, such as `Person.Address.City`. Source paths start with `TSource`, target paths with `TTarget`. It names members and reads no value.
+A path is a string with a member name or a chain of member names separated by dots, such as `"Address.City"`. Source paths are relative to `TSource`, target paths to `TTarget`. Method names and mapper names are strings as well. All arguments are therefore constants, and the attributes are ordinary attributes.
 
 ## Behavior
 
 ### Paths
 
-- The compiler binds every segment of a path to a member. A missing or inaccessible member, or a path that starts with the wrong type, is an error.
+- The mixin checks every segment of a path at compile time. A missing or inaccessible member is an error at the attribute.
 - The position of the argument decides the side, so paths stay unambiguous when `TSource` and `TTarget` are the same type.
-- Renaming a member in the editor also renames it in the paths.
-- Conversion methods are written as method names, without quotes, and are checked the same way.
+- Renaming a member does not change the strings. The next compilation reports the outdated path.
+- Conversion methods are checked the same way.
 
 ### Matching
 
@@ -110,7 +110,7 @@ A path is a checked expression: the type name, followed by one or more member na
 ## Alternatives
 
 - Attributes on the DTO: less to write, but ties the DTO to one source type.
-- Paths as strings, as in MapStruct: no new expression form, but typos surface late and renaming a member does not update them.
+- Paths as checked expressions, such as `@Map(Person.Address.City, PersonDto.City)`: renaming would update them, but attribute arguments must be constants. It would need attributes that exist only at compile time and a new kind of argument.
 - An interface with hand-declared methods, as in MapStruct: it needs a generated implementation class, which mixins do not create.
 - Runtime reflection, as in many mapping libraries: errors appear only at runtime and cost performance.
 - `ObjectAdapter` maps method signatures of a wrapped object. `Mapper` copies data between two types.
@@ -122,14 +122,14 @@ A path is a checked expression: the type name, followed by one or more member na
 - Compiler: the following general features are prerequisites, usable by any mixin and without special cases for `Mapper`:
   - Member loops over a type argument. Today they see only the members of the target type.
   - Compile-time access to the single arguments of an attribute. Today `$arguments` is one comma-separated text.
-  - Member paths as compile-time attribute arguments, bound and checked by the compiler. Attributes that carry them are consumed at compile time, because metadata cannot hold a path.
+  - Splitting and checking a member path given as a string.
   - Nested object construction along a path.
-- LSP: completion, hover, go to definition, rename and diagnostics for paths; the generated code preview shows the mapping.
-- Tests: path binding and renaming, automatic matching, flattening and rebuilding, round trips, conversions, nested mappers, collections, missing intermediate objects and every diagnostic.
+- LSP: diagnostics for paths; the generated code preview shows the mapping.
+- Tests: path checking, automatic matching, flattening and rebuilding, round trips, conversions, nested mappers, collections, missing intermediate objects and every diagnostic.
 
 ## Open Questions
 
-- How is a path told apart from a nested type when a type has a nested type and a member of the same name?
+- Should the editor offer completion and rename inside path strings later?
 - Should several source objects be mapped into one target?
 - Should an existing object be updatable, as with `@MappingTarget` in MapStruct?
 - Should unmapped members be errors by default, or warnings with an opt-in to errors?
