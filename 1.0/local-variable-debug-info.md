@@ -1,16 +1,17 @@
 # Local Variable Debug Information in Portable PDBs
 
-Status: Draft\
+Status: Implemented\
 Area: Compiler\
 Author: Socordia Maintainers\
 Date: 2026-12-30
 
 ## Summary
 
-Cilica writes sequence points into the Portable PDB but no local variables, so debuggers cannot show named locals.
-The compiler works around this with its own post-processing step, `PortablePdbLocals`, which rebuilds the PDB after
+Cilica previously wrote sequence points into the Portable PDB but no local variables, so debuggers could not show named
+locals. The compiler worked around this with a post-processing step, `PortablePdbLocals`, which rebuilt the PDB after
 saving. Cilica [PR #21](https://github.com/hez2010/Cilica/pull/21) (fixes [Cilica #19](https://github.com/hez2010/Cilica/issues/19))
-emits the local scopes itself. This proposal moves Socordia onto that Cilica release and removes the workaround.
+ships in `Cilica.Core 0.21.0-preview` and writes `LocalScope` and `LocalVariable` rows when `MethodDebugSymbols.LocalScopes`
+is populated. This proposal removes `PortablePdbLocals` and feeds `LocalScopes` directly through Cilica.
 
 ## Motivation
 
@@ -50,12 +51,15 @@ Module.Save(outputPath, debugSymbols);
 if (debugSymbols) PortablePdbLocals.Extend(context, outputPath);
 
 // After
-Module.Save(outputPath, debugSymbols);   // Cilica writes LocalScope and LocalVariable rows itself
+DebugLocations.AttachLocalScopes(method); // populates MethodDebugSymbols.LocalScopes before saving
+Module.Save(outputPath, debugSymbols);    // Cilica writes LocalScope and LocalVariable rows itself
 ```
 
 - `PortablePdbLocals.cs` is deleted.
 - The `PortablePdbLocals.Extend` call in `SaveModuleStage.cs` is deleted.
-- The Cilica dependency is raised to the release that contains PR #21.
+- `DebugLocations.AttachLocalScopes` populates `MethodDebugSymbols.LocalScopes` after code generation for functions,
+  iterators, conversion methods and block lambdas.
+- `Cilica.Core` is already on `0.21.0-preview`, which includes PR #21.
 
 ## Behavior
 
@@ -82,9 +86,8 @@ Module.Save(outputPath, debugSymbols);   // Cilica writes LocalScope and LocalVa
 
 ## Open Questions
 
-- Which Cilica release contains PR #21? The PR is merged into `main` (merge commit `6438775`, 2026-12-30). The newest
-  release, `v0.20.9-preview` (2026-12-12), does not contain it, and the compare API shows the main branch two commits
-  ahead of that release. The removal can only be implemented after a release contains it.
-- Does PR #21 cover locals in nested blocks and in lambdas, or only the method body? Verify before removing the
-  workaround, because `PortablePdbLocals` handles only source-named locals.
-- Does `DebugSymbolsTests` need new expected values, or do the existing ones already match?
+- Resolved: `Cilica.Core 0.21.0-preview` includes PR #21 (merge commit `6438775`).
+- Resolved: Cilica writes whatever `LocalScopes` are supplied on `MethodDebugSymbols`, so `DebugLocations.AttachLocalScopes`
+  is called for functions, iterator `MoveNext`, conversion methods, and block lambdas.
+- Resolved: all existing `DebugSymbolsTests` pass unchanged, and `DebugBuild_NestedBlockAndLambda_WriteNamedLocals`
+  covers nested blocks and block lambdas.

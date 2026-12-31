@@ -1,6 +1,6 @@
 # Class Default Constructor
 
-Status: In Progress\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-27
@@ -37,7 +37,7 @@ public class <Name> {
 - A class with no explicit constructor receives an implicit parameterless constructor with the same accessibility as the class.
 - The implicit constructor initializes fields to their default values or declared defaults before member initializers run.
 - If the class declares any constructor, no implicit parameterless constructor is added.
-- Primary constructors and constructors inherited or required by a base class follow normal constructor rules. A base class without a parameterless constructor does not make `Class::new()` invalid: the generated constructor calls the base constructor that takes the base's fields in order, then a parameterless one, then the shortest remaining signature.
+- Primary constructors and constructors inherited or required by a base class follow normal constructor rules. A base class without a parameterless constructor does not make `Class::new()` invalid: the generated constructor prefers a parameterless base constructor, and otherwise calls the shortest available base constructor with default argument values (or the base arguments written on the class header).
 - Metadata emits the constructor so C# and reflection consumers can create the type.
 - Existing explicit constructors and struct behavior are unchanged.
 
