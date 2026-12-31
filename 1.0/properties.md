@@ -1,6 +1,6 @@
 # Properties in Assembly Metadata
 
-Status: Draft\
+Status: Implemented\
 Area: Compiler\
 Author: Socordia Maintainers\
 Date: 2026-12-30
