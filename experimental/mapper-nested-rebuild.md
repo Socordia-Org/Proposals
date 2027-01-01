@@ -7,13 +7,13 @@ Date: 2027-01-01
 
 ## Summary
 
-Make the `Mapper` mixin's `ToSource` rebuild a nested source object from flat target fields, so that `@Map("Address.City", "City")`
-works in both directions. Today `ToTarget` flattens a nested path, but `ToSource` cannot construct the `Address` it needs.
+Make the `Mapper` mixin's the reverse method rebuild a nested source object from flat target fields, so that `@Map("Address.City", "City")`
+works in both directions. Today the forward method flattens a nested path, but the reverse method cannot construct the `Address` it needs.
 
 ## Motivation
 
-The mapper spec says `@Map("Address.City", "City")` flattens in `ToTarget` and rebuilds the nested object in `ToSource`. Only
-the first half is implemented. A round trip such as `PersonMapper::ToSource(PersonMapper::ToTarget(person))` therefore cannot
+The mapper spec says `@Map("Address.City", "City")` flattens in the forward method and rebuilds the nested object in the reverse method. Only
+the first half is implemented. A round trip such as `PersonMapper::ToPerson(PersonMapper::ToPersonDto(person))` therefore cannot
 restore `Address`, and a DTO with flat fields cannot be turned back into the domain object. Hand-written code is needed for
 every nested type, which is what the mapper is meant to avoid.
 
@@ -38,12 +38,12 @@ class PersonMapper includes Mapper<Person, PersonDto>
 {
 }
 
-let back = PersonMapper::ToSource(dto);   // back.Address is built from dto.City
+let back = PersonMapper::ToPerson(dto);   // back.Address is built from dto.City
 ```
 
 ## Definition
 
-No new syntax. For `@Map("Address.City", "City")`, `ToSource` creates the `Address` object and assigns its `City` from
+No new syntax. For `@Map("Address.City", "City")`, the reverse method creates the `Address` object and assigns its `City` from
 `target.City` before it builds the `Person`. How the `Address` object is created is the open question below.
 
 ## Behavior
@@ -63,7 +63,7 @@ No new syntax. For `@Map("Address.City", "City")`, `ToSource` creates the `Addre
 
 ## Impact
 
-- Compatibility: `ToSource` of existing mappers with nested paths changes from a compile error to generated code. Mappers without
+- Compatibility: the reverse method of existing mappers with nested paths changes from a compile error to generated code. Mappers without
   nested paths are unaffected.
 - Compiler: the mixin expansion builds a tree of constructor calls from the flat `@Map` list. Diagnostics must point at the `@Map` attribute.
 - LSP: no change in this proposal.
@@ -74,7 +74,7 @@ No new syntax. For `@Map("Address.City", "City")`, `ToSource` creates the `Addre
 
 - The intermediate object is built with its constructor, as the top-level object is built by `SELF::new(...)` in the flat
   mapper. Member assignment is not used, so the rebuilt object stays consistent with its constructor.
-- The intermediate object is built inline in `ToSource`. A nested mapper through `@Uses` is a later step: it needs the nested
+- The intermediate object is built inline in the reverse method. A nested mapper through `@Uses` is a later step: it needs the nested
   pair design of the mapper spec, and inline covers the paths that exist today.
 - A `none` intermediate object yields the `@Default` of the target member, else its default value.
 
