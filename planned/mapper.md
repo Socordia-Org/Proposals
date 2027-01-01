@@ -43,8 +43,8 @@ class PersonMapper includes Mapper<Person, PersonDto>
     static func ParseDate(value: string) -> System.DateTime { return System.DateTime.Parse(value); }
 }
 
-let dto = PersonMapper::ToTarget(person);    // flattens: person.Address.City -> dto.City
-let back = PersonMapper::ToSource(dto);      // rebuilds: dto.City -> back.Address.City
+let dto = PersonMapper::ToPersonDto(person);    // flattens: person.Address.City -> dto.City
+let back = PersonMapper::ToPerson(dto);      // rebuilds: dto.City -> back.Address.City
 ```
 
 ## Definition
@@ -53,8 +53,8 @@ let back = PersonMapper::ToSource(dto);      // rebuilds: dto.City -> back.Addre
 class <mapper> includes Mapper<<TSource>, <TTarget>>(direction: <both | forward | reverse> = both) { ... }
 
 // Generated
-static func ToTarget(source: <TSource>) -> <TTarget>
-static func ToSource(target: <TTarget>) -> <TSource>
+static func To<TTargetName>(source: <TSource>) -> <TTarget>
+static func To<TSourceName>(target: <TTarget>) -> <TSource>
 
 // Configuration, written on the mapper. Each attribute can be repeated.
 @Map(<sourcePath>, <targetPath>)
@@ -93,6 +93,11 @@ public mixin Mapper<TSource, TTarget>(direction: name = both) for class
 
 ## Behavior
 
+### Method names
+
+- The methods are named after the type they return, without namespace and type arguments: `Mapper<Person, PersonDto>` generates `ToPersonDto` (forward) and `ToPerson` (reverse).
+- When both types have the same name, the methods are `ToTarget` and `ToSource`.
+
 ### Paths
 
 - The mixin checks every segment of a path at compile time. A missing or inaccessible member is an error at the attribute.
@@ -103,9 +108,9 @@ public mixin Mapper<TSource, TTarget>(direction: name = both) for class
 ### Matching
 
 - Without configuration, a member maps to the member of the same name on the other side.
-- `@Map` replaces the automatic match for both of its paths. It works in both directions: `Address.City` to `City` flattens in `ToTarget` and rebuilds the nested object in `ToSource`.
+- `@Map` replaces the automatic match for both of its paths. It works in both directions: `Address.City` to `City` flattens in the forward method and rebuilds the nested object in the reverse method.
 - All paths into the same nested object fill one instance of it.
-- A source path can be mapped to several target paths. `ToSource` is then ambiguous and reports an error unless all but one are excluded with `@IgnoreSource` or `direction` is `forward`.
+- A source path can be mapped to several target paths. the reverse method is then ambiguous and reports an error unless all but one are excluded with `@IgnoreSource` or `direction` is `forward`.
 
 ### Types and conversion
 
@@ -116,7 +121,7 @@ public mixin Mapper<TSource, TTarget>(direction: name = both) for class
 
 ### Values
 
-- `@Constant` sets a target member to a fixed value in `ToTarget`; no source member is read.
+- `@Constant` sets a target member to a fixed value in the forward method; no source member is read.
 - `@Default` is used when the source path yields no value.
 - If an object in the middle of a source path is missing, the target member gets its `@Default`, else its default value.
 
