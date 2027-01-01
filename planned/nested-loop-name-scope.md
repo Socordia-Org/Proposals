@@ -7,14 +7,14 @@ Date: 2027-01-01
 
 ## Summary
 
-Inside a member loop, an inner loop over attributes can refer to the name of the outer member. A mixin can then read the
-attributes that belong to one field, such as `@Map` on a target field, while it generates code for that field.
+Inside a member loop, an inner loop can refer to the item of the outer loop through `$outer`. The inner loop does not
+overwrite it, so a mixin can read the attributes that belong to one field while it generates code for that field.
 
 ## Motivation
 
-The `Mapper` mixin needs, for each target field, the `@Map` attribute whose target path is that field. Today a `$attributes`
-loop has a `where` clause that sees only the arguments of its own attribute. The outer field name is not visible, so a
-mixin cannot ask "which attribute names this field".
+The `Mapper` mixin needs, for each target field, the `@Map` attribute whose target path is that field. Today an inner
+`$attributes` loop overwrites the outer `$field` and `$name` with the attribute's own values, so the outer field is lost
+inside the inner loop. A mixin cannot ask "which attribute names this field".
 
 ## Example Usage
 
@@ -22,7 +22,7 @@ mixin cannot ask "which attribute names this field".
 public mixin Labels for class
 {
     $fields {
-        $attributes(where: $arg0 == $name) { let Label$name: string = $arg1|quote; }
+        $attributes(where: $arg0 == $outer) { let Label$outer: string = $arg1|quote; }
     }
 }
 
@@ -33,42 +33,43 @@ class Person includes Labels
 }
 ```
 
-`$name` in the `where` clause is the name of the field of the outer loop, `Name`, so the attribute `@Label("Name", ...)` is
+`$outer` inside the inner loop is the name of the field of the outer loop, `Name`, so the attribute `@Label("Name", ...)` is
 the one that applies.
 
 ## Definition
 
 ```sc
-$fields { ... $attributes(where: <expression using $name>) { ... } }
+$fields { ... $attributes(where: <expression using $outer>) { ... } }
 ```
 
-The outer loop binds `$name`, `$type` and its other variables for the inner loop, and the inner `where` clause can read them.
+`$outer` is the name of the item of the enclosing loop. It is available in the `where` clause and the body of an inner loop.
 
 ## Behavior
 
-- The names of the outer loop are visible in the `where` clause and body of an inner loop.
-- The inner loop's own variables, such as `$arg0` and `$index`, shadow an outer variable with the same name.
-- An inner loop without an outer loop of the same kind is unchanged.
-- An outer variable that is not bound in a loop is an error at the inner loop.
+- The inner loop binds its own variables (`$name`, `$attribute`, `$index`, and so on) as before.
+- `$outer` is the name of the item of the nearest enclosing member loop. Inside a loop that has no enclosing loop, `$outer`
+  is an error.
+- A nested loop of a third level sees the item of its own enclosing loop only. `$outer` is not a stack.
+- An inner loop does not change `$outer` for its own body.
 
 ## Alternatives
 
+- Reuse `$name` in the inner loop: it is already overwritten by the inner loop, so it cannot hold the outer name.
 - Attributes on the mapper that name the target field by string, and a lookup of the field by name: possible, but the lookup
-  itself needs the same scope.
-- A new expression form that compares an attribute argument to a field name directly: narrower, and it does not help the
+  needs the same scope, and it moves the configuration away from the field.
+- A new expression form that compares an attribute argument to the enclosing field directly: narrower, and it does not help
   other loops.
 
 ## Impact
 
-- Compatibility: a `where` clause that uses a name also bound by an outer loop changes meaning. Such a name was an error or
-  an unbound text before, so the change is limited to code that did not work.
-- Compiler: the loop variables of the outer loop are kept while the inner loop runs, in the same state the logic already
-  uses for variables.
-- LSP: completion of outer loop names inside the inner `where` clause is not part of this proposal.
-- Tests: an attribute loop inside a field loop that matches one field's attribute, nested loops with shadowing, and an
-  unbound outer name.
+- Compatibility: `$outer` is a new variable. Code that does not use it is unchanged. A mixin that already declares a variable
+  named `outer` is not affected, because variables are written by the loop only for the names above.
+- Compiler: the loop sets `outer` when it starts an inner loop and restores it when the inner loop ends, in the same state the
+  logic already uses for variables.
+- LSP: completion of `$outer` inside the inner `where` clause is not part of this proposal.
+- Tests: an attribute loop inside a field loop that matches one field's attribute, `$outer` in the body, `$outer` outside any
+  loop as an error, and a third level of nesting.
 
 ## Open Questions
 
-- Should the outer name be visible in the body as well as in `where`?
-- Should a loop over a different member kind, such as `$fields` inside `$properties`, also bind its names?
+- Should `$outer` also be set by a loop over another member kind, such as `$fields` inside `$properties`?
