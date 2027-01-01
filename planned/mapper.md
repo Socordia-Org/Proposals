@@ -130,6 +130,12 @@ public mixin Mapper<TSource, TTarget>(direction: name = both) for class
 - Unknown paths, missing conversion methods, mismatched signatures and two mappings to the same target are errors at the attribute.
 - A method declared in the mapper replaces the generated method of the same signature, as for other mixins.
 
+## Implementation Status
+
+- The mixin is implemented in `Socordia.Base/Mixins/Mapper.scs` and covered by `MapperMixinTests`.
+- It does not use `requires MapAttribute`: a mapper that only matches names needs no attribute.
+- Open: completion inside path strings and of the mapper attributes in the editor.
+
 ## Alternatives
 
 - Attributes on the DTO: less to write, but ties the DTO to one source type.
