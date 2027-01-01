@@ -11,7 +11,7 @@ General template features so that mixins such as `Mapper` can be written complet
 
 ## Motivation
 
-`Mapper<TSource, TTarget>` (see `../planned/mapper.md`) builds nested objects, converts collections and checks its configuration. The template language could not express this: a quoted fragment took no parameters and could not recurse, a mixin could not query other types, and errors could not point at an attribute.
+`Mapper<TSource, TTarget>` (see `mapper.md`) builds nested objects, converts collections and checks its configuration. The template language could not express this: a quoted fragment took no parameters and could not recurse, a mixin could not query other types, and errors could not point at an attribute.
 
 ## Example Usage
 

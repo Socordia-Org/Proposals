@@ -1,6 +1,6 @@
 # Mapper Mixin
 
-Status: In Progress\
+Status: Implemented\
 Area: Standard Library\
 Author: Socordia Maintainers\
 Date: 2026-12-31
@@ -68,29 +68,6 @@ static func To<TSourceName>(target: <TTarget>) -> <TSource>
 
 A path is a string with a member name or a chain of member names separated by dots, such as `"Address.City"`. Source paths are relative to `TSource`, target paths to `TTarget`. Method names and mapper names are strings as well. All arguments are therefore constants, and the attributes are ordinary attributes.
 
-### Attribute types as requirements
-
-A mixin can require an attribute type on the type it is applied to, as it already requires an interface or another mixin with
-`requires`. The requirement names the attribute class, and the mixin checks the attributes of the target before it generates
-any member.
-
-```sc
-public mixin Mapper<TSource, TTarget>(direction: name = both) for class
-    requires MapAttribute
-{
-    // ...
-}
-```
-
-- `requires` with an attribute name is satisfied when the target carries at least one attribute of that class. A name of an
-  attribute class that the compilation does not know is an error at the `requires` clause.
-- The check runs in the same step as the check of the other requirements, so a missing attribute is reported at the type the
-  mixin is applied to, in the same form as a missing interface: `Mixin 'Mapper' requires 'MapAttribute', which 'Target'
-  does not carry.`
-- A requirement on an attribute class is not a check of its arguments. Each argument is checked by the mixin that reads it.
-- The generated members of a mixin that requires an attribute are not affected by the requirement; they exist only when the
-  requirement is satisfied.
-
 ## Behavior
 
 ### Method names
@@ -138,8 +115,8 @@ public mixin Mapper<TSource, TTarget>(direction: name = both) for class
 ## Implementation Status
 
 - The mixin is implemented in `Socordia.Base/Mixins/Mapper.scs` and covered by `MapperMixinTests`.
-- It does not use `requires MapAttribute`: a mapper that only matches names needs no attribute.
-- Open: completion inside path strings and of the mapper attributes in the editor.
+- It does not use `requires` with an attribute type: a mapper that only matches names needs no attribute.
+- The editor suggests the mapper attributes first on a class that includes `Mapper`, and completes member paths, converter methods and mapper names inside their strings. Covered by `MapperCompletionTests`.
 
 ## Alternatives
 
@@ -158,13 +135,12 @@ public mixin Mapper<TSource, TTarget>(direction: name = both) for class
   - Compile-time access to the single arguments of an attribute. Today `$arguments` is one comma-separated text.
   - Splitting and checking a member path given as a string.
   - Nested object construction along a path.
-- LSP: diagnostics for paths; the generated code preview shows the mapping.
+- LSP: diagnostics for paths; the generated code preview shows the mapping; completion of the mapper attributes, member paths, converters and mapper names.
 - Tests: path checking, automatic matching, flattening and rebuilding, round trips, conversions, nested mappers, collections, missing intermediate objects and every diagnostic.
 
 ## Open Questions
 
-- Should the editor offer completion and rename inside path strings later?
+- Should the editor offer rename inside path strings?
 - Should several source objects be mapped into one target?
 - Should an existing object be updatable, as with `@MappingTarget` in MapStruct?
 - Should unmapped members be errors by default, or warnings with an opt-in to errors?
-- lsp mitbedenken so dass completion funktioniert einersiets für felder/properties aber auch wenn ein typ einen mapper mixin includiert dass die entsprechenden attribute vorgeschlagen werden

@@ -50,7 +50,7 @@ No new syntax. For `@Map("Address.City", "City")`, the reverse method creates th
 
 - A source path of length greater than one rebuilds each intermediate object from the target fields that map into it.
 - All paths into the same nested object fill one instance of it, as the mapper spec already states.
-- An intermediate object with no explicit mapping is matched by name like any other member; without a source it has to be excluded with `@IgnoreSource`, as `../planned/mapper.md` requires.
+- An intermediate object with no explicit mapping is matched by name like any other member; without a source it has to be excluded with `@IgnoreSource`, as `mapper.md` requires.
 - The intermediate type needs a constructor or settable members that accept the mapped values; otherwise the mapper reports an error.
 - Paths that are mapped in one direction only (`direction: forward`) are not rebuilt.
 
