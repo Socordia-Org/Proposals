@@ -24,9 +24,9 @@ change.
 
 - A query over `i32[]` with `select` compiles once `System.Linq` is imported. Test `Query_OverArray_SelectsEachElement`
   checks the values, `40` and `80`.
-- A `select` whose value is a conditional (`age > 30 ? "older" : "younger"`) inside a query fails with
-  `Block must end with a valid terminator`. The type probe in `TernaryResultType` emits its terminator with the return
-  type of the enclosing method, which is wrong inside a query. This is a separate compiler defect and is not fixed here.
+- A `select` whose value is a conditional (`age > 30 ? "older" : "younger"`) inside a query works. It failed before
+  with `Block must end with a valid terminator`, because the type of the query body was read through a scratch block
+  whose branch blocks stayed in the method. Test `Query_SelectsConditional_ForEachElement` covers it.
 
 ## Example Usage
 
@@ -58,5 +58,4 @@ func doubled(ages: i32[]) -> IEnumerable<i32> {
 
 ## Open Questions
 
-- The conditional `select` inside a query fails with a terminator error in `TernaryResultType`. Fixing that is a separate
-  defect, which the list mapping will need when the converter is a conditional.
+- None open. The conditional `select` inside a query was a separate defect and is fixed (commit `6d346531`).
