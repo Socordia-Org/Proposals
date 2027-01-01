@@ -1,6 +1,6 @@
 # Records And With Expressions
 
-Status: Draft\
+Status: Diskussion\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-27
@@ -51,3 +51,7 @@ Manual classes with equality helpers, or tuple types. Records preserve names, me
 
 - Are records reference types by default, with `record struct` added later?
 - Should records support non-positional body members in the first version?
+
+# Discussion
+
+A new record type is rejected, a combined mixin can already do this, as seen in the base library. A with expression that calls the copy ctor should be enough so any type providing a copy ctor can benefit from the feature. A type can also get the copy ctor by a mixin.
