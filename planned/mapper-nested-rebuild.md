@@ -1,6 +1,6 @@
 # Mapper Nested Rebuild
 
-Status: Draft\
+Status: Accepted\
 Area: Standard Library\
 Author: Socordia Maintainers\
 Date: 2027-01-01
@@ -70,11 +70,15 @@ No new syntax. For `@Map("Address.City", "City")`, `ToSource` creates the `Addre
 - Tests: round trip of a nested path; two paths into one nested object; a nested object with no mapped field; an intermediate
   type without a usable constructor reports an error; a `direction: forward` mapper with a nested path stays unchanged.
 
+## Decisions
+
+- The intermediate object is built with its constructor, as the top-level object is built by `SELF::new(...)` in the flat
+  mapper. Member assignment is not used, so the rebuilt object stays consistent with its constructor.
+- The intermediate object is built inline in `ToSource`. A nested mapper through `@Uses` is a later step: it needs the nested
+  pair design of the mapper spec, and inline covers the paths that exist today.
+- An intermediate object with no mapped target field stays `none`. `ToTarget` already treats a `none` intermediate through
+  `@Default`; this proposal does not invent an object the source never had.
+
 ## Open Questions
 
-- Should the intermediate object be built with a constructor call (`Address::new(City: ...)`), or with a parameterless constructor and
-  member assignments? The spec names both; one must be chosen for the generated code.
-- Should a nested target object be built by a nested mapper named through `@Uses`, instead of inline in `ToSource`? Inline is
-  smaller; `@Uses` reuses mappers for the same type in several places.
-- If a source intermediate object is `none` in the round trip, should `ToSource` produce `none` for it or an object with default
-  members? The spec's `@Default` works on the target side and does not answer this.
+- None for this step. The `@Uses` design for nested pairs stays open in `mapper.md`.
