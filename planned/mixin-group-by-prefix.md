@@ -1,6 +1,6 @@
 # Mixin Group By Path Prefix
 
-Status: Draft\
+Status: Accepted\
 Area: Compiler\
 Author: Socordia Maintainers\
 Date: 2027-01-01
@@ -69,9 +69,12 @@ by `$head`. A group of one segment is a plain assignment, as today.
 - Tests: `$head` and `$tail` on a single segment, two and three segments; grouping of two paths into one object; grouping
   order; an unknown head is an error on its `@Map`; the head that is both a field and an object is an error.
 
+## Decisions
+
+- The group loop is an option of the existing attribute loop, `distinct:`, not a new loop kind. `$attributes(where: …, distinct: $head)`
+  runs the body once per distinct head, in order of first appearance. This reuses `where:` and `separator:`, and adds no keyword.
+- The group's object is built with its constructor (`H::new(...)`), as in `mapper-nested-rebuild.md`. Member assignment is not used.
+
 ## Open Questions
 
-- Should the group loop be a new loop kind (for example `$each`) or a function that returns the group names for an existing
-  loop? The first is clearer, the second changes fewer parts of the engine.
-- Should the group's constructor call use the constructor of the nested type, or member assignment? The mapper proposal
-  `mapper-nested-rebuild.md` chooses the constructor, so this proposal follows that.
+- None.
