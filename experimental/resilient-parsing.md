@@ -1,6 +1,6 @@
 # Resilient Parsing and Language Server
 
-Status: Draft\
+Status: Implemented\
 Area: Compiler\
 Author: Socordia Maintainers\
 Date: 2027-01-01
@@ -41,9 +41,9 @@ func deep() { let x = ((((((((((/* ... */ 1 /* ... */)))))))))); }
 // No new syntax. The parser gets limits and a single failure boundary.
 ParseOptions
 {
-    TokenBudget: <steps per token>
-    MaxDepth: <nesting levels>
-    MaxExpansionSize: <generated characters>
+    TokenBudget: <steps per token>             // 1000
+    MaxDepth: <nesting levels>                 // 256; the existing sources need less than 16
+    MaxExpansionSize: <generated characters>   // 8,000,000
     CancellationToken: <token>
 }
 
@@ -112,6 +112,7 @@ Suggested order, one pull request each:
 
 ## Open Questions
 
-- Which values should the token budget, depth limit and expansion size have? They need measurements on the existing sources.
-- Can the server recover reliably from hitting the heap limit, or should it restart?
-- Should a failed `Match` stop consuming `{`, `}`, `)` and `;`? This improves recovery but changes existing error messages.
+- The heap limit raises `OutOfMemoryException`, which a parse turns into a diagnostic. Whether the server stays usable
+  after that, or should restart, is not verified.
+- Should a failed `Match` stop consuming `{`, `}`, `)` and `;`? This improves recovery but changes existing error
+  messages. It is unchanged for now.
