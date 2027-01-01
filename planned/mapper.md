@@ -58,7 +58,7 @@ static func ToSource(target: <TTarget>) -> <TSource>
 
 // Configuration, written on the mapper. Each attribute can be repeated.
 @Map(<sourcePath>, <targetPath>)
-@Map(<sourcePath>, <targetPath>, <converterMethod>)
+@Map(<sourcePath>, <targetPath>, <converterMethod>, <reverseConverterMethod>)
 @Ignore(<targetPath>)
 @IgnoreSource(<sourcePath>)
 @Constant(<targetPath>, <value>)
