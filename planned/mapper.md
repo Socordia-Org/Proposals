@@ -68,6 +68,29 @@ static func ToSource(target: <TTarget>) -> <TSource>
 
 A path is a string with a member name or a chain of member names separated by dots, such as `"Address.City"`. Source paths are relative to `TSource`, target paths to `TTarget`. Method names and mapper names are strings as well. All arguments are therefore constants, and the attributes are ordinary attributes.
 
+### Attribute types as requirements
+
+A mixin can require an attribute type on the type it is applied to, as it already requires an interface or another mixin with
+`requires`. The requirement names the attribute class, and the mixin checks the attributes of the target before it generates
+any member.
+
+```sc
+public mixin Mapper<TSource, TTarget>(direction: name = both) for class
+    requires MapAttribute
+{
+    // ...
+}
+```
+
+- `requires` with an attribute name is satisfied when the target carries at least one attribute of that class. A name of an
+  attribute class that the compilation does not know is an error at the `requires` clause.
+- The check runs in the same step as the check of the other requirements, so a missing attribute is reported at the type the
+  mixin is applied to, in the same form as a missing interface: `Mixin 'Mapper' requires 'MapAttribute', which 'Target'
+  does not carry.`
+- A requirement on an attribute class is not a check of its arguments. Each argument is checked by the mixin that reads it.
+- The generated members of a mixin that requires an attribute are not affected by the requirement; they exist only when the
+  requirement is satisfied.
+
 ## Behavior
 
 ### Paths
