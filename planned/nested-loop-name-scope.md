@@ -1,6 +1,6 @@
 # Nested Loop Name Scope
 
-Status: Draft\
+Status: In Progress\
 Area: Compiler\
 Author: Socordia Maintainers\
 Date: 2027-01-01
@@ -47,8 +47,8 @@ $fields { ... $attributes(where: <expression using $outer>) { ... } }
 ## Behavior
 
 - The inner loop binds its own variables (`$name`, `$attribute`, `$index`, and so on) as before.
-- `$outer` is the name of the item of the nearest enclosing member loop. Inside a loop that has no enclosing loop, `$outer`
-  is an error.
+- `$outer` is the name of the member of the nearest enclosing field or property loop. Only those loops set it; an attribute
+  loop inside them does not. Outside any field or property loop, `$outer` is an error.
 - A nested loop of a third level sees the item of its own enclosing loop only. `$outer` is not a stack.
 - An inner loop does not change `$outer` for its own body.
 
