@@ -1,6 +1,6 @@
 # Mapper Mixin
 
-Status: Draft\
+Status: In Progress\
 Area: Standard Library\
 Author: Socordia Maintainers\
 Date: 2026-12-31
