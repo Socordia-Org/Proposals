@@ -1,6 +1,6 @@
 # Mixin Group By Path Prefix
 
-Status: Accepted\
+Status: Implemented\
 Area: Compiler\
 Author: Socordia Maintainers\
 Date: 2027-01-01
@@ -71,9 +71,12 @@ by `$head`. A group of one segment is a plain assignment, as today.
 
 ## Decisions
 
-- The group loop is an option of the existing attribute loop, `distinct:`, not a new loop kind. `$attributes(where: …, distinct: $head)`
-  runs the body once per distinct head, in order of first appearance. This reuses `where:` and `separator:`, and adds no keyword.
+- The group loop is an option of the existing attribute loop, `distinct:`, not a new loop kind.
+  `$attributes(distinct: $head($arg0))` runs the body once per distinct value of the expression, in order of first
+  appearance. The body reads that value as `$group`. This reuses `where:` and `separator:`, and adds no keyword.
 - The group's object is built with its constructor (`H::new(...)`), as in `mapper-nested-rebuild.md`. Member assignment is not used.
+- The group's members are read with a nested attribute loop, `$attributes(where: $head($arg0) == $group)`. The body needs no
+  other way to reach the group's items.
 
 ## Open Questions
 
