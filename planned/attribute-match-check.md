@@ -1,6 +1,6 @@
 # Attribute Match Check
 
-Status: Draft\
+Status: Implemented\
 Area: Compiler\
 Author: Socordia Maintainers\
 Date: 2027-01-01
