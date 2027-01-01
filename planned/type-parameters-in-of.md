@@ -1,0 +1,82 @@
+# Type Parameters in `of:`
+
+Status: Draft\
+Area: Compiler\
+Author: Socordia Maintainers\
+Date: 2027-01-01
+
+## Summary
+
+The `of:` argument of the member loops (`$fields`, `$properties`, `$members`, `$parameters`) and of `$hasMemberOf` accepts
+the name of a type parameter of the mixin, such as `TSource`, and reads the members of the type it is bound to. This lets a
+mixin generic over two types iterate the members of each of them.
+
+## Motivation
+
+`mixin Mapper<TSource, TTarget>` has to read the members of `TSource` and `TTarget`. Today `of:` takes a type name that the
+resolver finds by name. A type parameter is not a name of any type, so `of: TSource` fails to resolve, and the mixin can read
+the members only of a type it names literally. A generic mixin cannot do that, because the type is known only when it is
+applied.
+
+## Example Usage
+
+```sc
+public mixin Copies<TSource> for class
+{
+    $fields(of: TSource) { let Copy$name: $type; }
+}
+
+class Person
+{
+    let Name: string;
+}
+
+class Snapshot includes Copies<Person>
+{
+}
+```
+
+`Snapshot` receives `CopyName: string`.
+
+## Definition
+
+```sc
+$fields(of: <TypeParameter | TypeName>) { ... }
+$properties(of: <TypeParameter | TypeName>) { ... }
+$members(of: <TypeParameter | TypeName>) { ... }
+$parameters(of: <TypeParameter | TypeName>) { ... }
+$hasMemberOf(<TypeParameter | TypeName>, name)
+```
+
+A type parameter is written without quotes. A type name keeps its current meaning.
+
+## Behavior
+
+- The type parameter is replaced by the type argument of the include before the loop runs. `of: TSource` with the argument
+  `Person` reads the members of `Person`.
+- An empty `of:` still means the included type.
+- A type parameter that has no argument, for example because it has a default that is not given, is an error at the loop.
+- The binding is the one of the include in the type the mixin is applied to, not a global name.
+- `$hasMemberOf(TSource, "Id")` checks the member of the bound type.
+
+## Alternatives
+
+- Pass the type as a string, `$fields(of: "Person")`, and keep it literal: no generic mixin can use it, because the argument is
+  known only at the include.
+- Read the members through a generated helper method: it needs a type to call and does not help with the member names that
+  the loop generates.
+
+## Impact
+
+- Compatibility: `of:` with a type name keeps its behaviour. Only a name that is a type parameter of the mixin changes meaning,
+  and it was an error before.
+- Compiler: the type parameter binding is passed to the loop during expansion. Expansion runs before semantic analysis, so the
+  binding is the argument text of the include, resolved by the same lookup as a type name.
+- LSP: completion of member names for `of: TSource` is not part of this proposal.
+- Tests: a generic mixin over a type of another file, over a type of a reference, over two type parameters, an unbound type
+  parameter, and `$hasMemberOf` with a type parameter.
+
+## Open Questions
+
+- Should `of:` accept a type expression such as `List<TSource>`, or only a bare type parameter?
+- Must the include argument be a type name that the resolver can see from the including file?
