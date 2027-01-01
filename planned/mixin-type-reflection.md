@@ -53,8 +53,8 @@ $hasMemberOf(<Type>, <memberName>)
 $typeof(<path>)
 
 // Diagnostics
-$error(<text>)      // `at: <attribute>` is planned; not yet used
-$warning(<text>)    // `at: <attribute>` is planned; not yet used
+$error(<text>)      // reported at the applying reference; `at:` is not used yet
+$warning(<text>)    // reported at the applying reference; `at:` is not used yet
 ```
 
 ## Behavior
@@ -63,11 +63,13 @@ $warning(<text>)    // `at: <attribute>` is planned; not yet used
 - The type index is shared by all files of the compilation and by the referenced libraries, keyed by full name. A type name that is ambiguous is an error at the attribute.
 - `$hasMemberOf(<Type>, name)` is true when the type has a field or property of that name, including inherited ones. The existing `$has(kind, name)` is unchanged. **Implemented.**
 - `$typeof(Type.member)` yields the declared type of the last member of the path, read as written, so a dotted name is one argument. A path that names no member is an error at the attribute. **Implemented** in expressions, tested inside `$if` conditions. Use inside a template body is **not yet tested**.
-- `$error(text)` reports an error and `$warning(text)` a warning, each with its text, through the expander's message list. An error stops the compilation; a warning does not. **Implemented**, with one limit: the messages are **not bound to the attribute**. The logic has no source position of the attribute, so the `at:` option is not used yet and the message names no location.
+- `$error(text)` reports an error and `$warning(text)` a warning, each with its text. An error stops the compilation; a warning does not. **Implemented.** The message carries the position of the reference that applies the mixin, the same place the other mixin errors point to. Two limits:
+  - The `at:` option is **not used**. The message points at the applying reference, not at the attribute of the target that carries the condition.
+  - A condition is evaluated more than once, so the same channel and text from the same applying mixin is reported **once**. The repeated evaluation itself is not yet explained; the deduplication only hides its repeats.
 - A `$error` or `$warning` whose condition is not reached reports nothing.
 - `of:` on `$fields` and `$properties` repeats over another type's members. **Implemented** in the template path; the type is read through the same resolver as `$hasMemberOf`, and the option survives a compiled library.
 - `$members(of:)` repeats over the mutable instance fields of another type that do not begin with `__`, then its mutable properties: the rule the included type follows. **Implemented** in the text path. Two limits: inherited constructor parameters of the other type are **not** read, and the template body has no separate `$members` loop case, so only the text path is tested.
-- `$parameters(of:)` is **not yet implemented**.
+- `$parameters(of: Type)` repeats over the parameters of the widest declared constructor of another type, as a constructor loop of the included type does. **Implemented** in the text path. Limits: inherited constructor parameters of the other type are **not** read, referenced types are **not** read (only constructors declared in the compilation), and the template body has no separate `$parameters` loop case, so only the text path is tested.
 - Expansion order: member structure of all types is read first, then member bodies are expanded, so a loop over a type that another mixin adds members to sees them. **Not yet implemented**, see Open Questions.
 
 ## Alternatives
@@ -89,3 +91,6 @@ $warning(<text>)    // `at: <attribute>` is planned; not yet used
 - Should the expansion become two passes over all mixins, so a loop sees members that other mixins add? This changes the expansion order of every mixin and needs a decision before it is built.
 - Should `$warning` be configurable like other compiler warnings?
 - How are ambiguous names resolved across a referenced library and the compilation: error, or the compilation wins?
+- Should `at:` point at the attribute of the target that carries the condition, rather than the applying reference? The expander has the position of the reference but not of that attribute.
+- Why is a `$if` condition evaluated more than once? The deduplication hides the repeats, but the cause is not found: the instrumentation did not show the callers.
+- Should `$parameters(of:)` and `$fields(of:)` read referenced types and inherited members, as `$hasMemberOf` does?
