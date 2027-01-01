@@ -48,12 +48,15 @@ $parameters(of: <TypeParameter | TypeName>) { ... }
 $hasMemberOf(<TypeParameter | TypeName>, name)
 ```
 
-A type parameter is written without quotes. A type name keeps its current meaning.
+A type parameter is written without quotes, and may appear inside a generic type, such as `List<TSource>` or
+`Holder<TSource>`. A type name keeps its current meaning.
 
 ## Behavior
 
 - The type parameter is replaced by the type argument of the include before the loop runs. `of: TSource` with the argument
   `Person` reads the members of `Person`.
+- Type parameters inside type arguments are replaced too: `of: Holder<TSource>` with the argument `Person` reads the members
+  of `Holder<Person>`. The arity of the generic type selects the type, as for any generic name.
 - An empty `of:` still means the included type.
 - A type parameter that has no argument, for example because it has a default that is not given, is an error at the loop.
 - The binding is the one of the include in the type the mixin is applied to, not a global name.
@@ -73,10 +76,13 @@ A type parameter is written without quotes. A type name keeps its current meanin
 - Compiler: the type parameter binding is passed to the loop during expansion. Expansion runs before semantic analysis, so the
   binding is the argument text of the include, resolved by the same lookup as a type name.
 - LSP: completion of member names for `of: TSource` is not part of this proposal.
-- Tests: a generic mixin over a type of another file, over a type of a reference, over two type parameters, an unbound type
-  parameter, and `$hasMemberOf` with a type parameter.
+- Tests: a generic mixin over a type of another file, over a type of a reference, over two type parameters, a generic type
+  with a type parameter inside (`Holder<TSource>`), an unbound type parameter, and `$hasMemberOf` with a type parameter.
 
 ## Open Questions
 
-- Should `of:` accept a type expression such as `List<TSource>`, or only a bare type parameter?
 - Must the include argument be a type name that the resolver can see from the including file?
+
+## Resolved Questions
+
+- `of:` accepts a type expression such as `List<TSource>`: type parameters inside the type arguments are bound as well.
