@@ -1,6 +1,6 @@
 # Type Parameters in `of:`
 
-Status: Draft\
+Status: In Progress\
 Area: Compiler\
 Author: Socordia Maintainers\
 Date: 2027-01-01
