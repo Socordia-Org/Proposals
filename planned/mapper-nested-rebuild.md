@@ -79,6 +79,58 @@ No new syntax. For `@Map("Address.City", "City")`, `ToSource` creates the `Addre
 - An intermediate object with no mapped target field stays `none`. `ToTarget` already treats a `none` intermediate through
   `@Default`; this proposal does not invent an object the source never had.
 
+## Template Design
+
+The rebuild is a loop over the source's fields. For each source field, the template either rebuilds a nested object or reads
+the flat target field:
+
+```sc
+return TSource::new($fields(of: TSource, separator: ", ") {
+    $if $attributeCountByHead(Map, $outer) > 0
+    {
+        // a nested object: its type, and its constructor arguments from the mappings whose head is $outer
+    }
+    $else
+    {
+        $if $attributeCount($outer) > 0 { $attributes(where: $name == "Map" && $arg0 == $outer) { target.$arg1 } }
+        $else { target.$outer }
+    }
+});
+```
+
+- `$attributeCountByHead(Map, $outer) > 0` decides whether a nested object is built. With no mapping into the head the field is
+  not rebuilt, and the flat branch applies.
+- The nested type is the declared type of the source field. `$typeof` takes its path as written, so it cannot use `$outer`
+  directly; how the per-field type is obtained is an open engine question (see below).
+- The nested constructor's arguments come from a loop over the mappings whose head is `$outer`, using `$tail($arg0)` as the
+  member name. This is the nested group loop already implemented with `distinct:`, `$head` and `$tail`.
+
+## Implementation Status
+
+Done, committed:
+
+- `$attributeCount`, `$attributeCountByHead(Attribute, head)` (generic, no attribute named in the engine). `77ea7388`.
+- `distinct:`, `$head`, `$tail` (`mixin-group-by-prefix.md`). `77104ad5`.
+
+Not done:
+
+- The nested rebuild in `ToSource`. No template yet produces `Address::new(...)`. The test
+  `Map_ToSourceRebuildsANestedObjectFromFlatFields` was written and then removed, because the template did not produce the
+  nested object.
+
+Engine facts found while designing, to verify before building:
+
+- `of:` and `$fields(of: ...)` resolve through the type resolver with type parameters bound. `of: TSource` works, `of: $type` does
+  not, since `$type` is not a type name.
+- `$typeof(Path.Member)` walks a dotted path through the resolver, but takes the path as written, so a loop variable such as
+  `$outer` cannot be used inside it.
+
 ## Open Questions
 
-- None for this step. The `@Uses` design for nested pairs stays open in `mapper.md`.
+- How the nested type is obtained per source field inside a loop, given that `$typeof` takes a literal path. Options: a
+  field-typed loop over the nested type's fields, or a function that returns a field's type for a variable name.
+- Whether the nested constructor's arguments are emitted in the nested type's field order. A loop over that type's fields would
+  fix the order; a loop over the mappings would not.
+- The `none` case: a nested field with no mapping is left at its default value. This follows the decision above and is not yet
+  checked against the generated code.
+- The `@Uses` design for nested pairs stays open in `mapper.md`.
