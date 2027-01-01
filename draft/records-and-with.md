@@ -1,6 +1,6 @@
 # Records And With Expressions
 
-Status: Diskussion\
+Status: Discussion\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-27
