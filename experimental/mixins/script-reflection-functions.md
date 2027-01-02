@@ -1,6 +1,6 @@
 # Mixin Script Reflection Functions
 
-Status: Draft\
+Status: Implemented\
 Area: Compiler\
 Author: Socordia Maintainers\
 Date: 2027-01-02
@@ -88,8 +88,8 @@ For consistency with existing script functions, `type` accepts a type name or a 
   rules. Private members of referenced libraries remain unavailable.
 - The functions are pure compile-time queries. They do not change expansion order and must not cause a type to be expanded merely
   to answer a query; if a type is read, it follows the existing on-demand reflection behavior.
-- The LSP exposes completion and hover documentation for the new function names and their parameters, but does not evaluate them
-  while a mixin is incomplete.
+- The functions are available to both scripted mixin functions and ordinary compile-time expressions. LSP completion and hover
+  support is outside this compiler proposal and is not required for evaluation.
 
 ## Alternatives
 
