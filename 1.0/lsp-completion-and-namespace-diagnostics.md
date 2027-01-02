@@ -1,6 +1,6 @@
 # LSP Completion and Namespace Diagnostics
 
-Status: Draft\
+Status: Implemented\
 Area: Tooling\
 Author: Socordia Maintainers\
 Date: 2027-01-01

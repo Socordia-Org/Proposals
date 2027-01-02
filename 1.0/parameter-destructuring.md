@@ -1,6 +1,6 @@
 # Parameter Destructuring
 
-Status: Draft\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-29
