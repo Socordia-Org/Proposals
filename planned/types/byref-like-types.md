@@ -17,7 +17,7 @@ The CLR has byref-like types such as `Span<T>`, but Socordia currently lacks a g
 types impose. A compiler cannot safely support them from metadata alone: each type must be recognized, valid locations
 must be enforced, and lifetime and ref-safety metadata must affect overload resolution and code generation.
 
-This proposal complements [Span And ReadOnlySpan](../draft/span-and-readonly-span.md), which specifies the first
+This proposal complements [Span And ReadOnlySpan](../../draft/memory/span-and-readonly-span.md), which specifies the first
 standard-library use case. It defines the general compiler contract that Span and future byref-like types share.
 
 ## Example Usage

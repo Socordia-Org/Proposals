@@ -1,5 +1,4 @@
-# Writes SUMMARY.md for mdBook from the proposal files. Every proposal is listed under its folder and its status, so a new
-# file is part of the book without an edit to the summary. README.md is the introduction; TEMPLATE.md is not a proposal.
+# Writes SUMMARY.md for mdBook, grouping proposals by lifecycle folder, status and topic subfolder.
 param(
     [string]$Root = (Split-Path -Parent $PSScriptRoot)
 )
@@ -8,6 +7,8 @@ param(
 $groups = [ordered]@{
     'experimental' = 'Experimental'
     'planned'      = 'Planned'
+    'draft'        = 'Drafts'
+    'Rejected'     = 'Rejected'
     '1.0'          = 'Version 1.0'
 }
 
@@ -36,25 +37,33 @@ foreach ($folder in $groups.Keys) {
 
     $lines.Add("- [$($groups[$folder])]()")
 
-    $files = Get-ChildItem -Path $path -Filter '*.md' | Sort-Object Name
+    $files = Get-ChildItem -LiteralPath $path -Filter '*.md' -File -Recurse | Sort-Object FullName
     $byStatus = @($files | Group-Object { Get-ProposalStatus $_.FullName })
     $sorted = @($byStatus | Sort-Object { $index = [array]::IndexOf($statusOrder, $_.Name); if ($index -lt 0) { $statusOrder.Count } else { $index } }, Name)
 
     foreach ($statusGroup in $sorted) {
         $lines.Add("  - [$($statusGroup.Name)]()")
 
-        foreach ($file in $statusGroup.Group) {
-            $title = (Get-Content -Path $file.FullName -TotalCount 1).TrimStart('#').Trim()
-            if ([string]::IsNullOrWhiteSpace($title)) {
-                $title = $file.BaseName
-            }
+        $topics = @($statusGroup.Group | Group-Object {
+            $relativeDirectory = [IO.Path]::GetRelativePath($path, $_.DirectoryName).Replace('\', '/')
+            if ($relativeDirectory -eq '.') { 'general' } else { $relativeDirectory }
+        } | Sort-Object Name)
+        foreach ($topic in $topics) {
+            $label = (Get-Culture).TextInfo.ToTitleCase($topic.Name.Replace('-', ' ').Replace('/', ' / '))
+            $lines.Add("    - [$label]()")
+            foreach ($file in $topic.Group | Sort-Object Name) {
+                $title = (Get-Content -LiteralPath $file.FullName -TotalCount 1).TrimStart('#').Trim()
+                if ([string]::IsNullOrWhiteSpace($title)) {
+                    $title = $file.BaseName
+                }
 
-            $relative = "$folder/$($file.Name)"
-            $lines.Add("    - [$title]($relative)")
+                $relative = [IO.Path]::GetRelativePath($Root, $file.FullName).Replace('\', '/')
+                $lines.Add("      - [$title]($relative)")
+            }
         }
     }
 }
 
 $summary = Join-Path $Root 'SUMMARY.md'
 Set-Content -Path $summary -Value $lines -Encoding utf8
-Write-Output "Wrote $summary with $(@($lines | Where-Object { $_ -match '^    - \[' }).Count) proposals."
+Write-Output "Wrote $summary with $(@($lines | Where-Object { $_ -match '^      - \[' }).Count) proposals."

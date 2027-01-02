@@ -31,7 +31,8 @@ no-section-label = true
 git-repository-url = "https://github.com/Socordia-Org/Proposals"
 edit-url-template = "https://github.com/Socordia-Org/Proposals/edit/main/{path}"
 site-url = "/Proposals/"
-additional-css = ["theme/textmate.css", "theme/proposal-header.css"]
+additional-css = ["theme/textmate.css", "theme/proposal-header.css", "theme/topic-filter.css"]
+additional-js = ["theme/topic-filter.js"]
 
 [output.html.search]
 enable = true

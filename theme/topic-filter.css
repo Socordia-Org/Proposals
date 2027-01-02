@@ -1,0 +1,23 @@
+.topic-filter {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1rem 0.5rem;
+}
+
+.topic-filter label {
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.topic-filter select {
+  width: 100%;
+  padding: 0.35rem;
+  color: var(--sidebar-fg);
+  background: var(--sidebar-bg);
+  border: 1px solid var(--sidebar-fg);
+  border-radius: 3px;
+}
+
+.chapter-item[hidden] {
+  display: none !important;
+}

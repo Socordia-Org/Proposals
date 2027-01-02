@@ -25,7 +25,7 @@ func titleOf(repo: IBookRepository, id: i32) -> string {
 }
 ```
 
-A binding in the condition already works for unions, and [Pattern Matching](../1.0/pattern-matching.md) describes it. It
+A binding in the condition already works for unions, and [Pattern Matching](../../1.0/control-flow/pattern-matching.md) describes it. It
 does not yet cover the `Some` case of `Option` without the full type name, so the code still spells out `Some<Book>`.
 
 ## Example Usage

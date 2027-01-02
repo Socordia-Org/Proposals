@@ -54,4 +54,4 @@ Always require an explicit constructor, or initialize via object initializers on
 ## Open Questions
 
 - Decided: the implicit constructor is not virtual, because the runtime has no virtual constructors. It is public in metadata with the accessibility of the class, as C# does, so C# and reflection consumers can create the type.
-- Classes with `required` members are decided in [required-members](./required-members.md).
+- Classes with `required` members are decided in [required-members](../../draft/types/required-members.md).

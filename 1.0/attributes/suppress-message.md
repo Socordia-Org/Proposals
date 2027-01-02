@@ -8,7 +8,7 @@ Date: 2026-12-17
 ## Summary
 
 `@SuppressMessage` names a diagnostic and a reason and suppresses that diagnostic inside the declaration carrying the
-attribute. It is the local suppression from [diagnostic-suppression](../planned/diagnostic-suppression.md) in the C#
+attribute. It is the local suppression from [diagnostic-suppression](../../Rejected/attributes/diagnostic-suppression.md) in the C#
 form, and it replaces that proposal.
 
 ## Motivation
@@ -78,7 +78,7 @@ func helper() -> i32 {
 ## Impact
 
 - Compatibility: `SuppressMessage` is a new attribute name. The spelling `Supress` in
-  [diagnostic-suppression](../planned/diagnostic-suppression.md) was never implemented; this proposal replaces it.
+  [diagnostic-suppression](../../Rejected/attributes/diagnostic-suppression.md) was never implemented; this proposal replaces it.
 - Compiler: analyzer findings inside a declaration carrying the attribute are filtered before they are printed. The
   attribute is emitted when it has no named argument.
 - LSP: diagnostics inside a declaration carrying the attribute are filtered the same way as in the build. The

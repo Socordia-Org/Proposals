@@ -23,6 +23,8 @@ jobs:
           cache: npm
       - name: Install Node dependencies
         run: npm ci
+      - name: Test proposal grouping
+        run: npm test
       - name: Install mdBook
         run: |
           curl -sSL -o "$RUNNER_TEMP/mdbook.tar.gz" \

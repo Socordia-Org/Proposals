@@ -94,7 +94,7 @@ Without `Name`, the function name is the member name.
 - Compatibility: code that declares an `extern` function without an implementation now fails to compile. Such a function
   cannot be called today.
 - Compiler:
-  - Write named attribute arguments. This is described in [properties.md](properties.md) and needs a Cilica release
+  - Write named attribute arguments. This is described in [properties.md](../../1.0/members/properties.md) and needs a Cilica release
     with [PR #22](https://github.com/hez2010/Cilica/pull/22).
   - Parse and emit a by-reference result type.
   - Validate `extern` functions and the accessor signatures.
