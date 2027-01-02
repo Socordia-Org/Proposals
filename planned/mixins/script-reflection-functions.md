@@ -1,8 +1,8 @@
 # Mixin Script Reflection Functions
 
-Status: Draft
-Area: Compiler
-Author: Socordia Maintainers
+Status: Draft\
+Area: Compiler\
+Author: Socordia Maintainers\
 Date: 2027-01-02
 
 ## Summary
