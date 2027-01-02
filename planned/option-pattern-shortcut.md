@@ -1,6 +1,6 @@
 # Option Pattern Shortcut
 
-Status: Draft\
+Status: Rejected\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-30
