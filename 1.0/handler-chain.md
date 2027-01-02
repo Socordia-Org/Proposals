@@ -1,13 +1,13 @@
 # HandlerChain Mixin
 
-Status: Draft\
+Status: Implemented\
 Area: Standard Library\
 Author: Socordia Maintainers\
 Date: 2026-12-31
 
 ## Summary
 
-Implement Chain of Responsibility with explicit handled and unhandled outcomes.
+A generic mixin implements Chain of Responsibility with explicit handled and unhandled outcomes.
 
 ## Motivation
 
@@ -16,8 +16,12 @@ An importer should try registered handlers without treating a default result as 
 ## Example Usage
 
 ```sc
-// Proposed composition; constructor arguments and hooks omitted.
 class Importer includes HandlerChain<TRequest, TResult> { }
+
+chain.AddHandler(10, (request: TRequest) => Option<TResult>::Some(value));
+chain.AddHandler(20, (request: TRequest) => Option<TResult>::None());
+
+let result = chain.TryHandle(input);
 ```
 
 ### Additional Example
@@ -34,11 +38,19 @@ let result = importers.TryHandle(input);
 class <type> includes HandlerChain<TRequest, TResult> { ... }
 ```
 
-Expose TryHandle(request) over an ordered sequence of typed handlers.
+Expose:
+
+```sc
+mut func AddHandler(priority: i32, handler: System.Func<TRequest, Option<TResult>>) -> none
+func TryHandle(request: TRequest) -> Option<TResult>
+```
 
 ## Behavior
 
 - Stop at the first handled outcome, including a default-valued result. If none handles the request, return unhandled. Propagate handler exceptions.
+- Lower priority values run earlier.
+- Equal priorities keep registration order.
+- `Option<TResult>::Some(value)` means handled; `Option<TResult>::None()` means unhandled.
 
 ## Alternatives
 

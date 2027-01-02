@@ -1,6 +1,6 @@
 # Specification Mixin
 
-Status: Draft\
+Status: Implemented\
 Area: Standard Library\
 Author: Socordia Maintainers\
 Date: 2026-12-31
@@ -19,6 +19,9 @@ A catalog may need to select products that are both available and eligible for a
 // Given two specifications over Product:
 let eligible = available.And(discountable);
 let applies = eligible.IsSatisfiedBy(product);
+
+let eligibleByOperator = available && discountable;
+let excluded = !eligibleByOperator;
 ```
 
 ### Additional Example
@@ -42,7 +45,7 @@ class <type> includes Specification<T> { ... }
 
 - Compose specifications over the same input type without evaluating them until `IsSatisfiedBy` is called.
 - Evaluate `And` and `Or` left to right with short-circuiting. `Not` evaluates its operand once and negates the result.
-- overload the coresponding operators instead of using and, or, not methods
+- `&&`, `||` and `!` overload composed specifications with the same operator names.
 - Propagate predicate exceptions. Do not cache results or attempt query-provider translation.
 
 ## Alternatives
