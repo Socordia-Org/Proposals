@@ -1,6 +1,6 @@
 # Using Declarations
 
-Status: Draft\
+Status: Implemented\
 Area: Language\
 Author: Socordia Maintainers\
 Date: 2026-12-27
@@ -27,7 +27,6 @@ func ReadAll(path: string): string {
 
 ```sc
 using let <name> = <expression>;
-using <Type> <name> = <expression>; // optional typed form
 ```
 
 ## Behavior
